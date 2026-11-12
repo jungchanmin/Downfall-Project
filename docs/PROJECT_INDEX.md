@@ -4,7 +4,7 @@ title: Downfall Project Documentation Index
 type: governance
 authority: CURRENT
 status: APPROVED
-version: 0.2.0
+version: 0.3.0
 
 parent:
   - GOV_Project_Charter
@@ -17,7 +17,7 @@ summary: >
   각 도메인의 Primary Owner, 경로, Authority, Status와 관련 문서를 기록하여
   AI와 개발자가 올바른 Source를 찾도록 한다.
 
-last_updated: 2026-10-16
+last_updated: 2026-11-13
 ---
 
 # Downfall Project Documentation Index
@@ -406,8 +406,8 @@ Purpose:
 Combat Action의 공통 Definition, Requirement, Check/Effect 연결 및 Survivor/Monster Action 확장 경계를 정의한다.
 
 Migration Note:
-Monster shared Action의 1차 Migration은
-DATA_Monster_Action_Catalog v1.0에서 진행 중이다.
+Monster shared Action의 Migration은
+DATA_Monster_Action_Catalog v1.1에서 진행 중이다.
 
 MECH_Skill_Catalog v1.3.0은
 Migration verification이 완료될 때까지 Legacy Action Asset Source로 유지한다.
@@ -424,10 +424,11 @@ Wiki/01_Mechanics/MECH_Combat_Action_Runtime_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 1.0.0
+Version: 1.1.0
 
 Purpose:
-Combat Action의 Cooldown, 사용 이력, Prepared Action, Telegraph 연계, Fizzle 및 Combat Runtime Cleanup을 정의한다.
+Combat Action의 Cooldown, 사용 이력, Prepared / Reactive State, Latest Player Action Context,
+Telegraph 연계, Fizzle 및 Combat Runtime Cleanup을 정의한다.
 
 Open Items / Review Note:
 exact Runtime schema,
@@ -435,6 +436,27 @@ per-Action cooldown values,
 tie-break rules,
 advanced multiple-prepared exceptions
 remain follow-up work.
+
+---
+
+## ClawLunge Recent Player Action Context Technical Specification
+
+ID:
+TECH_SPEC_ClawLunge_Recent_Action_Context
+
+Path:
+docs/planning/TECH_SPEC_ClawLunge_Recent_Action_Context.md
+
+Authority: CURRENT
+Status: APPROVED
+Version: 1.0.0
+
+Purpose:
+ClawLunge의 Close + Mid Target Range, 최근 Player Action의 Close → Mid 이동을
+Target Preference로 제공하는 Runtime Lifecycle과 Positioning / AI Owner 경계를 정의한다.
+
+Scope Note:
+정확한 AI Weight, 지능별 차이, Damage / Cooldown / Check 수치, Save / Network DTO는 승인하지 않는다.
 
 ---
 
@@ -448,10 +470,11 @@ Wiki/01_Mechanics/MECH_Combat_Positioning_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 1.0.0
+Version: 1.1.0
 
 Purpose:
-Close / Mid / Far의 추상 Combat Formation을 통해 무기 운용 거리, 전열/후열, Movement, Target Exposure와 Line Compression을 정의한다.
+Close / Mid / Far의 추상 Combat Formation을 통해 무기 운용 거리, 전열/후열, Movement,
+적용된 Position Result / Movement Source, Target Exposure와 Line Compression을 정의한다.
 
 Open Items / Review Note:
 Exact Runtime Schema,
@@ -552,7 +575,7 @@ Wiki/03_Entities/Monsters/DATA_Monster_Action_Catalog.md
 
 Authority: CURRENT_CANDIDATE
 Status: REVIEW
-Version: 1.0.0
+Version: 1.1.0
 
 Purpose:
 Monster가 사용하는 실행 가능한 Combat Action의 단일 데이터 출처. `MECH_Combat_Action_System`의 공통 계약을 따르며 Monster는 Action ID만 참조한다.
@@ -658,11 +681,12 @@ Wiki/01_Mechanics/MECH_Monster_AI.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 2.0.0
+Version: 2.1.0
 Audit Result: REFACTOR COMPLETE
 
 Purpose:
-Hostile Encounter에서 Monster가 사용 가능한 Combat Action을 Eligibility, Context, AI Profile 및 Weighted Random을 통해 선택하는 계약을 정의한다.
+Hostile Encounter에서 Monster가 Activation마다 교전 상황을 재평가하고 사용 가능한 Combat Action과
+Target을 Eligibility, Context, AI Profile 및 Weighted Random을 통해 선택하는 계약을 정의한다.
 
 Migration Note:
 Legacy mandatory 3-Gauge 구조와 R18 Arousal Core 의존을 제거한다.

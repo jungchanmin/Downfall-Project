@@ -4,7 +4,7 @@ title: Downfall Monster Action Catalog
 type: data
 authority: CURRENT_CANDIDATE
 status: REVIEW
-version: 1.0.0
+version: 1.1.0
 parent:
   - MECH_Combat_Action_System
 references:
@@ -12,6 +12,7 @@ references:
   - MECH_Check_System
   - MECH_Combat_Action_Runtime_System
   - MECH_Combat_Positioning_System
+  - TECH_SPEC_ClawLunge_Recent_Action_Context
   - MECH_Combat_Status_Effect_System
   - DATA_Combat_Status_Effect_Catalog
   - MECH_Status_Effect_DB
@@ -21,7 +22,7 @@ references:
 summary: >
   Legacy Skill Catalog의 실행 Action 18개를 공통 계약에 맞게 구조화한 Migration 데이터.
   기존 수치와 미확정 판정을 분리하고 Monster 고유 행동 및 Passive의 후속 이관 목록을 기록한다.
-last_updated: 2026-11-05
+last_updated: 2026-11-13
 ---
 
 # Downfall Monster Action Catalog
@@ -1343,18 +1344,26 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "target_bands": {
         "status": "DIRECTOR_APPROVED",
         "values": [
-          "Close"
+          "Close",
+          "Mid"
         ],
-        "scope": "NORMAL_TARGET_CONTEXT_ONLY"
+        "scope": "NORMAL_TARGET_ELIGIBILITY"
       },
-      "special_target_eligibility": {
+      "ai_tags": {
         "status": "DIRECTOR_APPROVED",
-        "target": "survivor",
-        "prior_context": "valid_close_engagement_target_of_this_monster_before_immediately_preceding_player_action",
-        "transition": "Close_to_Mid_during_immediately_preceding_player_action",
-        "effect": "target_remains_eligible_for_this_action_only",
-        "ordinary_mid_target": "NOT_ELIGIBLE_BY_EXCEPTION",
-        "runtime_history_schema": "UNDEFINED"
+        "items": [
+          {
+            "type": "target_preference",
+            "context": "latest_completed_player_action",
+            "signal": "actual_Close_to_Mid_result_attributed_to_original_player_action",
+            "effect": "SOFT_TARGET_PREFERENCE_INPUT",
+            "required_for_action_eligibility": false,
+            "forces_target_selection": false,
+            "runtime_owner": "MECH_Combat_Action_Runtime_System",
+            "selection_owner": "MECH_Monster_AI",
+            "exact_weight": "REBALANCE_REQUIRED"
+          }
+        ]
       }
     },
     "requirements": {
@@ -1402,14 +1411,15 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "target_rule": "DIRECTOR_APPROVED",
       "position_applicability": "DIRECTOR_APPROVED",
       "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "DIRECTOR_APPROVED_NORMAL_CLOSE_WITH_CHASE_EXCEPTION",
+      "target_bands": "DIRECTOR_APPROVED_CLOSE_AND_MID",
+      "target_preference": "DIRECTOR_APPROVED_RECENT_CLOSE_TO_MID_SOFT_PREFERENCE",
       "requirements": "REVIEW_REQUIRED",
       "effects": "DIRECTOR_APPROVED_DIRECTION",
       "check": "DIRECTOR_APPROVED_REQUIRED_AND_SOURCE_NUMERIC_CONFIGURATION_REBALANCE_REQUIRED",
       "cooldown": "REBALANCE_REQUIRED",
       "damage": "LEGACY_BALANCE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "Recent valid close engagement and immediately preceding Player Action movement context FOLLOW_UP_REQUIRED; exact runtime fields and AI weight / priority UNDEFINED"
+      "risk": "Exact Target Preference weight, intelligence profile differences and tie-break remain REBALANCE_REQUIRED; runtime ownership and lifecycle follow TECH_SPEC_ClawLunge_Recent_Action_Context"
     },
     "previous_migration_record": {
       "id": "SK_ClawLunge",
@@ -2324,7 +2334,7 @@ Remaining Cooldown, Last Used Round, Current Usage Count, Prepared State / Targe
 | SK_LootEquip | control | R | R | melee / single → Band R | ST_Bound 조건 / fx_loot_bound_target; 장비 이전 Owner와 조건 검토 |
 | SK_Bite | attack | basic | R | melee / single → Band R | ST_Bound / fx_bite_grip, Damage 1 LEGACY_BALANCE; 속박 중 제한 재검토 |
 | SK_TailSwipe | attack | R | R | melee / small_aoe → 대상 Band R | Action 이관 후보; ST_Stagger / Damage 검토, fx_cover_reduces의 Cover 부분은 LEGACY_ONLY |
-| SK_ClawLunge | attack | R | R | melee / single → Band R | ST_Pain, Damage 1 LEGACY_BALANCE; 돌진이 이동을 뜻하는지 R |
+| SK_ClawLunge | attack | R | R | Close + Mid / single | Recent Close → Mid는 soft Target Preference; Position Change 없음; ST_Pain, Damage 1 LEGACY_BALANCE |
 | SK_WaryStep | R | R | R | melee / self → Band R | fx_wary_branch; 조건부 후속 행동 / 함정 확인 REWORK_REQUIRED |
 | SK_Stab | attack | R | R | melee / single → Band R | weapon_held, ST_Bleed, Damage 1 LEGACY_BALANCE; 무기 범위 R |
 | SK_Brandmark | control | R | R | melee / single → Band R | weapon_held, ST_Brand; 후속 소비 조건 R |

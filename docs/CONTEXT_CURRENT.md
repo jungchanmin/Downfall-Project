@@ -29,6 +29,7 @@ Combat System Refactor → Core Contract 정리 완료 단계 → Monster Action
 - Cooldown N은 사용 후 N개의 완전한 Round 동안 재사용을 막는다. 일반 후보가 0일 때만 Cooldown을 제외한 모든 조건이 유효한 후보를 Fallback 대상으로 삼으며 가장 오래 사용하지 않은 후보를 복구한다. 해당 후보도 없을 때 최종 처리는 미정이다.
 - Prepared는 선행 Action Resolution 성공과 Trigger 충족 후 생성된다. 기본적으로 Telegraph 하나가 Prepared Action 하나에 대응한다. 다음 유효 Activation에서 Target과 Requirement를 재검증하고 실행 또는 Fizzle한다. Fizzle은 Activation을 소비하고 기본 Full Cooldown을 적용한다(승인된 Action별 override 가능). Combat 종료 시 전투 전용 Runtime을 폐기한다.
 - Reactive State는 Prepared와 별개다. 유효한 상대 Attack Attempt에서 Trigger를 소비 / 예약하고 원 Action을 먼저 해결한 뒤 Owner / Attacker / Position Eligibility를 재검증해 Counter를 실행 또는 취소한다. 원 공격의 Miss는 반격을 자동 취소하지 않는다. Combat 종료 시 Reactive 상태와 예약을 폐기한다.
+- ClawLunge Recent Player Action Context는 Combat 공용 Pending / Latest Runtime으로 관리한다. 원 Player Action의 직접 귀속 이동만 수집하고 연결 Reactive Chain 종료 후 Latest를 공개한다. 여러 Monster가 순차 Activation에서 비소비성으로 공유하며 다음 정상 Player Action 종료 시 교체하고 Combat 종료 시 폐기한다.
 
 ## Monster AI / Status
 
@@ -40,9 +41,9 @@ Monster Activation → Hostile Context → Prepared Action 확인 → Available 
 
 Catalog 자체는 `CURRENT_CANDIDATE / REVIEW`다. vNext Schema 방향은 Director 승인 완료이며 §8 문서 반영도 완료됐다.
 
-`DATA_Monster_Action_Catalog`의 Version은 `1.0.0`이며 기존 Action 18개를 보존한다. Batch 1 / 2 / 3의 Check 방향은 승인됐고 필요한 Check의 미확정 설정은 `REBALANCE_REQUIRED`, Legacy Damage는 `LEGACY_BALANCE`다.
+`DATA_Monster_Action_Catalog`의 Version은 `1.1.0`이며 기존 Action 18개를 보존한다. Batch 1 / 2 / 3의 Check 방향은 승인됐고 필요한 Check의 미확정 설정은 `REBALANCE_REQUIRED`, Legacy Damage는 `LEGACY_BALANCE`다.
 
-**BATCH 3 CORE ACTION DIRECTIONS AND COUNTER / REACTIVE RUNTIME MINIMUM CONTRACT APPROVED AND DOCUMENTED → CLAWLUNGE REVIEW / DECISION / APPROVAL REPORTED COMPLETE; DECISION DETAILS AND OWNER INTEGRATION TO VERIFY.** Director 지시에 따라 ClawLunge 결정안의 검수·결정·승인은 완료된 것으로 보고 진행한다. 다만 승인된 개별 선택과 승인 원문은 이 저장소에서 확인되지 않았으며 관련 Owner에 아직 반영되지 않았다. 18개 기록의 Migration Metadata와 원문은 보존한다. Balance Pass는 시작하지 않았고 Catalog는 승격되지 않았다.
+**BATCH 3 CORE ACTION DIRECTIONS AND COUNTER / REACTIVE RUNTIME MINIMUM CONTRACT APPROVED AND DOCUMENTED → CLAWLUNGE A4 / B1 / C1 / D1 / E1 / F1 APPROVED AND OWNER-ALIGNED.** Director가 2026-11-13에 승인한 ClawLunge Recent Player Action Context는 `TECH_SPEC_ClawLunge_Recent_Action_Context`와 Runtime / Positioning / Monster AI Owner에 반영됐다. 18개 기록의 Migration Metadata와 원문은 보존한다. Balance Pass는 시작하지 않았고 Catalog는 `CURRENT_CANDIDATE / REVIEW`에서 승격되지 않았다.
 
 - Batch 1: Strike는 Single Enemy / Target Close / Damage / Check Required, Source Combat이다. Threaten은 Single Enemy / Target Close + Mid / Check Required, 단일 Source Dialogue이며 성공 시 ST_Cower 적용을 요청한다. 둘 다 무기가 필요 없으며 추가 Actor Band 제한 없이 일반 Eligibility를 따른다.
 - Brace는 Self / Position Not Applicable / Defensive Mitigation / Check Not Applicable이다. 첫 유효 피격 시 완화를 적용하고 소비하며, 피격이 먼저 없으면 사용자 다음 Activation 시작 시 만료한다. 중첩하지 않으며 재사용 시 처리와 Runtime 저장 방식은 미정이다.
@@ -52,7 +53,7 @@ Catalog 자체는 `CURRENT_CANDIDATE / REVIEW`다. vNext Schema 방향은 Direct
 - Shout은 Action당 Dialogue Check 한 번을 굴리고 성공 시 유효한 Close / Mid 적 모두에게 ST_Cower 적용을 요청한다. 실제 적용 가능 여부는 Status Owner가 결정한다. Grab의 Bound는 이후 일반 Eligibility / AI 선택을 통해 후속 Action을 가능하게 할 수 있다.
 - LootEquip의 제거 가능한 장비 존재 여부는 Item / Equipment Owner가 제공한다. Swing은 Weapon Held와 Damage 요청을 소유하며 필요한 장착 무기 Context는 Resolver에 제공될 수 있다. 무기 수치·속성은 Weapon / Item Owner 영역이며 구체 Owner 계약은 후속 작업이다.
 - Batch 3: Bite는 Close 단일 대상 Combat Check 후 Damage / ST_Bound 요청이며 자동 후속 행동이 없다. TailSwipe는 Close Small AoE에 Combat Action Check 한 번 후 Damage / ST_Stagger 요청을 한다. 대상 수는 미정이고 Cover 효과는 Legacy다.
-- ClawLunge는 정상 Monster Activation에서 선택하며, 직전 Player Action 전 유효한 Close 교전 대상이 그 Action 중 Close → Mid로 이동한 경우 해당 대상에 한해 추격 Eligibility가 유지된다. Reaction이 아니며 양측 Position을 이동하지 않는다. 정확한 최근 교전 / 이동 Context 소유와 Runtime Schema는 후속 검토다.
+- ClawLunge는 정상 Monster Activation에서 선택하는 Close + Mid Single Enemy Attack이며 Reaction이 아니고 양측 Position을 이동하지 않는다. Monster–Survivor 쌍별 Engagement를 사용하지 않는다. 가장 최근 정상 Player Action에서 실제 Close → Mid로 이동한 Survivor는 Eligibility 예외가 아니라 soft Target Preference 입력이다. 최근 후퇴 Context가 없어도 유효한 Close / Mid Target이 있으면 사용할 수 있다. 각 Monster는 순차 Activation 시작 시 현재 교전 상황을 재평가한다.
 - WaryStep은 이동 없는 Self Defense setup이며 Counter Ready ≠ Prepared다. 다음 Monster Activation 직전까지 Close의 Survivor가 이 Monster에 유효한 Hostile Attack을 시도하면 Hit / Miss와 무관하게 Trigger를 소비 / 예약한다. 원 공격 해결 후 재검증하여 Counter를 실행 또는 취소하며 다음 Activation은 정상 진행한다. Catalog의 Resolution Order는 Runtime Owner에 정합화됐다.
 
 - 최종 Definition은 Action ID, Display Name, Role, Target Rule, Position Container, Requirements와 Effects를 필수로 한다. 미확정 기록은 Migration 상태로 보류하며 빈 조건으로 확정하지 않는다.
@@ -74,7 +75,7 @@ Catalog 자체는 `CURRENT_CANDIDATE / REVIEW`다. vNext Schema 방향은 Direct
 
 ## Do Not Reopen Without New Evidence
 
-Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제안으로 되돌리지 않는다: 1d12 Check; Modifier Cap -3..+3; Difficulty 7/9/11/13/15/17; Natural Critical 없음; Fate Override; Equal Weight Composite `Floor(Average())`; Close / Mid / Far; Position Change ≠ Universal Dodge; 기본 1 Action = 1 Band; Frontline Anchor; Line Compression 최대 1 Band / Round; Cover는 Positioning v1 범위 밖; Core의 R18 의존 금지; Round Cooldown; Prepared Fizzle의 Activation 소비; Monster AI Weighted Random.
+Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제안으로 되돌리지 않는다: 1d12 Check; Modifier Cap -3..+3; Difficulty 7/9/11/13/15/17; Natural Critical 없음; Fate Override; Equal Weight Composite `Floor(Average())`; Close / Mid / Far; Position Change ≠ Universal Dodge; 기본 1 Action = 1 Band; Frontline Anchor; Line Compression 최대 1 Band / Round; Cover는 Positioning v1 범위 밖; Core의 R18 의존 금지; Round Cooldown; Prepared Fizzle의 Activation 소비; Monster AI Weighted Random; ClawLunge Close + Mid와 Recent Close → Mid soft Target Preference; Combat 공용 비소비성 Latest Player Action Context.
 
 ## Current Open Items
 
@@ -83,13 +84,13 @@ Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제�
 - Brace 완화량 / 공식 / 반복 사용 처리 / Runtime 저장 방식, ST_Cower 상세 데이터, Backstep의 Status별 판정은 관련 Owner와 후속 검토한다.
 - Weapon / Item Combat Owner, `SK_AimedShot` Weapon 관계, `SK_StunGun` Status 선택 규칙, `ST_Reinforce` 후속 Owner / Consumer Migration.
 - Opposed Check Formula, Weighted Composite, Universal Great Success / Failure Threshold, Fractional Modifier.
-- Action Runtime Schema와 Fallback Tie-break.
+- 일반 Action Runtime의 정확한 DTO / Save / Network Schema와 Fallback Tie-break.
 - WaryStep Counter Damage / Check / Status 및 개별 Effect, Reactive Runtime 정확한 DTO / Event / Sync Schema와 Action별 상세 Eligibility.
-- ClawLunge 결정안의 검수·결정·승인은 Director 지시에 따라 완료로 간주한다. 승인된 구체 선택과 근거를 확인하고, 현재 Owner에 미반영인 최근 유효 Close 교전 대상 / 직전 Player Action 이동 Context의 Source of Truth·Lifecycle·Runtime Schema를 승인 내용과 대조해 정합화한다. 개별 선택은 확인 전 추정하지 않는다.
+- ClawLunge Target Preference의 정확한 Weight, 지능별 차이와 동률 처리. Damage / Cooldown / Tier / Threat / Check 수치는 별도 Batch 3 Detail / Balance 검토 대상이다.
 
 ## Current Next Task
 
-CLAWLUNGE DECISION / APPROVAL REPORTED COMPLETE → 승인된 구체 결정과 증거 확인 → 관련 Owner에 승인 내용 정합화 → Batch 3 Detail Review. 확인 전 구체 Runtime 규칙을 추정하지 않는다. 수치 Balance는 아직 시작하지 않았다.
+CLAWLUNGE A4 / B1 / C1 / D1 / E1 / F1 APPROVED AND OWNER-ALIGNED → Batch 3 Detail Review. 다음 대상은 ClawLunge를 포함한 Batch 3의 남은 Requirements, Check 설정, Cooldown, Damage 및 AI Preference 수치이며 새 승인 없이 값을 추정하지 않는다.
 
 ## Update Rule / Handoff
 

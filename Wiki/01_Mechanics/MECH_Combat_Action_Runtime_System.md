@@ -4,21 +4,24 @@ title: Downfall Combat Action Runtime System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 1.0.0
+version: 1.1.0
 
 parent:
   - MECH_Combat_Action_System
 
 references:
   - MECH_Combat_System
+  - MECH_Combat_Positioning_System
   - MECH_Monster_AI
+  - TECH_SPEC_ClawLunge_Recent_Action_Context
   - MECH_Encounter_Resolution_System
   - MECH_Combat_Status_Effect_System
   - DATA_Monster_Action_Catalog
 
 summary: >
   Combat Action의 전투 중 Runtime State, Round 기반 Cooldown,
-  Prepared Action, Reactive State, Telegraph 연계, Fizzle, 사용 이력 및 Runtime Cleanup을 정의한다.
+  Prepared Action, Reactive State, Latest Player Action Context,
+  Telegraph 연계, Fizzle, 사용 이력 및 Runtime Cleanup을 정의한다.
 
 tags:
   - mechanic
@@ -35,7 +38,7 @@ keywords:
   - Last Used Round
   - Activation
 
-last_updated: 2026-11-05
+last_updated: 2026-11-13
 ---
 
 # Downfall Combat Action Runtime System
@@ -431,7 +434,27 @@ Combat Log는 Reactive State Created, Trigger Matched / Consumed, Resolution Sta
 
 ## 23.6 ClawLunge Boundary
 
-`SK_ClawLunge`는 Reactive Action이 아니다. 직전 Player Action Context를 이용해 정상 Monster Activation에서 일반 AI 선택을 수행한다. 최근 유효 Close 교전 대상과 직전 Player Action의 Close → Mid 이동 History에 관한 Source of Truth / Lifecycle / Schema는 별도 후속 검토이며 이 Reactive Contract에서 정의하지 않는다.
+`SK_ClawLunge`는 Reactive Action이 아니다. 정상 Monster Activation에서 일반 AI 선택을 수행하며 Target Band는 Close + Mid다. 직전 Player Action에서 실제로 Close → Mid로 이동한 Survivor는 Target Eligibility 예외가 아니라 Target Preference 입력이다. 해당 Context가 없거나 최근 후퇴 대상이 없어도 현재 유효한 Close / Mid Target이 있으면 ClawLunge를 사용할 수 있다.
+
+Monster–Survivor 쌍별 Engagement 상태, 이전 공격 대상 또는 AI Current Target을 최근 후퇴 판정에 사용하지 않는다. 각 Monster는 정상 Activation 시작 시 현재 교전 상황을 다시 평가한다.
+
+### 23.6.1 Latest Player Action Boundary
+
+Combat 전체에서 가장 최근에 정상 실행되고 종료 결과에 도달한 Player Action 하나를 기준으로 한다. 정상 Player Activation 또는 Action Economy를 소비했다면 성공, 실패, Fizzle 또는 실행 진입 후 취소 여부와 무관하게 새 Context를 발행한다. 실행 전에 거부된 선언, UI 취소, Passive, Monster Action과 Line Compression은 이 Context를 교체하지 않는다.
+
+### 23.6.2 Movement Attribution
+
+원 Player Action 시작 시 Close이고 원 Action Resolution 종료 시 Mid이며 Position 변경이 실제 적용된 Survivor를 Recent Close-to-Mid 집합에 포함한다. 원 Action의 직접 Movement와 직접 귀속된 Action Effect / Forced Movement를 포함하되 Reactive, Counter, Compression, 자동 처리와 별도 후속 Action 이동은 포함하지 않는다.
+
+Positioning Owner가 실제 적용 결과, 전후 Band와 Movement Source를 제공한다. Action Runtime은 Positioning 규칙을 재정의하지 않고 해당 결과가 어느 Player Action에 귀속되는지 관리한다.
+
+### 23.6.3 Pending / Latest Lifecycle
+
+Action Runtime은 Combat마다 Pending Player Action Context와 Latest Player Action Context를 논리적으로 관리한다. Pending은 Monster AI에 공개하지 않는다. 원 Player Action의 이동 사실을 수집하고 연결된 Reactive / Counter Resolution까지 종료된 뒤 Latest Context를 한 번에 교체·공개한다. 원 Action과 Reactive 사이에는 다음 정상 Activation이나 일반 AI 선택을 시작하지 않는다.
+
+Latest Context는 여러 Monster가 순차 Activation에서 독립적으로 읽으며 ClawLunge 사용이나 Target 평가로 소비하지 않는다. 다음 정상 Player Action 종료 시 이동이 없는 Context를 포함해 교체하고 Combat 종료 시 폐기한다. Combat Log를 Source of Truth로 사용하지 않는다.
+
+최소 논리 정보는 Action 실행 식별, Player Action / Actor, 종료 결과, 영향받은 Survivor, 시작 / 종료 Band, 실제 적용 결과, Movement Source와 파생된 Recent Close-to-Mid 집합이다. 현재 Position, Status, Eligibility, AI Target / Weight, Action Definition과 정확한 C# DTO / Save / Network Schema는 이 Context가 소유하지 않는다. 상세 구현 경계는 `TECH_SPEC_ClawLunge_Recent_Action_Context`를 따른다.
 
 ---
 
@@ -445,6 +468,7 @@ Prepared Action / Prepared Target
 Temporary Lock
 Combat Usage Count if combat-scoped
 Reactive State / Reactive Trigger Reservation / Reactive Temporary Context
+Pending / Latest Player Action Context
 ```
 
 Cooldown을 다음 Encounter까지 유지하지 않는다.
@@ -562,9 +586,9 @@ Core Runtime은 R18 전용 규칙이나 문서에 의존하지 않는다. Option
 
 # 31. Open Items / Documentation Impact
 
-정확한 Runtime Schema, Action별 Cooldown 값, Fallback Tie-break와
+일반 Action Runtime의 정확한 DTO / Save / Network Schema, Action별 Cooldown 값, Fallback Tie-break와
 Advanced multiple-prepared 예외는 후속 작업이다. WaryStep Counter Damage / Check / Status와 개별 효과,
-ClawLunge의 최근 교전 / 이동 Context Source of Truth와 Schema도 후속 검토다.
+ClawLunge Target Preference의 정확한 AI Weight와 지능별 차이는 후속 AI Profile / Balance 작업이다.
 
 ---
 

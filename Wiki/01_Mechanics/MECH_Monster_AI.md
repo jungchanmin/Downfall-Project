@@ -4,7 +4,7 @@ title: Downfall Monster Combat AI System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 2.0.0
+version: 2.1.0
 
 parent:
   - MECH_Combat_System
@@ -12,13 +12,17 @@ parent:
 references:
   - MECH_Encounter_Resolution_System
   - MECH_Combat_Action_System
+  - MECH_Combat_Action_Runtime_System
+  - MECH_Combat_Positioning_System
+  - TECH_SPEC_ClawLunge_Recent_Action_Context
   - MECH_Combat_Status_Effect_System
   - DATA_Monster_Action_Catalog
   - DATA_Combat_Status_Effect_Catalog
   - MONSTER_DB
 
 summary: >
-  Hostile Encounter에서 Monster가 사용 가능한 Combat Action을 Context와 AI Profile,
+  Hostile Encounter에서 Monster가 Activation마다 교전 상황을 재평가하고
+  사용 가능한 Combat Action과 Target을 Context, AI Profile,
   Action 특성 및 Weighted Random을 통해 선택하는 공통 계약을 정의한다.
 
 tags:
@@ -37,7 +41,7 @@ keywords:
   - Cooldown
   - Prepared Action
 
-last_updated: 2026-10-28
+last_updated: 2026-11-13
 ---
 
 # Downfall Monster Combat AI System
@@ -181,6 +185,27 @@ Other Runtime Locks
 
 AI는 조건의 의미나 계산을 재구현하지 않는다. 각 Owner가 제공하는 eligibility 결과를 소비한다.
 Target Candidates 역시 각 Action과 관련 Owner가 제공하는 유효 범위에서 평가한다.
+
+## 7.1 Activation Re-evaluation and ClawLunge
+
+각 Monster는 자신의 정상 Activation 시작 시 현재 교전 상황과 공격 가능한 Target을 다시 평가한다.
+Monster–Survivor 쌍별 Engagement 상태, 이전 공격 대상 또는 AI Current Target을 ClawLunge의
+기본 Target Eligibility로 사용하지 않는다. 여러 Monster는 Action을 동시에 예약하지 않고 앞선
+Monster의 Resolution이 끝난 뒤 다음 Monster가 새 Activation에서 재평가한다.
+
+`SK_ClawLunge`는 Close + Mid의 Single Enemy Attack이다. Recent Player Action Context는
+ClawLunge 사용 가능 여부를 생성하지 않는다. 현재 유효한 Close 또는 Mid Target이 하나 이상 있으면
+최근 후퇴 Target이 없어도 ClawLunge가 일반 Action 후보가 될 수 있다. 공격 가능한 Target이 전혀
+없다면 교전 상황 재평가 단계에서 ClawLunge를 포함한 공격 Action을 후보에서 제외한다.
+
+Action Runtime이 제공하는 Recent Close-to-Mid Survivor 집합은 ClawLunge의 Target Preference
+입력이다. ClawLunge가 선택되면 현재 유효 Target 중 최근 후퇴 Context와 현재 Position / Status 등
+Owner 제공 Context를 함께 평가해 최종 Target을 선택하고 실행 직전에 다시 검증한다. 최근 후퇴 대상은
+강제 Target이 아니며 정확한 Weight, 지능별 차이와 동률 처리는 후속 AI Profile / Balance 작업이다.
+
+Context가 없거나 Recent 집합이 비어 있는 경우 Preference만 적용하지 않는다. ClawLunge의 Close / Mid
+Target Eligibility를 제거하거나 Action 실패로 처리하지 않는다. Context의 생성·수명·이동 귀속은
+`MECH_Combat_Action_Runtime_System`과 `TECH_SPEC_ClawLunge_Recent_Action_Context`를 따른다.
 
 ---
 

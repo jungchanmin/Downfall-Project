@@ -4,7 +4,7 @@ title: Downfall Combat Positioning System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 1.0.0
+version: 1.1.0
 
 parent:
   - MECH_Combat_System
@@ -12,14 +12,15 @@ parent:
 references:
   - MECH_Combat_Action_System
   - MECH_Combat_Action_Runtime_System
+  - TECH_SPEC_ClawLunge_Recent_Action_Context
   - MECH_Monster_AI
   - MECH_Combat_Status_Effect_System
   - MECH_Encounter_Resolution_System
 
 summary: >
   Close / Mid / Far의 추상 Combat Formation을 통해
-  전열·후열, 무기 운용 거리, 타겟 우선순위, Movement와
-  Line Compression을 정의한다.
+  전열·후열, 무기 운용 거리, 타겟 우선순위, Movement,
+  실제 적용 Position Result와 Line Compression을 정의한다.
 
 tags:
   - mechanic
@@ -37,7 +38,7 @@ keywords:
   - Frontline
   - Target Priority
 
-last_updated: 2026-10-28
+last_updated: 2026-11-13
 ---
 
 # Downfall Combat Positioning System
@@ -165,6 +166,25 @@ Mid ↔ Far
 
 기본 Movement 한 번으로 Close → Far 또는 Far → Close를 이동하지 않는다.
 Dash / Sprint / Charge / Retreat 등 특수 Action은 2 Band 이상 이동할 수 있으며 개별 Action Definition이 소유한다.
+
+## 10.1 Applied Position Result Contract
+
+Positioning은 Position 변경 요청에 대해 실제 적용 성공 / 실패, 변경 대상, 변경 전 Band,
+변경 후 Band와 Movement Source를 제공한다. 요청 또는 연출만 존재하고 실제 Band가 변하지 않았다면
+적용된 Position 변경으로 보고하지 않는다.
+
+Movement Source는 최소한 원 Action의 직접 Movement, 원 Action Effect에 직접 귀속된 Movement와
+별도 Reactive / Counter / Compression / 자동 처리의 결과를 구분할 수 있어야 한다. 정확한 enum과
+Event / DTO는 TECH_SPEC가 정한다.
+
+Positioning은 이 결과가 ClawLunge Target Preference인지, 어느 Monster가 어떤 Target을 선택할지,
+어떤 Player Action Context에서 얼마나 오래 보존될지를 소유하지 않는다. Action Runtime이 원 Action
+경계와 Movement 귀속을 관리하고 Monster AI가 현재 Position과 Recent Context를 소비한다.
+
+`TECH_SPEC_ClawLunge_Recent_Action_Context`에 따라 원 Player Action 시작 시 Close이고 원 Action
+Resolution 종료 시 Mid인 실제 적용 결과를 Action Runtime이 Recent Close-to-Mid Context로 파생할 수 있다.
+Reactive, Counter와 Compression 이동은 현재 Position에는 반영되지만 원 Player Action의 Recent
+Close-to-Mid 집합에 자동 편입되지 않는다.
 
 ---
 
@@ -418,7 +438,8 @@ Core Positioning은 R18 문서나 전용 규칙에 의존하지 않는다.
 # 31. Ownership Summary
 
 Positioning owns: 공통 Band 의미, Formation State, Movement / Frontline Anchor 계약,
-Line Compression, Band Context와 기본 Target Exposure / Priority 방향.
+Line Compression, 실제 적용된 Position Result와 Movement Source,
+Band Context와 기본 Target Exposure / Priority 방향.
 
 Positioning does not own: Action Definition / 최종 Eligibility, Monster AI 최종 선택,
 Status Definition, Damage / Check 공식, 개별 무기 수치, Escape Resolution,
