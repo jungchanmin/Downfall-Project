@@ -1,7 +1,7 @@
 # 🗂️ Downfall Wiki Master Index
 
-*Auto-generated on 2026-10-30T03:20:54*  
-*Total entries: 69*  
+*Auto-generated on 2026-12-02T07:46:58*  
+*Total entries: 70*  
 *⚠️ DO NOT EDIT BY HAND — modify each file's frontmatter, then re-run build_index.py.*
 
 ---
@@ -24,7 +24,7 @@
 
 ## 📁 `00_System/`
 
-### ❓ `DESIGN_PILLARS.md` ⚠️
+### 🟢 `DESIGN_PILLARS.md`
 - **Title:** Downfall Design Pillars
 - **ID:** `SYS_Design_Pillars` | **Type:** `system`
 - **Summary:** Downfall이 플레이어에게 제공해야 하는 핵심 경험과 게임 디자인 판단의 우선순위를 정의한다.
@@ -37,7 +37,7 @@
 - **Keywords:** Wiki, docs, 정본, DB, 폴더, R18, Archive, depends_on
 - **Depends on:** `SYS_Project_Canon`, `SYS_Wiki_Operations`
 
-### ❓ `PROJECT_CANON.md` ⚠️
+### 🟢 `PROJECT_CANON.md`
 - **Title:** Downfall Project Canon
 - **ID:** `SYS_Project_Canon` | **Type:** `system`
 - **Summary:** Downfall의 프로젝트 정체성, 플레이어의 기본 정본, 오벵마을의 절대 세계 전제와 25일 캠페인 구조를 정의하는 핵심 정본 문서.
@@ -91,43 +91,43 @@
 
 ## 📁 `01_Mechanics/`
 
-### ❓ `MECH_Check_System.md` ⚠️
+### 🟢 `MECH_Check_System.md`
 - **Title:** Downfall Check / Resolution System
 - **ID:** `MECH_Check_System` | **Type:** `mechanic`
 - **Summary:** Downfall 전역에서 사용되는 판정의 요청, 기본 Roll, 판정값 Source, Modifier 집계, Requirement 비교, 성공/실패 및 Margin 반환 규칙을 정의하는 공통 Resolution System.
 - **Keywords:** 판정, 1d12, 요구치, 성공, 실패, Margin, Modifier, 난이도
 
-### ❓ `MECH_Combat_Action_Runtime_System.md` ⚠️
+### 🟢 `MECH_Combat_Action_Runtime_System.md`
 - **Title:** Downfall Combat Action Runtime System
 - **ID:** `MECH_Combat_Action_Runtime_System` | **Type:** `mechanic`
-- **Summary:** Combat Action의 전투 중 Runtime State, Round 기반 Cooldown, Prepared Action, Telegraph 연계, Fizzle, 사용 이력 및 Runtime Cleanup을 정의한다.
+- **Summary:** Combat Action의 전투 중 Runtime State, Round 기반 Cooldown, Prepared Action, Reactive State, Telegraph 연계, Fizzle, 사용 이력 및 Runtime Cleanup을 정의한다.
 - **Keywords:** Action Runtime, Cooldown, Prepared Action, Telegraph, Fizzle, Last Used Round, Activation
 
-### ❓ `MECH_Combat_Action_System.md` ⚠️
+### 🟢 `MECH_Combat_Action_System.md`
 - **Title:** Downfall Combat Action System
 - **ID:** `MECH_Combat_Action_System` | **Type:** `mechanic`
 - **Summary:** Downfall 전투에서 실행 가능한 Action의 공통 정의, 사용 가능 조건, Check 연결, Effect 처리 및 Survivor / Monster 전용 확장 경계를 정의한다.
 - **Keywords:** 전투 행동, Action, Skill, Command, Target, Requirement, Check, Effect
 
-### ❓ `MECH_Combat_Positioning_System.md` ⚠️
+### 🟢 `MECH_Combat_Positioning_System.md`
 - **Title:** Downfall Combat Positioning System
 - **ID:** `MECH_Combat_Positioning_System` | **Type:** `mechanic`
 - **Summary:** Close / Mid / Far의 추상 Combat Formation을 통해 전열·후열, 무기 운용 거리, 타겟 우선순위, Movement와 Line Compression을 정의한다.
 - **Keywords:** Close, Mid, Far, Formation, Movement, Line Compression, Frontline, Target Priority
 
-### ❓ `MECH_Combat_Status_Effect_System.md` ⚠️
+### 🟢 `MECH_Combat_Status_Effect_System.md`
 - **Title:** Downfall Combat Status Effect System
 - **ID:** `MECH_Combat_Status_Effect_System` | **Type:** `mechanic`
 - **Summary:** Downfall 전투에서 사용되는 Combat Status Effect의 정의, 적용, 유지, 중첩, 해제, 만료 및 다른 시스템과의 연결 경계를 정의한다.
 - **Keywords:** 전투 상태효과, Combat Status Effect, 적용, 해제, 지속, 중첩, 만료, Status ID
 
-### ❓ `MECH_Combat_System.md` ⚠️
+### 🟢 `MECH_Combat_System.md`
 - **Title:** Downfall Combat Core System
 - **ID:** `MECH_Combat_System` | **Type:** `mechanic`
 - **Summary:** Downfall 전투의 Encounter Lifecycle, 참가자, 명령 전달, Action 해결 흐름과 전투 종료 조건 및 다른 시스템과의 Ownership Boundary를 정의하는 Core Combat Contract.
 - **Keywords:** 전투, 조우, 명령, 행동, 격파, 도주, 전투 상태효과, CombatResult
 
-### ❓ `MECH_Encounter_Resolution_System.md` ⚠️
+### 🟢 `MECH_Encounter_Resolution_System.md`
 - **Title:** Downfall Encounter Resolution System
 - **ID:** `MECH_Encounter_Resolution_System` | **Type:** `mechanic`
 - **Summary:** Downfall의 Encounter 상태, 갈등 스탠스, 적대도 누적, 해결 경로 가용성, 적대/비적대 전환 및 Encounter 종료 결과를 정의한다.
@@ -140,11 +140,17 @@
 - **Keywords:** 보상 책정, 패널티, 강도 밴드, 성패 분기, 복합 판정, 기벽 부여, 자원 보상, 난이도, DC
 - **Depends on:** `SYS_Manifest`, `SYS_Downfall_AI_Assistant`, `MECH_NPC_Stats_System`, `MECH_Resource_System`, `MECH_Quirk_Physical_DB`, `MECH_Quirk_Mental_DB`, `MECH_Quirk_R18_DB`
 
-### ❓ `MECH_Monster_AI.md` ⚠️
+### 🟢 `MECH_Monster_AI.md`
 - **Title:** Downfall Monster Combat AI System
 - **ID:** `MECH_Monster_AI` | **Type:** `mechanic`
 - **Summary:** Hostile Encounter에서 Monster가 사용 가능한 Combat Action을 Context와 AI Profile, Action 특성 및 Weighted Random을 통해 선택하는 공통 계약을 정의한다.
 - **Keywords:** Monster AI, Action Selection, Eligibility, AI Profile, Weighted Random, Telegraph, Cooldown, Prepared Action
+
+### 🟢 `MECH_NPC_Stats_System.md`
+- **Title:** NPC Survivor Stat System
+- **ID:** `MECH_NPC_Stats_System` | **Type:** `mechanic`
+- **Summary:** Downfall NPC가 보유하는 현재 상태, 능력, 사회·행동 상태와 기본 성격 데이터의 의미와 소유 경계를 정의하는 NPC Stat System Contract.
+- **Keywords:** 체력, 정신력, 멘탈, 허기, 컨디션, 피로도, 충성도, 불만도, 적응도, 상태이상, 욕구불만, 성격
 
 ### ✅ `MECH_Quirk_Mental_DB.md`
 - **Title:** 핵심 시스템 사양서 — 기벽 데이터베이스: 정신적 문제 (정신이상/욕구폭발/트라우마)
@@ -186,7 +192,7 @@
 - **Keywords:** R18 기술, 굴복 기술, 굴복 페이즈, 봉사형, 유혹형, 농락형, 흡수형, 저항형, 음담패설, 주무르기, 옷찢기, 주도권, 흥분, 성감, 진척 가속, 기술 ID
 - **Depends on:** `SYS_Manifest`, `MECH_Combat_System`, `MECH_Skill_Catalog`, `MECH_R18_Memory_Log`, `MECH_Quirk_R18_DB`, `MONSTER_DB`
 
-### ❓ `MECH_Resource_System.md` ⚠️
+### 🟢 `MECH_Resource_System.md`
 - **Title:** Downfall Resource System
 - **ID:** `MECH_Resource_System` | **Type:** `mechanic`
 - **Summary:** Downfall에서 수량 또는 진행 가치로 축적·획득·소비·전환되는 Core Resource의 종류와 관리 경계를 정의한다.
@@ -206,7 +212,7 @@
 - **Keywords:** 상태이상, 전투기벽, 속박, 고통, 공포, 출혈, 낙인, 최면, 홀림, 광분, 타락욕망, 무방비, 비틀거림, 은신, 절정 여운, 굴복 페이즈, 단일 출처, ID 참조
 - **Depends on:** `SYS_Manifest`, `MECH_Combat_System`, `MECH_Quirk_R18_DB`
 
-### ❓ `Time_System.md` ⚠️
+### 🟢 `Time_System.md`
 - **Title:** Downfall Time System
 - **ID:** `MECH_Time_System` | **Type:** `mechanic`
 - **Summary:** Downfall의 25일 캠페인에서 현재 Day와 Phase, Phase 순서, Day 경계와 시간 전환 계약을 정의하는 Core Time System.
@@ -361,7 +367,7 @@
 
 ## 📁 `03_Entities/Combat/`
 
-### ❓ `DATA_Combat_Status_Effect_Catalog.md` ⚠️
+### 🔍 `DATA_Combat_Status_Effect_Catalog.md`
 - **Title:** Downfall Combat Status Effect Catalog
 - **ID:** `DATA_Combat_Status_Effect_Catalog` | **Type:** `data`
 - **Summary:** Legacy Status DB의 general 전투 상태효과 13개를 공통 Status Contract에 맞게 구조화한 검토용 Definition. 수치와 미확정 Owner는 승인 정본으로 승격하지 않는다.
@@ -369,7 +375,7 @@
 
 ## 📁 `03_Entities/Monsters/`
 
-### ❓ `DATA_Monster_Action_Catalog.md` ⚠️
+### 🔍 `DATA_Monster_Action_Catalog.md`
 - **Title:** Downfall Monster Action Catalog
 - **ID:** `DATA_Monster_Action_Catalog` | **Type:** `data`
 - **Summary:** Legacy Skill Catalog의 실행 Action 18개를 공통 계약에 맞게 구조화한 Migration 데이터. 기존 수치와 미확정 판정을 분리하고 Monster 고유 행동 및 Passive의 후속 이관 목록을 기록한다.
