@@ -28,14 +28,35 @@ INDEX_PATH = WIKI_ROOT / "00_System" / "Wiki_Index.md"
 REQUIRED_FIELDS = ["id", "title", "type", "status", "summary"]
 KNOWN_TYPES = {
     "system", "template", "mechanic", "lore_world", "lore_char",
-    "lore_faction", "event", "planning", "log",
+    "lore_faction", "event", "planning", "log", "data",
 }
-STATUS_ICONS = {
+# Official Lifecycle Status (docs/governance/DOCUMENT_GOVERNANCE.md §5).
+LIFECYCLE_STATUS_ICONS = {
+    "DRAFT": "📝",
+    "REVIEW": "🔍",
+    "APPROVED": "🟢",
+    "IMPLEMENTED": "🔷",
+    "DEPRECATED": "⛔",
+}
+# Legacy content states kept for compatibility (DOCUMENT_GOVERNANCE §6).
+# `complete` means "writing finished" and is NOT equivalent to `APPROVED`,
+# so the two keep distinct values and distinct icons.
+LEGACY_STATUS_ICONS = {
     "complete": "✅",
     "wip": "🟡",
     "draft": "⚪",
     "deprecated": "🗑️",
 }
+STATUS_ICONS = {**LIFECYCLE_STATUS_ICONS, **LEGACY_STATUS_ICONS}
+UNKNOWN_STATUS_ICON = "❓"
+
+
+def status_icon(status: object) -> str:
+    if not isinstance(status, str):
+        return UNKNOWN_STATUS_ICON
+    return STATUS_ICONS.get(status, UNKNOWN_STATUS_ICON)
+
+
 ARCHIVE_DIRS = {"Garbage"}
 LEGACY_UNINDEXED = {
     "Wiki/00_System/Planning/02_Event_QA_Protocol.md",
@@ -72,10 +93,14 @@ def validate(meta: dict) -> list[str]:
     for field in REQUIRED_FIELDS:
         if field not in meta or meta[field] in (None, ""):
             warnings.append(f"missing required field: '{field}'")
-    if "type" in meta and meta["type"] not in KNOWN_TYPES:
-        warnings.append(f"unknown type: '{meta['type']}' (allowed: {sorted(KNOWN_TYPES)})")
-    if "status" in meta and meta["status"] not in STATUS_ICONS:
-        warnings.append(f"unknown status: '{meta['status']}' (allowed: {list(STATUS_ICONS)})")
+    # Non-string values (lists, mappings, numbers) are rejected explicitly
+    # instead of raising TypeError on the set/dict membership test.
+    doc_type = meta.get("type")
+    if "type" in meta and not (isinstance(doc_type, str) and doc_type in KNOWN_TYPES):
+        warnings.append(f"unknown type: '{doc_type}' (allowed: {sorted(KNOWN_TYPES)})")
+    status = meta.get("status")
+    if "status" in meta and not (isinstance(status, str) and status in STATUS_ICONS):
+        warnings.append(f"unknown status: '{status}' (allowed: {list(STATUS_ICONS)})")
     return warnings
 
 
@@ -131,7 +156,7 @@ def render(entries, wiki_root: Path) -> str:
     for folder in sorted(by_folder):
         lines.extend([f"## 📁 `{folder}/`", ""])
         for path, meta in sorted(by_folder[folder], key=lambda item: item[0].name):
-            icon = STATUS_ICONS.get(meta.get("status", ""), "❓")
+            icon = status_icon(meta.get("status"))
             broken = " ⚠️" if meta.get("_broken") else ""
             lines.append(f"### {icon} `{path.name}`{broken}")
             lines.append(f"- **Title:** {meta.get('title', '(untitled)')}")

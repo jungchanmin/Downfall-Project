@@ -1,4 +1,4 @@
-----
+---
 id: MECH_NPC_Stats_System
 title: NPC Survivor Stat System
 type: mechanic
