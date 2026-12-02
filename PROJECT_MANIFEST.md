@@ -4,8 +4,8 @@
 
 ## Repository summary
 
-- Total tracked candidates: 149
-- Text/config candidates: 135
+- Total tracked candidates: 150
+- Text/config candidates: 136
 - Binary/other candidates: 14
 
 ## Category summary
@@ -16,7 +16,7 @@
 | GitHub automation | 2 |
 | Other | 39 |
 | Runtime code | 3 |
-| Tools | 5 |
+| Tools | 6 |
 | Wiki | 78 |
 
 ## Extension summary
@@ -25,7 +25,7 @@
 |---|---:|
 | `.md` | 123 |
 | `(none)` | 16 |
-| `.py` | 5 |
+| `.py` | 6 |
 | `.cs` | 3 |
 | `.yml` | 2 |
 
@@ -125,7 +125,8 @@
 | `tools/qa/lint_wiki_refs.py` | 4975 | text/config | `c8528fb84d0d` |
 | `tools/qa/test_lint_event.py` | 11670 | text/config | `5e073c553b42` |
 | `tools/repository/build_manifest.py` | 5620 | text/config | `dd24c166880c` |
-| `tools/wiki/build_index.py` | 7094 | text/config | `64f7abcab98c` |
+| `tools/wiki/build_index.py` | 8028 | text/config | `759ae39cea1f` |
+| `tools/wiki/test_build_index.py` | 9652 | text/config | `00e6c6163c45` |
 
 ### Wiki
 
@@ -151,7 +152,7 @@
 | `Wiki/01_Mechanics/MECH_Encounter_Resolution_System.md` | 17725 | text/config | `16059f716e80` |
 | `Wiki/01_Mechanics/MECH_Event_Reward_Appraisal.md` | 15514 | text/config | `4113d2e438fe` |
 | `Wiki/01_Mechanics/MECH_Monster_AI.md` | 18527 | text/config | `2ff996044717` |
-| `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 14441 | text/config | `9b4c34e8a345` |
+| `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 14440 | text/config | `c8db12b927ee` |
 | `Wiki/01_Mechanics/MECH_Quirk_Mental_DB.md` | 13473 | text/config | `c61d31f1c196` |
 | `Wiki/01_Mechanics/MECH_Quirk_Physical_DB.md` | 8299 | text/config | `bf8cf994ea10` |
 | `Wiki/01_Mechanics/MECH_Quirk_R18.md` | 15669 | text/config | `e31eb7ae3c85` |
