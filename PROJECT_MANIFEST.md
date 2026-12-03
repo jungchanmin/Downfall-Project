@@ -4,17 +4,17 @@
 
 ## Repository summary
 
-- Total tracked candidates: 153
-- Text/config candidates: 139
-- Binary/other candidates: 14
+- Total tracked candidates: 224
+- Text/config candidates: 153
+- Binary/other candidates: 71
 
 ## Category summary
 
 | Category | Files |
 |---|---:|
-| Documentation | 22 |
+| Documentation | 24 |
 | GitHub automation | 2 |
-| Other | 39 |
+| Other | 108 |
 | Runtime code | 3 |
 | Tools | 6 |
 | Wiki | 81 |
@@ -23,11 +23,19 @@
 
 | Extension | Files |
 |---|---:|
-| `.md` | 126 |
+| `.md` | 128 |
+| `.asset` | 27 |
+| `.meta` | 25 |
 | `(none)` | 16 |
+| `.cs` | 9 |
 | `.py` | 6 |
-| `.cs` | 3 |
+| `.json` | 3 |
+| `.unity` | 3 |
+| `.asmdef` | 2 |
 | `.yml` | 2 |
+| `.inputactions` | 1 |
+| `.scenetemplate` | 1 |
+| `.txt` | 1 |
 
 ## File inventory
 
@@ -35,11 +43,12 @@
 
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
-| `docs/CONTEXT_CURRENT.md` | 14807 | text/config | `0cbb43f87d02` |
+| `docs/CONTEXT_CURRENT.md` | 15868 | text/config | `1a53f8489c81` |
 | `docs/GITHUB_WORKFLOW.md` | 4804 | text/config | `347e6438da5e` |
-| `docs/PROJECT_INDEX.md` | 19700 | text/config | `db93094961da` |
+| `docs/PROJECT_INDEX.md` | 20026 | text/config | `31837cf9353f` |
 | `docs/WIKI_MIGRATION_BACKLOG.md` | 3457 | text/config | `bc05ffab6f4f` |
 | `docs/ai/SOLO_DEV_AI_TOOLS_TUTORIAL.md` | 18126 | text/config | `6aca143c1b34` |
+| `docs/ai/UNITY_EDITOR_WORKFLOW.md` | 1251 | text/config | `a3674051d489` |
 | `docs/ai/secretary/REVIEW_HANDOFF.md` | 7661 | text/config | `82267152c762` |
 | `docs/ai/secretary/SECRETARY_PROTOCOL.md` | 8418 | text/config | `3c11c0d8f098` |
 | `docs/ai/secretary/SESSION_INITIALIZATION.md` | 4732 | text/config | `31ca506a62ed` |
@@ -57,6 +66,7 @@
 | `docs/governance/PROJECT_CHARTER.md` | 14991 | text/config | `e32ac915b3e5` |
 | `docs/planning/CONFIGUREBOOK_IMPORT_TRACKER.md` | 4480 | text/config | `065d03f77b30` |
 | `docs/planning/PROJECT_STATE.md` | 2659 | text/config | `1be38f3c99ff` |
+| `docs/planning/TECH_SPEC_DayCycle_Prototype.md` | 3324 | text/config | `de88e5e32d70` |
 
 ### GitHub automation
 
@@ -70,7 +80,7 @@
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
 | `.cursorrules` | 2387 | text/config | `e76bdf134f90` |
-| `.gitignore` | 2314 | text/config | `76655752c5df` |
+| `.gitignore` | 2615 | text/config | `2272b2ba8492` |
 | `AGENTS.md` | 23099 | text/config | `d6499bb3bd45` |
 | `ConfigureBook/Events/N18/Morning/RandomEncount/NMR001_Rachel_Azit.md` | 5047 | text/config | `d43c192b26c5` |
 | `ConfigureBook/Events/N18/Morning/RandomEncount/NMR002_Rachel_Azit.md` | 4813 | text/config | `e22531f93803` |
@@ -108,6 +118,75 @@
 | `ConfigureBook/Survivors/Vincent_Adler` | 9543 | binary/other | `554feb456fed` |
 | `ConfigureBook/Survivors/Walter_Wittmann` | 8898 | binary/other | `0ac3595c6e61` |
 | `README.md` | 18 | text/config | `3a9f8931b65b` |
+| `UnityProject/Assets/Editor/DownfallExternalRefresh.cs` | 1393 | text/config | `0de13c31e508` |
+| `UnityProject/Assets/Editor/DownfallExternalRefresh.cs.meta` | 59 | binary/other | `775e54b05a17` |
+| `UnityProject/Assets/Editor.meta` | 172 | binary/other | `9c8eb51ae36b` |
+| `UnityProject/Assets/Scenes/DayCyclePrototype.unity` | 73774 | binary/other | `75e77fd26378` |
+| `UnityProject/Assets/Scenes/DayCyclePrototype.unity.meta` | 155 | binary/other | `46c4cfe18261` |
+| `UnityProject/Assets/Scenes/SampleScene.unity` | 9947 | binary/other | `387d8216a517` |
+| `UnityProject/Assets/Scenes/SampleScene.unity.meta` | 155 | binary/other | `204f446bc135` |
+| `UnityProject/Assets/Scenes.meta` | 172 | binary/other | `a80a7b316e7d` |
+| `UnityProject/Assets/Scripts/Time/DayCycle.cs` | 3451 | text/config | `9659a37b2655` |
+| `UnityProject/Assets/Scripts/Time/DayCycle.cs.meta` | 59 | binary/other | `d5369b0a03cd` |
+| `UnityProject/Assets/Scripts/Time/DayCycleHost.cs` | 842 | text/config | `a69d9fbf7cf8` |
+| `UnityProject/Assets/Scripts/Time/DayCycleHost.cs.meta` | 59 | binary/other | `02699f439f39` |
+| `UnityProject/Assets/Scripts/Time/DayCycleView.cs` | 3290 | text/config | `9aa4033a48a9` |
+| `UnityProject/Assets/Scripts/Time/DayCycleView.cs.meta` | 59 | binary/other | `2f1a7473edfb` |
+| `UnityProject/Assets/Scripts/Time/DayPhase.cs` | 141 | text/config | `6b903eb0e8cc` |
+| `UnityProject/Assets/Scripts/Time/DayPhase.cs.meta` | 59 | binary/other | `b684faa30229` |
+| `UnityProject/Assets/Scripts/Time/Downfall.Time.asmdef` | 102 | text/config | `3d22716be48b` |
+| `UnityProject/Assets/Scripts/Time/Downfall.Time.asmdef.meta` | 166 | binary/other | `27d7ec68409a` |
+| `UnityProject/Assets/Scripts/Time.meta` | 172 | binary/other | `3e753835ad62` |
+| `UnityProject/Assets/Scripts.meta` | 172 | binary/other | `67bdc2831f22` |
+| `UnityProject/Assets/Settings/DefaultVolumeProfile.asset` | 18729 | binary/other | `cb88ac788e6f` |
+| `UnityProject/Assets/Settings/DefaultVolumeProfile.asset.meta` | 189 | binary/other | `037700fc76ee` |
+| `UnityProject/Assets/Settings/InputSystem_Actions.inputactions` | 41005 | binary/other | `1c6cbb519d65` |
+| `UnityProject/Assets/Settings/InputSystem_Actions.inputactions.meta` | 376 | binary/other | `e2df3de96691` |
+| `UnityProject/Assets/Settings/Lit2DSceneTemplate.scenetemplate` | 3942809 | binary/other | `ca928761bf97` |
+| `UnityProject/Assets/Settings/Lit2DSceneTemplate.scenetemplate.meta` | 189 | binary/other | `d4cc0f73332c` |
+| `UnityProject/Assets/Settings/Renderer2D.asset` | 3629 | binary/other | `900455794d0d` |
+| `UnityProject/Assets/Settings/Renderer2D.asset.meta` | 189 | binary/other | `968925200491` |
+| `UnityProject/Assets/Settings/Scenes/URP2DSceneTemplate.unity` | 9881 | binary/other | `f6fb3e91aaa9` |
+| `UnityProject/Assets/Settings/Scenes/URP2DSceneTemplate.unity.meta` | 155 | binary/other | `e7391ff924b7` |
+| `UnityProject/Assets/Settings/Scenes.meta` | 172 | binary/other | `705b24f629af` |
+| `UnityProject/Assets/Settings/UniversalRP.asset` | 4590 | binary/other | `7cdcc79dedad` |
+| `UnityProject/Assets/Settings/UniversalRP.asset.meta` | 189 | binary/other | `8b7653265c1a` |
+| `UnityProject/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset` | 25301 | binary/other | `8bc49270e4b0` |
+| `UnityProject/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset.meta` | 189 | binary/other | `746a38b93f8f` |
+| `UnityProject/Assets/Settings.meta` | 172 | binary/other | `0b5ba35daae6` |
+| `UnityProject/Assets/Tests/EditMode/DayCycleTests.cs` | 6552 | text/config | `d779b7d649dd` |
+| `UnityProject/Assets/Tests/EditMode/DayCycleTests.cs.meta` | 59 | binary/other | `d3c337bc173c` |
+| `UnityProject/Assets/Tests/EditMode/Downfall.Time.EditModeTests.asmdef` | 204 | text/config | `77c9150ad69e` |
+| `UnityProject/Assets/Tests/EditMode/Downfall.Time.EditModeTests.asmdef.meta` | 166 | binary/other | `f4989821b2fc` |
+| `UnityProject/Assets/Tests/EditMode.meta` | 172 | binary/other | `3b356b4373d1` |
+| `UnityProject/Assets/Tests.meta` | 172 | binary/other | `7f775bc21532` |
+| `UnityProject/Packages/manifest.json` | 2295 | text/config | `d957d7b19b0a` |
+| `UnityProject/Packages/packages-lock.json` | 15186 | text/config | `726872497e73` |
+| `UnityProject/ProjectSettings/AudioManager.asset` | 413 | binary/other | `aeedeb3243f0` |
+| `UnityProject/ProjectSettings/ClusterInputManager.asset` | 114 | binary/other | `40e65dd214bf` |
+| `UnityProject/ProjectSettings/DynamicsManager.asset` | 1254 | binary/other | `b7c9a9dc08b9` |
+| `UnityProject/ProjectSettings/EditorBuildSettings.asset` | 401 | binary/other | `58bcbfb23da7` |
+| `UnityProject/ProjectSettings/EditorSettings.asset` | 1585 | binary/other | `fe4a08ad89a9` |
+| `UnityProject/ProjectSettings/GraphicsSettings.asset` | 2559 | binary/other | `bcdb6ee570b5` |
+| `UnityProject/ProjectSettings/InputManager.asset` | 9731 | binary/other | `7a1bb836a100` |
+| `UnityProject/ProjectSettings/MemorySettings.asset` | 1192 | binary/other | `1e8379a461b1` |
+| `UnityProject/ProjectSettings/MultiplayerManager.asset` | 157 | binary/other | `aba89fd1a1dd` |
+| `UnityProject/ProjectSettings/NavMeshAreas.asset` | 1308 | binary/other | `80106cfa7e61` |
+| `UnityProject/ProjectSettings/NetworkManager.asset` | 151 | binary/other | `46395def99a6` |
+| `UnityProject/ProjectSettings/Physics2DSettings.asset` | 2028 | binary/other | `50e61d70bc38` |
+| `UnityProject/ProjectSettings/PresetManager.asset` | 146 | binary/other | `29c125923fe6` |
+| `UnityProject/ProjectSettings/ProjectSettings.asset` | 20698 | binary/other | `56470930273a` |
+| `UnityProject/ProjectSettings/ProjectVersion.txt` | 85 | text/config | `91b35566b263` |
+| `UnityProject/ProjectSettings/QualitySettings.asset` | 10058 | binary/other | `c1ed060f8562` |
+| `UnityProject/ProjectSettings/SceneTemplateSettings.json` | 3535 | text/config | `bb9098b3bfcd` |
+| `UnityProject/ProjectSettings/ShaderGraphSettings.asset` | 556 | binary/other | `5c432c9c73fd` |
+| `UnityProject/ProjectSettings/TagManager.asset` | 378 | binary/other | `8e18b1c820e9` |
+| `UnityProject/ProjectSettings/TimeManager.asset` | 202 | binary/other | `1a83e54adbbd` |
+| `UnityProject/ProjectSettings/URPProjectSettings.asset` | 410 | binary/other | `a3a626cb529c` |
+| `UnityProject/ProjectSettings/UnityConnectSettings.asset` | 1063 | binary/other | `b7dd1e829059` |
+| `UnityProject/ProjectSettings/VFXManager.asset` | 308 | binary/other | `f066c6483919` |
+| `UnityProject/ProjectSettings/VersionControlSettings.asset` | 172 | binary/other | `e199cdfa6a8f` |
+| `UnityProject/ProjectSettings/XRSettings.asset` | 158 | binary/other | `edd2beb4a2e3` |
 
 ### Runtime code
 
@@ -135,7 +214,7 @@
 | `Wiki/00_System/DESIGN_PILLARS.md` | 8784 | text/config | `d09e09e583cf` |
 | `Wiki/00_System/DOCUMENT_RULES.md` | 2706 | text/config | `d1087cbac9a9` |
 | `Wiki/00_System/PROJECT_CANON.md` | 6441 | text/config | `1875eab247bc` |
-| `Wiki/00_System/Wiki_Index.md` | 38559 | text/config | `77fd0a32be8d` |
+| `Wiki/00_System/Wiki_Index.md` | 39352 | text/config | `65d8a3304b47` |
 | `Wiki/00_Templates/EVT_Conveyor_Belt_Master_Prompt.md` | 10003 | text/config | `28c8d951b3c8` |
 | `Wiki/00_Templates/EVT_Interactive.md` | 12053 | text/config | `326da972ccfb` |
 | `Wiki/00_Templates/EVT_Notification.md` | 15413 | text/config | `0fe965526be4` |
