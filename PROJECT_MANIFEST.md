@@ -4,8 +4,8 @@
 
 ## Repository summary
 
-- Total tracked candidates: 150
-- Text/config candidates: 136
+- Total tracked candidates: 153
+- Text/config candidates: 139
 - Binary/other candidates: 14
 
 ## Category summary
@@ -17,13 +17,13 @@
 | Other | 39 |
 | Runtime code | 3 |
 | Tools | 6 |
-| Wiki | 78 |
+| Wiki | 81 |
 
 ## Extension summary
 
 | Extension | Files |
 |---|---:|
-| `.md` | 123 |
+| `.md` | 126 |
 | `(none)` | 16 |
 | `.py` | 6 |
 | `.cs` | 3 |
@@ -35,9 +35,9 @@
 
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
-| `docs/CONTEXT_CURRENT.md` | 13886 | text/config | `63bc82b30f5d` |
+| `docs/CONTEXT_CURRENT.md` | 14807 | text/config | `0cbb43f87d02` |
 | `docs/GITHUB_WORKFLOW.md` | 4804 | text/config | `347e6438da5e` |
-| `docs/PROJECT_INDEX.md` | 18887 | text/config | `0f06b697c30a` |
+| `docs/PROJECT_INDEX.md` | 19700 | text/config | `db93094961da` |
 | `docs/WIKI_MIGRATION_BACKLOG.md` | 3457 | text/config | `bc05ffab6f4f` |
 | `docs/ai/SOLO_DEV_AI_TOOLS_TUTORIAL.md` | 18126 | text/config | `6aca143c1b34` |
 | `docs/ai/secretary/REVIEW_HANDOFF.md` | 7661 | text/config | `82267152c762` |
@@ -143,6 +143,7 @@
 | `Wiki/00_Templates/EVT_Template_v2_Spec.md` | 12291 | text/config | `7329919648d7` |
 | `Wiki/00_Templates/QA_Refactoring_Anchor_Protocol.md` | 5046 | text/config | `2aef4a4f3fde` |
 | `Wiki/00_Templates/Survivor_Lore_Bible_Template.md` | 19288 | text/config | `39469294a693` |
+| `Wiki/01_Mechanics/LOG_Resource_Survival_Ownership_2026-12-03.md` | 1879 | text/config | `c7840bf6fb3a` |
 | `Wiki/01_Mechanics/MECH_Check_System.md` | 19570 | text/config | `8352dfb6a722` |
 | `Wiki/01_Mechanics/MECH_Combat_Action_Runtime_System.md` | 22949 | text/config | `7941849da3ab` |
 | `Wiki/01_Mechanics/MECH_Combat_Action_System.md` | 19504 | text/config | `f8769f30893b` |
@@ -151,18 +152,20 @@
 | `Wiki/01_Mechanics/MECH_Combat_System.md` | 17925 | text/config | `0cd763ebd83a` |
 | `Wiki/01_Mechanics/MECH_Encounter_Resolution_System.md` | 17725 | text/config | `16059f716e80` |
 | `Wiki/01_Mechanics/MECH_Event_Reward_Appraisal.md` | 15514 | text/config | `4113d2e438fe` |
+| `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md` | 2336 | text/config | `2380124d6151` |
 | `Wiki/01_Mechanics/MECH_Monster_AI.md` | 18527 | text/config | `2ff996044717` |
-| `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 14440 | text/config | `c8db12b927ee` |
+| `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 14812 | text/config | `e7a0df4b45fc` |
 | `Wiki/01_Mechanics/MECH_Quirk_Mental_DB.md` | 13473 | text/config | `c61d31f1c196` |
 | `Wiki/01_Mechanics/MECH_Quirk_Physical_DB.md` | 8299 | text/config | `bf8cf994ea10` |
 | `Wiki/01_Mechanics/MECH_Quirk_R18.md` | 15669 | text/config | `e31eb7ae3c85` |
 | `Wiki/01_Mechanics/MECH_R18_Disposition_System.md` | 8835 | text/config | `b3da63b15963` |
 | `Wiki/01_Mechanics/MECH_R18_Memory_Log.md` | 10862 | text/config | `16f597f41383` |
 | `Wiki/01_Mechanics/MECH_R18_Skill_Catalog.md` | 24100 | text/config | `b8aae3b63355` |
-| `Wiki/01_Mechanics/MECH_Resource_System.md` | 18227 | text/config | `732118bc4cd9` |
+| `Wiki/01_Mechanics/MECH_Resource_System.md` | 18976 | text/config | `0e9bbf151ad4` |
 | `Wiki/01_Mechanics/MECH_Skill_Catalog.md` | 14640 | text/config | `5c41173d0542` |
 | `Wiki/01_Mechanics/MECH_Status_Effect_DB.md` | 8113 | text/config | `83fff9caf51f` |
-| `Wiki/01_Mechanics/Time_System.md` | 14219 | text/config | `66b5cbfc735e` |
+| `Wiki/01_Mechanics/MECH_Survival_Meal_System.md` | 2693 | text/config | `90314de29d31` |
+| `Wiki/01_Mechanics/Time_System.md` | 14375 | text/config | `6d2b0b606904` |
 | `Wiki/02_World/Locations/Abandoned_Cabins.md` | 4703 | text/config | `53474f737f8a` |
 | `Wiki/02_World/Locations/Cathedral.md` | 6397 | text/config | `b4aa23fbecd9` |
 | `Wiki/02_World/Locations/Department_Store.md` | 4402 | text/config | `d7b589217219` |
