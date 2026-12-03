@@ -4,7 +4,7 @@ title: NPC Survivor Stat System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 2.0.0
+version: 2.1.0
 
 parent:
   - SYS_Design_Pillars
@@ -212,13 +212,9 @@ NPC가 장기적으로 유지하고 있는 정신적 안정성과 정신적 내�
 
 NPC가 현재 얼마나 충분히 섭취한 상태인지 나타낸다.
 
-기본 범위:
+내부 범위: `-3 ~ 10`. 높을수록 양호하며 경계를 넘지 않는다. 정확한 수치는 플레이어에게 표시하지 않고 구간별 상태와 설명으로 표시한다. 상태 구간, 이름, 세부 효과는 미정이다.
 
-`0 ~ 10`
-
-높을수록 양호하다.
-
-식량 소비량, 식사 횟수와 허기 변화 공식은 Resource System이 소유한다.
+NPC Stats는 생존자별 허기 상태를 소유한다. 식사 배분과 허기 변화 규칙은 `MECH_Survival_Meal_System`, 위치별 식량 수량은 `MECH_Inventory_Storage_System`을 따른다.
 
 ---
 
@@ -677,8 +673,11 @@ HP = 0의 생존 처리
 상태이상에 따른 기벽 획득
 → Quirk System
 
-허기에 따른 자원 소비
-→ Resource System
+식사 및 허기 변화 규칙
+→ MECH_Survival_Meal_System
+
+위치별 식량 수량 변경
+→ MECH_Inventory_Storage_System
 ```
 
 이 원칙을 통해 Stat Definition과 Gameplay Rule을 분리한다.

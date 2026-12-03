@@ -4,7 +4,7 @@ title: Downfall Time System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 2.0.0
+version: 2.1.0
 
 parent:
   - SYS_Project_Canon
@@ -539,15 +539,7 @@ Time System은 Event System에게 현재 Day와 Phase만 제공한다.
 
 # 22. Resource System Boundary
 
-다음은 Resource System이 소유한다.
-
-- 식량 분배
-- 물자 소비
-- 미배급 기록
-- 허기 변화
-- 자원 정산
-
-Time System은 Morning 또는 Day Transition Context만 제공한다.
+Time System은 Morning 또는 Day Transition Context만 제공한다. 식사 배분과 허기 변화 규칙은 `MECH_Survival_Meal_System`, 위치별 물자 수량과 이동은 `MECH_Inventory_Storage_System`, 생존자별 허기 상태는 `MECH_NPC_Stats_System`이 소유한다. Resource 종류와 공통 의미는 `MECH_Resource_System`을 따른다.
 
 ---
 
