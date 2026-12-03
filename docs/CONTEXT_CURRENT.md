@@ -95,6 +95,12 @@ READY FOR CLAWLUNGE RECENT ACTION CONTEXT REVIEW → 최근 유효 Close 교전 
 
 긴 작업의 handoff는 허용된 파일 범위 안에서 Current Phase, 완료 작업, 승인 결정, 변경 파일, 미해결 항목과 다음 작업을 기록한다. 작업 트리의 기존 변경 사항은 `git status`로 확인하고 보존한다. 과거 상세는 Owner, Git History 및 Migration 문서에 남긴다.
 
+## Resource / Survival Development Handoff
+
+2026-12-03 Director 결정으로 식량·금화·부품·장비는 위치별로 보관·배분한다. `MECH_Inventory_Storage_System`은 위치별 실물 수량과 보관·이동, `MECH_Survival_Meal_System`은 식사 배분과 허기 변화 규칙, `MECH_NPC_Stats_System`은 생존자 허기 상태를 소유한다. 공용 식량과 탐험자 개인 식량은 구분한다. 식량 실험은 채택하지 않는다. 허기 UI 구간과 추가 연속 효과의 수치·시점, 사망 시 분실 및 기벽 예외 상세는 미정이다. Owner 문서 경로는 Index Resource Domain을 따른다.
+
+Unity PR #44는 별도 검증과 조건부 병합을 기다린다. 이 브랜치는 main 기준 문서 작업이며 로컬 Combat 변경과 개발 트랙의 최신 미커밋 Context를 포함하지 않는다. 통합 시 양쪽 내용과 최신 main을 보존해 정합화한다.
+
 ## Governance / CI Status
 
 2026-12-02 Director 승인: Project Governance CI 차단 요인(`MECH_NPC_Stats_System` Frontmatter `----` 오류, Lifecycle Status 미허용, `data` Type 미지원)을 `DF-OPS-P0-GOVERNANCE-REPAIR-01` / PR #45로 해결해 main에 병합했고, PR #44에도 main을 반영해 CI가 통과한다. `tools/wiki/build_index.py`는 DOCUMENT_GOVERNANCE §5 Lifecycle Status와 §6 Legacy 상태를 함께 허용하며 `complete`는 `APPROVED`와 구분된다. Authority 필수화는 범위 밖이다. 남은 운영 과제: `Build Wiki Index`와 `Project Governance` 워크플로가 main에 동시에 자동 커밋을 push할 때 발생하는 경쟁 실패.
