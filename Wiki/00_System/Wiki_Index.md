@@ -1,6 +1,6 @@
 # 🗂️ Downfall Wiki Master Index
 
-*Auto-generated on 2026-12-03T12:41:38*  
+*Auto-generated on 2026-12-03T12:58:55*  
 *Total entries: 74*  
 *⚠️ DO NOT EDIT BY HAND — modify each file's frontmatter, then re-run build_index.py.*
 
