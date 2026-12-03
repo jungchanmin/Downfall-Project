@@ -4,7 +4,7 @@ title: Downfall Resource System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 2.0.0
+version: 2.1.0
 
 parent:
   - SYS_Design_Pillars
@@ -46,10 +46,9 @@ last_updated: 2026-10-21
 Resource System은 다음을 소유한다.
 
 - Resource Identity
-- Resource Amount 또는 Resource State
-- Resource 획득
-- Resource 소비
-- Resource 변화
+- Resource 종류와 획득·소비·전환의 공통 의미
+- 위치별 실물 자원의 거래 요청 및 유효성 경계
+- 위치에 귀속되지 않는 Resource의 State
 - Resource 전환을 위한 기본 계약
 - Resource 변경의 유효성
 
@@ -105,11 +104,12 @@ Gain / Spend / Convert
 예:
 
 ```text
-Food = 12
-Parts = 7
-Gold = 4
+아지트 공용 보관소: Food = 12, Parts = 7, Gold = 4
+생존자 개인 소지품: Food = 2
 Fame = 23
 ```
+
+Food, Parts, Gold의 위치별 수량과 이동은 `MECH_Inventory_Storage_System`이 소유한다. 공용 수량은 아지트 보관소의 수량이며 개인 소지품의 수량과 구분한다. 위치별 수량은 각각 하나의 정본만 둔다. Fame과 Clue의 보관 모델은 이 결정으로 확정하지 않는다.
 
 단, 모든 Resource가 반드시 동일한 저장 형태를 사용해야 하는 것은 아니다.
 
@@ -119,83 +119,11 @@ Fame = 23
 
 # 5. Food — 식량
 
-식량은 생존자들의 식사를 제공하기 위한 Core Survival Resource다.
+Food는 식사를 위한 Core Survival Resource다. 아지트의 공용 식량은 공용 보관소 수량으로 관리하고, 탐험 등에서 개인 소지 식량도 존재할 수 있다. 보관 위치, 획득·이동·배분 및 수량의 단일 정본은 `MECH_Inventory_Storage_System`을 따른다.
 
-기본 관리 방식:
+식사 대상, 배분, 허기 변화와 연속 급식·미급식은 `MECH_Survival_Meal_System`이 소유한다. 생존자별 허기 상태 자체는 `MECH_NPC_Stats_System`을 따른다. Time은 Day / Phase Context를 제공한다.
 
-```text
-Pooled Integer Resource
-```
-
-높은 보유량은 장기 생존 안정성을 높인다.
-
----
-
-## 5.1 Food Consumption
-
-식량은 생존자에게 식사를 제공할 때 소비된다.
-
-기본 개념:
-
-```text
-Food
-↓
-Meal / Distribution
-↓
-NPC Hunger State
-```
-
-식량 소비 자체는 Resource System이 처리할 수 있다.
-
-그러나 소비 결과 NPC의 허기가 얼마나 변화하는지는 NPC State / Survival Rule이 소유한다.
-
----
-
-## 5.2 Food Ownership Boundary
-
-Resource System owns:
-
-```text
-현재 식량량
-식량 획득
-식량 소비
-식량 부족 여부
-```
-
-Resource System does not own:
-
-```text
-허기 감소 공식
-굶주림 Damage
-체력 감소
-사망 판정
-불만도 변화
-충성도 변화
-```
-
----
-
-## 5.3 Starvation Rule
-
-기존 문서에는 식량 고갈 시 허기와 체력에 대한 세부 규칙이 존재했다.
-
-그러나 현재 해당 규칙의 정확한 설계 의도가 확인되지 않았다.
-
-따라서:
-
-```text
-UNDEFINED REQUIREMENT
-```
-
-로 처리한다.
-
-현재 확정되는 것은:
-
-> 식량이 부족하면 모든 생존자에게 정상적인 식사를 제공할 수 없다.
-
-까지다.
-
-식량 부족이 허기, 체력, 감정 및 행동에 미치는 정확한 영향은 Survival / NPC State 규칙 검토 시 확정한다.
+Starvation의 구체적인 체력 효과·수치와 적용 시점은 미정이다.
 
 ---
 
@@ -203,13 +131,7 @@ UNDEFINED REQUIREMENT
 
 부품은 제작, 수리와 시설 작업에 사용되는 물질적 Resource다.
 
-기본 관리 방식:
-
-```text
-Pooled Integer Resource
-```
-
-Resource System은 부품의 보유량과 증감을 소유한다.
+아지트 공용 보관소와 개인 소지품 등 위치별 수량 및 이동은 `MECH_Inventory_Storage_System`이 소유한다.
 
 다음은 다른 System이 소유한다.
 
@@ -219,7 +141,7 @@ Resource System은 부품의 보유량과 증감을 소유한다.
 - 수리 비용
 - 제작 판정
 
-해당 시스템은 필요한 Parts의 소비를 Resource System에 요청한다.
+해당 시스템은 필요한 Parts의 배분과 소비를 해당 보관 계약에 따라 요청한다.
 
 ---
 
@@ -227,11 +149,7 @@ Resource System은 부품의 보유량과 증감을 소유한다.
 
 금화는 Downfall에서 특정 거래에 사용되는 Currency Resource다.
 
-기본 관리 방식:
-
-```text
-Pooled Integer Resource
-```
+아지트 공용 보관소와 개인 소지품 등 위치별 수량 및 이동은 `MECH_Inventory_Storage_System`이 소유한다.
 
 대표적인 사용 맥락:
 
@@ -240,7 +158,7 @@ Pooled Integer Resource
 - 뇌물
 - 특수 서비스
 
-Resource System은 금화의 보유량과 증감을 소유한다.
+Resource System은 금화의 자원 의미와 거래 경계를 정의한다.
 
 상품, 가격, 거래 가능 조건은 Trade / Market 관련 System이 소유한다.
 
@@ -476,7 +394,7 @@ Reward:
 - Equipment: Medical Kit
 ```
 
-Food와 Gold는 Resource Change다.
+Food와 Gold 획득은 Resource Change이지만 위치별 실제 수량은 Inventory / Storage가 관리한다.
 
 Medical Kit은 Item Acquisition이다.
 
@@ -629,13 +547,13 @@ Fame Conversion
 → Fame -5
 ```
 
-Event 또는 Feature가 Resource State를 임의로 직접 변경하는 구조는 피한다.
+이 예시는 개념적이다. Food, Parts, Gold의 획득·차감 요청에는 해당 보관 위치가 필요하고 실제 수량 변경은 `MECH_Inventory_Storage_System`이 수행한다. 탐험에서 발견한 식량은 개인 소지품에 들어간다. Event 또는 Feature가 State를 임의로 직접 변경하지 않는다.
 
 ---
 
 # 24. Gain
 
-Resource 획득은 Resource Amount를 증가시킨다.
+Resource 획득은 해당하는 State를 증가시킨다. Food, Parts, Gold는 위치별 Inventory / Storage에 귀속한다.
 
 예:
 
@@ -644,13 +562,13 @@ Gain(Food, 3)
 Gain(Fame, 5)
 ```
 
-정확한 기술 API는 Technical Specification에서 정의한다.
+위 예시의 Food 요청은 위치가 생략된 개념적 표기이며 실제 처리는 위치를 식별해야 한다. 정확한 기술 API는 Technical Specification에서 정의한다.
 
 ---
 
 # 25. Spend
 
-소비 가능한 Resource는 충분한 보유량이 있을 때 감소시킬 수 있다.
+소비 가능한 Resource는 적법하게 사용할 수 있는 위치에 충분한 보유량이 있을 때 감소시킬 수 있다. Food, Parts, Gold와 장비의 배분 및 창고 직접 사용 제한은 `MECH_Inventory_Storage_System`을 따른다.
 
 개념:
 
@@ -814,9 +732,7 @@ Meal resolved
 Hunger changes
 ```
 
-Resource는 Food 소비까지만 소유한다.
-
-Hunger 변화와 그 결과는 NPC State 관련 Owner가 소유한다.
+Food 수량 변경은 Inventory / Storage, 식사와 허기 변화 규칙은 Survival / Meal, 허기 상태는 NPC Stats의 책임이다.
 
 ---
 
@@ -855,13 +771,12 @@ Clue
 Runtime:
 
 ```text
-Food = 8
-Parts = 4
-Gold = 2
+아지트 보관소 Food = 8, Parts = 4, Gold = 2
+생존자 개인 소지품 Food = 2
 Fame = 31
 ```
 
-Runtime 수치를 Definition 데이터에 직접 저장하지 않는다.
+위치별 수량은 Inventory / Storage의 단일 상태를 참조한다. Runtime 수치를 Definition 데이터에 직접 저장하지 않는다.
 
 ---
 
@@ -964,7 +879,7 @@ Reward amount caps
 
 식량이 부족할 때:
 
-- Hunger가 정확히 어떻게 변화하는가
+- 연속 급식 / 미급식에 따른 추가 Hunger 변화량
 - 어느 시점부터 HP가 감소하는가
 - Phase 기준인가 Day 기준인가
 - 다른 Status와 어떻게 상호작용하는가
@@ -999,7 +914,7 @@ Clue Resource Contract
 Resource Gain
 Resource Spend
 Resource Convert
-Resource State
+Resource State (위치별 실물 수량 제외)
 Resource Change Validation
 Resource Change Notification
 ```
@@ -1009,7 +924,8 @@ Resource System does not own:
 ```text
 Equipment
 Relic
-Inventory
+Inventory / Storage 위치별 수량과 배분
+Meal / Hunger 변화 규칙
 Survivor Entity
 Recruitment
 Faction Relationship

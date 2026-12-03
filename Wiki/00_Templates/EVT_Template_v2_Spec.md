@@ -7,7 +7,7 @@ version: 2.1
 summary: "EVT_Notification 의 콘텐츠 다양화·맥락 필터링·한국어 조사 처리·판정 구조를 통합한 v2 템플릿 사양. v2.1: 아이템·유물 획득 블록 확장."
 tags: [system, template, event, schema]
 keywords: [이벤트, 템플릿, 필터링, 조사, 판정, DC, 유물, 아이템, relic_acquire, item_acquire]
-depends_on: [SYS_Manifest, TMPL_EVT_Notification, TMPL_EVT_Interactive, MECH_Resource_System, ITEM_Relic_DB]
+depends_on: [SYS_Manifest, TMPL_EVT_Notification, TMPL_EVT_Interactive, MECH_Resource_System]
 last_updated: 2026-05-21
 ---
 
@@ -191,7 +191,7 @@ resolution:
 
 ### 5-1. relic_acquire 블록
 
-유물 획득 시 사용. `ITEM_Relic_DB.md` 에 등재된 유물만 참조 가능.
+유물 획득 시 사용. `ITEM_Relic_DB.md`(미작성 계획 문서; 작성 전까지 유물 경계는 `MECH_Resource_System` §16 기준)에 등재된 유물만 참조 가능.
 
 ```yaml
 resolution:

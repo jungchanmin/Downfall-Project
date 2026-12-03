@@ -26,7 +26,7 @@ keywords:
 depends_on:
   - LORE_CHAR_Rachel_Lopez
   - SYS_EVT_Template_v2_Spec
-  - BESTIARY_UH028
+  - MONSTER_DB
 emits:
   - Flag_Memory_Rachel_FleshEaterMark
   - Flag_Lore_UH028_Rachel_Targeted

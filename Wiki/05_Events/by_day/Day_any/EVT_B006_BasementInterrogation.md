@@ -1,5 +1,5 @@
 ---
-id: EVT_B022_BasementInterrogation
+id: EVT_B006_BasementInterrogation
 title: 아침의 철장 — 지하실 심문 트랙
 type: event
 status: complete
@@ -45,7 +45,7 @@ last_updated: 2026-06-04
 ---
 
 event_meta:
-  id: EVT_B022_BasementInterrogation
+  id: EVT_B006_BasementInterrogation
   track: B
   family: F3_Internal
   phase: 아침

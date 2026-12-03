@@ -600,7 +600,7 @@ Wiki/01_Mechanics/MECH_NPC_Stats_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 2.0.0
+Version: 2.1.0
 Audit Result: REFACTOR COMPLETE
 
 Purpose:
@@ -621,7 +621,7 @@ Wiki/01_Mechanics/Time_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 2.0.0
+Version: 2.1.0
 Audit Result: REFACTOR COMPLETE
 
 Purpose:
@@ -657,15 +657,36 @@ Wiki/01_Mechanics/MECH_Resource_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 2.0.0
+Version: 2.1.0
 Audit Result: REFACTOR COMPLETE
 
 Purpose:
-Food, Parts, Gold, Fame 및 재검토 중인 Clue의
-Resource State와 획득·소비·전환 계약을 정의한다.
+Food, Parts, Gold, Fame 및 재검토 중인 Clue의 종류와 획득·소비·전환 경계를 정의한다. 식량·금화·부품의 위치별 수량은 Inventory / Storage Owner를 따른다.
 
 Review Flag:
-Clue Mechanics / Starvation Rule remain UNDEFINED.
+Clue Mechanics 및 Starvation의 미정 상세는 계속 UNDEFINED다.
+
+## Inventory / Storage System
+
+ID: `MECH_Inventory_Storage_System`
+Path: `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md`
+Authority: CURRENT
+Status: APPROVED
+Version: 1.0.0
+
+식량, 부품, 금화, 장비의 위치별 수량과 보관·배분 경계를 소유한다.
+
+## Survival / Meal System
+
+ID: `MECH_Survival_Meal_System`
+Path: `Wiki/01_Mechanics/MECH_Survival_Meal_System.md`
+Authority: CURRENT
+Status: APPROVED
+Version: 1.0.0
+
+식사 배분과 허기 변화의 승인된 Gameplay 규칙을 소유한다. 허기 상태는 NPC Stats, 시간 전환은 Time, 위치별 수량은 Inventory / Storage를 따른다.
+
+Work record: `Wiki/01_Mechanics/LOG_Resource_Survival_Ownership_2026-12-03.md` (REFERENCE).
 
 ---
 

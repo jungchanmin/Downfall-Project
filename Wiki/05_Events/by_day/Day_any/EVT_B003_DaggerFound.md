@@ -26,7 +26,7 @@ keywords:
 depends_on:
   - LORE_CHAR_Rachel_Lopez
   - SYS_EVT_Template_v2_Spec
-  - ITEM_Relic_DB
+  - MECH_Resource_System
 emits:
   - Flag_Memory_Rachel_DaggerFound
   - Flag_Item_HighPriestDagger_Owned

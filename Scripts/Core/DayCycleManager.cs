@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Downfall.Core
 {
     /// <summary>
-    /// 하루 5단계(새벽→오전→오후→저녁→밤)와 29일 흐름을 관리한다.
+    /// 하루 5단계(새벽→오전→오후→저녁→밤)와 25일 흐름을 관리한다.
     /// 밤이 끝나면 다음 날로 넘어가며, Pillar 2에 따라 멸망의 날 확률이 선형 증가한다.
     /// </summary>
     public class DayCycleManager : MonoBehaviour
@@ -101,7 +101,7 @@ namespace Downfall.Core
         {
             if (_currentDay >= _data.TotalDays)
             {
-                // 29일 종료 시 동작은 게임 종료 등 상위 시스템에 맡김
+                // 25일 종료 시 동작은 게임 종료 등 상위 시스템에 맡김
                 return;
             }
 
@@ -110,7 +110,7 @@ namespace Downfall.Core
         }
 
         /// <summary>
-        /// 지정 일차에서의 멸망의 날 확률. 1일은 최소값, 29일은 최대값으로 선형 보간.
+        /// 지정 일차에서의 멸망의 날 확률. 1일은 최소값, 25일은 최대값으로 선형 보간.
         /// </summary>
         public float GetDoomsdayProbability(int day)
         {
@@ -127,7 +127,7 @@ namespace Downfall.Core
         /// <summary>에디터/테스트용: 현재 단계와 일차를 강제 설정. 이벤트를 발행한다.</summary>
         public void SetStateForTest(int day, DayPhase phase)
         {
-            _currentDay = Mathf.Clamp(day, 1, _data != null ? _data.TotalDays : 29);
+            _currentDay = Mathf.Clamp(day, 1, _data != null ? _data.TotalDays : 25);
             _currentPhase = phase;
             OnPhaseChanged?.Invoke(_currentPhase);
             OnDayChanged?.Invoke(_currentDay);
