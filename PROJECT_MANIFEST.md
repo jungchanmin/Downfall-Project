@@ -4,9 +4,9 @@
 
 ## Repository summary
 
-- Total tracked candidates: 229
-- Text/config candidates: 156
-- Binary/other candidates: 73
+- Total tracked candidates: 225
+- Text/config candidates: 154
+- Binary/other candidates: 71
 
 ## Category summary
 
@@ -14,7 +14,7 @@
 |---|---:|
 | Documentation | 25 |
 | GitHub automation | 2 |
-| Other | 112 |
+| Other | 108 |
 | Runtime code | 3 |
 | Tools | 6 |
 | Wiki | 81 |
@@ -23,10 +23,10 @@
 
 | Extension | Files |
 |---|---:|
-| `.md` | 130 |
+| `.md` | 129 |
 | `.asset` | 27 |
 | `.meta` | 25 |
-| `(none)` | 18 |
+| `(none)` | 16 |
 | `.cs` | 9 |
 | `.py` | 6 |
 | `.json` | 3 |
@@ -35,7 +35,6 @@
 | `.yml` | 2 |
 | `.inputactions` | 1 |
 | `.scenetemplate` | 1 |
-| `.tag` | 1 |
 | `.txt` | 1 |
 
 ## File inventory
@@ -83,10 +82,6 @@
 |---|---:|---|---|
 | `.cursorrules` | 2387 | text/config | `e76bdf134f90` |
 | `.gitignore` | 2615 | text/config | `2272b2ba8492` |
-| `.pytest_cache/.gitignore` | 37 | text/config | `3ed731b65d06` |
-| `.pytest_cache/CACHEDIR.TAG` | 191 | binary/other | `37dc88ef9a0a` |
-| `.pytest_cache/README.md` | 302 | text/config | `73fd6fccdd80` |
-| `.pytest_cache/v/cache/nodeids` | 2086 | binary/other | `91e8fc6776b2` |
 | `AGENTS.md` | 23099 | text/config | `d6499bb3bd45` |
 | `ConfigureBook/Events/N18/Morning/RandomEncount/NMR001_Rachel_Azit.md` | 5047 | text/config | `d43c192b26c5` |
 | `ConfigureBook/Events/N18/Morning/RandomEncount/NMR002_Rachel_Azit.md` | 4813 | text/config | `e22531f93803` |
