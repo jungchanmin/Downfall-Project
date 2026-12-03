@@ -1,0 +1,6 @@
+{
+  "name": "Downfall.FoodTransfer.EditModeTests",
+  "references": ["Downfall.FoodTransfer", "Downfall.Time"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "includePlatforms": ["Editor"]
+}
