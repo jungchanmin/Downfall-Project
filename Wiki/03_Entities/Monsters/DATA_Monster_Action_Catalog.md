@@ -4,7 +4,7 @@ title: Downfall Monster Action Catalog
 type: data
 authority: CURRENT_CANDIDATE
 status: REVIEW
-version: 1.1.0
+version: 1.5.0
 parent:
   - MECH_Combat_Action_System
 references:
@@ -1203,7 +1203,13 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
     },
     "target_rule": {
       "status": "DIRECTOR_APPROVED",
-      "value": "multiple_enemies_small_aoe"
+      "value": "multiple_enemies_small_aoe",
+      "maximum_targets": 2,
+      "selection": {
+        "primary_target": "MONSTER_AI_NORMAL_TARGET_EVALUATION",
+        "additional_targets": "UP_TO_ONE_OTHER_VALID_CLOSE_ENEMY",
+        "exact_additional_target_weight_and_tie_break": "IMPLEMENTATION_OR_AI_PROFILE_DEFERRED"
+      }
     },
     "position": {
       "status": "DIRECTOR_APPROVED",
@@ -1225,21 +1231,58 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "scope": "NO_ADDITIONAL_ACTION_SPECIFIC_REQUIREMENT",
       "general_eligibility_applies": true
     },
+    "tier": {
+      "status": "REVIEW_REQUIRED"
+    },
     "effects": {
       "status": "DIRECTOR_APPROVED_DIRECTION",
       "items": [
         {
           "type": "damage",
-          "resolution_condition": "check_success"
+          "resolution_condition": "check_success",
+          "configuration_status": "REBALANCE_REQUIRED",
+          "actual_application": "DAMAGE_OWNER_EVALUATES_PER_TARGET"
         },
         {
           "type": "apply_combat_status",
           "status_id": "ST_Stagger",
           "resolution_condition": "check_success",
-          "application_owner": "MECH_Combat_Status_Effect_System"
+          "application_owner": "MECH_Combat_Status_Effect_System",
+          "actual_application": "STATUS_OWNER_DETERMINES_PER_TARGET_APPLICABILITY"
         }
       ],
-      "targets": "VALID_SMALL_AOE_TARGETS_MAX_COUNT_UNDEFINED"
+      "targets": "PRIMARY_PLUS_UP_TO_ONE_ADDITIONAL_VALID_CLOSE_ENEMY",
+      "resolution": {
+        "revalidate_each_target": true,
+        "partial_invalidation": "RESOLVE_REMAINING_VALID_TARGETS",
+        "all_targets_invalid": "FOLLOW_GENERAL_ACTION_RUNTIME_NO_ACTION_SPECIFIC_OVERRIDE",
+        "check_failure": "NO_DAMAGE_OR_STATUS_APPLICATION_REQUESTS"
+      }
+    },
+    "cooldown_rounds": {
+      "status": "REBALANCE_REQUIRED",
+      "value": null,
+      "runtime_contract": "STANDARD_ROUND_COOLDOWN_NO_ACTION_SPECIFIC_OVERRIDE"
+    },
+    "usage_limit": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT"
+    },
+    "telegraph": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "prepared_trigger": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "special_handler_ref": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "position_change": {
+      "monster": "NONE",
+      "targets": "NONE"
     },
     "check": {
       "status": "REQUIRED",
@@ -1248,25 +1291,36 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
         "value": "Combat"
       },
       "configuration_status": "REBALANCE_REQUIRED",
-      "roll_scope": "ONE_ACTION_CHECK_NOT_PER_TARGET"
+      "roll_scope": "ONE_ACTION_CHECK_NOT_PER_TARGET",
+      "shared_result_scope": "ALL_INCLUDED_VALID_TARGETS",
+      "shared_success_gate": [
+        "damage_requests",
+        "apply_ST_Stagger_requests"
+      ]
     }
   },
   "migration": {
     "review": {
-      "record_state": "INCOMPLETE_MIGRATION_RECORD",
+      "record_state": "STRUCTURE_AND_MEANING_APPROVED_BALANCE_PENDING",
+      "runtime_readiness": "NOT_READY_REBALANCE_REQUIRED",
       "role": "DIRECTOR_APPROVED",
-      "tier": "REVIEW_REQUIRED",
+      "tier": "REVIEW_REQUIRED_BALANCE_CLASSIFICATION",
       "target_rule": "DIRECTOR_APPROVED",
       "position_applicability": "DIRECTOR_APPROVED",
       "actor_bands": "NO_ADDITIONAL_ACTION_SPECIFIC_RESTRICTION",
-      "target_bands": "DIRECTOR_APPROVED",
-      "requirements": "DIRECTOR_APPROVED_DIRECTION",
-      "effects": "DIRECTOR_APPROVED_DIRECTION",
-      "check": "DIRECTOR_APPROVED_REQUIRED_AND_SOURCE_NUMERIC_CONFIGURATION_REBALANCE_REQUIRED",
-      "cooldown": "REBALANCE_REQUIRED",
+      "target_bands": "DIRECTOR_APPROVED_CLOSE",
+      "target_selection": "DIRECTOR_APPROVED_PRIMARY_PLUS_UP_TO_ONE_ADDITIONAL_VALID_CLOSE_ENEMY_MAXIMUM_TWO",
+      "requirements": "NO_ADDITIONAL_ACTION_SPECIFIC_REQUIREMENT",
+      "effects": "DIRECTOR_APPROVED_DAMAGE_AND_ST_STAGGER_PER_TARGET_OWNER_APPLICATION",
+      "check": "DIRECTOR_APPROVED_ONE_COMBAT_CHECK_SHARED_ACROSS_INCLUDED_TARGETS_NUMERIC_CONFIGURATION_REBALANCE_REQUIRED",
+      "cooldown": "STANDARD_RUNTIME_CONTRACT_VALUE_REBALANCE_REQUIRED",
+      "usage_limit": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT",
+      "telegraph": "NOT_APPLICABLE",
+      "prepared_trigger": "NOT_APPLICABLE",
+      "special_handler_ref": "NOT_APPLICABLE",
       "damage": "LEGACY_BALANCE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "fx_cover_reduces cover effect LEGACY_ONLY; Small AoE maximum target count UNDEFINED"
+      "risk": "fx_cover_reduces cover effect remains LEGACY_ONLY; Damage, Check Requirement / Difficulty, Cooldown presence / value, Tier, Threat and exact additional-target weight / tie-break remain REBALANCE_REQUIRED or deferred"
     },
     "previous_migration_record": {
       "id": "SK_TailSwipe",
@@ -1340,7 +1394,10 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
     "position": {
       "status": "DIRECTOR_APPROVED",
       "applicability": "APPLICABLE",
-      "actor_bands": "REVIEW_REQUIRED",
+      "actor_bands": {
+        "status": "NO_ADDITIONAL_ACTION_SPECIFIC_RESTRICTION",
+        "general_eligibility_applies": true
+      },
       "target_bands": {
         "status": "DIRECTOR_APPROVED",
         "values": [
@@ -1348,34 +1405,46 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
           "Mid"
         ],
         "scope": "NORMAL_TARGET_ELIGIBILITY"
-      },
-      "ai_tags": {
-        "status": "DIRECTOR_APPROVED",
-        "items": [
-          {
-            "type": "target_preference",
-            "context": "latest_completed_player_action",
-            "signal": "actual_Close_to_Mid_result_attributed_to_original_player_action",
-            "effect": "SOFT_TARGET_PREFERENCE_INPUT",
-            "required_for_action_eligibility": false,
-            "forces_target_selection": false,
-            "runtime_owner": "MECH_Combat_Action_Runtime_System",
-            "selection_owner": "MECH_Monster_AI",
-            "exact_weight": "REBALANCE_REQUIRED"
-          }
-        ]
       }
     },
     "requirements": {
+      "status": "DIRECTOR_APPROVED",
+      "items": [],
+      "scope": "NO_ADDITIONAL_ACTION_SPECIFIC_REQUIREMENT",
+      "general_eligibility_applies": true
+    },
+    "tier": {
       "status": "REVIEW_REQUIRED",
-      "items": null
+      "excluded_values": [
+        "Signature"
+      ],
+      "review_scope": "Basic_or_Advanced_after_full_catalog_classification"
+    },
+    "ai_tags": {
+      "status": "DIRECTOR_APPROVED",
+      "items": [
+        {
+          "type": "target_preference",
+          "context": "latest_completed_player_action",
+          "signal": "actual_Close_to_Mid_result_attributed_to_original_player_action",
+          "effect": "SOFT_POSITIVE_TARGET_PREFERENCE",
+          "required_for_action_eligibility": false,
+          "forces_target_selection": false,
+          "modifies_action_weight": false,
+          "modifies_check_or_effect_values": false,
+          "runtime_owner": "MECH_Combat_Action_Runtime_System",
+          "selection_owner": "MECH_Monster_AI",
+          "exact_weight": "REBALANCE_REQUIRED"
+        }
+      ]
     },
     "effects": {
       "status": "DIRECTOR_APPROVED_DIRECTION",
       "items": [
         {
           "type": "damage",
-          "resolution_condition": "check_success"
+          "resolution_condition": "check_success",
+          "configuration_status": "REBALANCE_REQUIRED"
         },
         {
           "type": "apply_combat_status",
@@ -1384,6 +1453,27 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
           "application_owner": "MECH_Combat_Status_Effect_System"
         }
       ]
+    },
+    "cooldown_rounds": {
+      "status": "REBALANCE_REQUIRED",
+      "value": null,
+      "runtime_contract": "STANDARD_ROUND_COOLDOWN_NO_ACTION_SPECIFIC_OVERRIDE"
+    },
+    "usage_limit": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT"
+    },
+    "telegraph": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "prepared_trigger": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "special_handler_ref": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
     },
     "activation_timing": {
       "status": "DIRECTOR_APPROVED",
@@ -1400,26 +1490,37 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
         "status": "DIRECTOR_APPROVED",
         "value": "Combat"
       },
+      "roll_scope": "ONE_ACTION_CHECK",
+      "shared_success_gate": [
+        "damage",
+        "apply_ST_Pain_request"
+      ],
       "configuration_status": "REBALANCE_REQUIRED"
     }
   },
   "migration": {
     "review": {
-      "record_state": "INCOMPLETE_MIGRATION_RECORD",
+      "record_state": "STRUCTURE_AND_MEANING_APPROVED_BALANCE_PENDING",
+      "runtime_readiness": "NOT_READY_REBALANCE_REQUIRED",
       "role": "DIRECTOR_APPROVED",
-      "tier": "REVIEW_REQUIRED",
+      "tier": "NOT_SIGNATURE_BASIC_OR_ADVANCED_REVIEW_REQUIRED",
+      "threat": "OPTIONAL_FIELD_VALUE_AND_ENUM_NOT_APPROVED",
       "target_rule": "DIRECTOR_APPROVED",
       "position_applicability": "DIRECTOR_APPROVED",
-      "actor_bands": "REVIEW_REQUIRED",
+      "actor_bands": "NO_ADDITIONAL_ACTION_SPECIFIC_RESTRICTION",
       "target_bands": "DIRECTOR_APPROVED_CLOSE_AND_MID",
       "target_preference": "DIRECTOR_APPROVED_RECENT_CLOSE_TO_MID_SOFT_PREFERENCE",
-      "requirements": "REVIEW_REQUIRED",
+      "requirements": "NO_ADDITIONAL_ACTION_SPECIFIC_REQUIREMENT",
       "effects": "DIRECTOR_APPROVED_DIRECTION",
-      "check": "DIRECTOR_APPROVED_REQUIRED_AND_SOURCE_NUMERIC_CONFIGURATION_REBALANCE_REQUIRED",
-      "cooldown": "REBALANCE_REQUIRED",
+      "check": "DIRECTOR_APPROVED_ONE_COMBAT_CHECK_SHARED_SUCCESS_GATE_NUMERIC_CONFIGURATION_REBALANCE_REQUIRED",
+      "cooldown": "STANDARD_RUNTIME_CONTRACT_VALUE_REBALANCE_REQUIRED",
+      "usage_limit": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT",
+      "telegraph": "NOT_APPLICABLE",
+      "prepared_trigger": "NOT_APPLICABLE",
+      "special_handler_ref": "NOT_APPLICABLE",
       "damage": "LEGACY_BALANCE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "Exact Target Preference weight, intelligence profile differences and tie-break remain REBALANCE_REQUIRED; runtime ownership and lifecycle follow TECH_SPEC_ClawLunge_Recent_Action_Context"
+      "risk": "Damage, Check Requirement / Difficulty, Cooldown presence / value, Basic or Advanced Tier, Threat and exact Target Preference weight remain REBALANCE_REQUIRED; runtime ownership and lifecycle follow TECH_SPEC_ClawLunge_Recent_Action_Context"
     },
     "previous_migration_record": {
       "id": "SK_ClawLunge",
@@ -1483,14 +1584,25 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "value": "self"
     },
     "position": {
-      "status": "REVIEW_REQUIRED",
-      "applicability": "UNDEFINED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED"
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE_FOR_SETUP_ACTION",
+      "actor_bands": {
+        "status": "NO_ADDITIONAL_ACTION_SPECIFIC_RESTRICTION",
+        "general_eligibility_applies": true
+      },
+      "target_bands": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Self setup Action; Reactive Trigger Position is defined by the Effect"
+      }
     },
     "requirements": {
-      "status": "REVIEW_REQUIRED",
-      "items": null
+      "status": "DIRECTOR_APPROVED",
+      "items": [],
+      "scope": "NO_ADDITIONAL_ACTION_SPECIFIC_REQUIREMENT",
+      "general_eligibility_applies": true
+    },
+    "tier": {
+      "status": "REVIEW_REQUIRED"
     },
     "effects": {
       "status": "DIRECTOR_APPROVED_DIRECTION",
@@ -1507,12 +1619,37 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
           },
           "counter": {
             "target": "TRIGGERING_ATTACKER",
+            "target_lock": "NO_RETARGET",
             "timing": "TRIGGER_CONSUMED_AND_RESERVED_THEN_ORIGINAL_ACTION_RESOLVES_THEN_REVALIDATE_THEN_COUNTER_RESOLVES_OR_CANCELS_NOT_PREEMPTIVE_INTERRUPT",
-            "effect_direction": "COUNTER_ATTACK_DAMAGE",
-            "damage": "UNDEFINED",
-            "check": "UNDEFINED",
-            "hit_rule": "UNDEFINED",
-            "internal_bite_call": "NOT_APPROVED"
+            "revalidation": {
+              "target_must_remain_valid": true,
+              "attacker_band_before_counter": "Close",
+              "owner_must_remain_counter_capable": true,
+              "failure_result": "CANCEL_COUNTER_NO_RETARGET"
+            },
+            "check": {
+              "status": "REQUIRED",
+              "source": {
+                "status": "DIRECTOR_APPROVED",
+                "value": "Combat"
+              },
+              "roll_scope": "ONE_COUNTER_RESOLUTION_CHECK",
+              "configuration_status": "REBALANCE_REQUIRED"
+            },
+            "effects": {
+              "success": [
+                {
+                  "type": "damage",
+                  "target": "TRIGGERING_ATTACKER",
+                  "configuration_status": "REBALANCE_REQUIRED"
+                }
+              ],
+              "failure": [],
+              "status_application_requests": []
+            },
+            "internal_bite_call": false,
+            "separate_action_selection": false,
+            "separate_cooldown_registration": false
           },
           "consumption": "ONE_TRIGGER_THEN_CONSUMED",
           "next_monster_activation": "NOT_CONSUMED",
@@ -1522,7 +1659,25 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       ]
     },
     "check": {
-      "status": "NOT_APPLICABLE"
+      "status": "NOT_APPLICABLE",
+      "scope": "SETUP_ACTION_ONLY_COUNTER_CHECK_DEFINED_IN_REACTIVE_EFFECT"
+    },
+    "cooldown_rounds": {
+      "status": "REBALANCE_REQUIRED",
+      "value": null,
+      "runtime_contract": "STANDARD_SOURCE_ACTION_ROUND_COOLDOWN_COUNTER_DOES_NOT_REGISTER_AGAIN"
+    },
+    "usage_limit": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT"
+    },
+    "prepared_trigger": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE_REACTIVE_STATE_NOT_PREPARED"
+    },
+    "special_handler_ref": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
     },
     "position_change": {
       "monster": "NONE",
@@ -1531,20 +1686,24 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
   },
   "migration": {
     "review": {
-      "record_state": "INCOMPLETE_MIGRATION_RECORD",
+      "record_state": "STRUCTURE_AND_MEANING_APPROVED_BALANCE_PENDING",
+      "runtime_readiness": "NOT_READY_REBALANCE_REQUIRED",
       "role": "DIRECTOR_APPROVED",
-      "tier": "REVIEW_REQUIRED",
+      "tier": "REVIEW_REQUIRED_BALANCE_CLASSIFICATION",
       "target_rule": "DIRECTOR_APPROVED",
-      "position_applicability": "REVIEW_REQUIRED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED",
-      "requirements": "REVIEW_REQUIRED",
-      "effects": "DIRECTOR_APPROVED_DIRECTION",
-      "check": "DIRECTOR_APPROVED_NOT_APPLICABLE",
-      "cooldown": "REBALANCE_REQUIRED",
+      "position_applicability": "DIRECTOR_APPROVED_SETUP_NOT_APPLICABLE_REACTIVE_TRIGGER_REQUIRES_ATTACKER_CLOSE",
+      "actor_bands": "NO_ADDITIONAL_ACTION_SPECIFIC_RESTRICTION",
+      "target_bands": "NOT_APPLICABLE_SELF_SETUP",
+      "requirements": "NO_ADDITIONAL_ACTION_SPECIFIC_REQUIREMENT",
+      "effects": "DIRECTOR_APPROVED_COUNTER_DAMAGE_ONLY_NO_STATUS_NO_INTERNAL_BITE",
+      "check": "DIRECTOR_APPROVED_SETUP_NOT_APPLICABLE_COUNTER_ONE_COMBAT_CHECK_CONFIGURATION_REBALANCE_REQUIRED",
+      "cooldown": "STANDARD_SOURCE_ACTION_RUNTIME_CONTRACT_VALUE_REBALANCE_REQUIRED_COUNTER_NO_SEPARATE_REGISTRATION",
+      "usage_limit": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT",
+      "prepared_trigger": "NOT_APPLICABLE_REACTIVE_STATE_NOT_PREPARED",
+      "special_handler_ref": "NOT_APPLICABLE",
       "damage": "LEGACY_BALANCE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "Earlier review left original attack / counter order UNDEFINED; current approved Runtime contract resolves original Action first, then revalidates and resolves or cancels Counter. Per-action counter damage / check / status and detailed eligibility remain UNDEFINED; legacy fx_wary_branch retained, automatic Bite / Claw / trap detection not promoted"
+      "risk": "Counter Damage, Combat Check Requirement / Difficulty, source Action Cooldown presence / value, Tier and Threat remain REBALANCE_REQUIRED or deferred; legacy fx_wary_branch retained; automatic Bite / Claw branches and trap detection not promoted"
     },
     "previous_migration_record": {
       "id": "SK_WaryStep",
@@ -1601,56 +1760,106 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
     "id": "SK_Stab",
     "name": "찌르기",
     "role": {
-      "status": "SOURCE_SUPPORTED",
+      "status": "DIRECTOR_APPROVED",
       "value": "attack"
     },
     "target_rule": {
-      "status": "REVIEW_REQUIRED",
-      "value": null
+      "status": "DIRECTOR_APPROVED",
+      "value": "single_enemy"
     },
     "position": {
-      "status": "REVIEW_REQUIRED",
-      "applicability": "UNDEFINED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED"
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "APPLICABLE_TO_TARGET",
+      "actor_bands": {
+        "status": "NOT_APPLICABLE_FOR_MONSTER_ACTOR"
+      },
+      "target_bands": {
+        "status": "DIRECTOR_APPROVED",
+        "values": [
+          "Close"
+        ]
+      }
     },
     "requirements": {
-      "status": "SOURCE_EXPLICIT",
+      "status": "DIRECTOR_APPROVED",
       "items": [
         {
           "type": "equipment_requirement",
-          "condition": "weapon_held"
+          "condition": "compatible_dagger_equipped",
+          "eligibility_owner": "EQUIPMENT_OWNER"
         }
       ]
     },
+    "tier": {
+      "status": "REVIEW_REQUIRED"
+    },
     "effects": {
-      "status": "REVIEW_REQUIRED",
+      "status": "DIRECTOR_APPROVED_DIRECTION",
       "items": [
         {
-          "type": "damage"
+          "type": "damage",
+          "resolution_condition": "check_success",
+          "configuration_status": "REBALANCE_REQUIRED"
         },
         {
           "type": "apply_combat_status",
-          "status_id": "ST_Bleed"
+          "status_id": "ST_Bleed",
+          "resolution_condition": "check_success",
+          "application_owner": "MECH_Combat_Status_Effect_System"
         }
       ]
+    },
+    "check": {
+      "status": "REQUIRED",
+      "source": {
+        "status": "DIRECTOR_APPROVED",
+        "value": "Combat"
+      },
+      "roll_scope": "ONE_ACTION_CHECK",
+      "shared_success_gate": [
+        "damage",
+        "apply_ST_Bleed_request"
+      ],
+      "configuration_status": "REBALANCE_REQUIRED"
+    },
+    "cooldown_rounds": {
+      "status": "REBALANCE_REQUIRED",
+      "value": null
+    },
+    "usage_limit": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT"
+    },
+    "prepared_trigger": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "special_handler_ref": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "position_change": {
+      "monster": "NONE",
+      "target": "NONE"
     }
   },
   "migration": {
     "review": {
-      "record_state": "INCOMPLETE_MIGRATION_RECORD",
-      "role": "SOURCE_EXPLICIT",
-      "tier": "REVIEW_REQUIRED",
-      "target_rule": "REVIEW_REQUIRED",
-      "position_applicability": "REVIEW_REQUIRED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED",
-      "requirements": "SOURCE_EXPLICIT",
-      "effects": "REVIEW_REQUIRED",
-      "check": "REBALANCE_REQUIRED",
+      "record_state": "STRUCTURE_AND_MEANING_APPROVED_BALANCE_PENDING",
+      "runtime_readiness": "NOT_READY_REBALANCE_REQUIRED",
+      "role": "DIRECTOR_APPROVED",
+      "tier": "REVIEW_REQUIRED_BALANCE_CLASSIFICATION",
+      "target_rule": "DIRECTOR_APPROVED_SINGLE_ENEMY",
+      "position_applicability": "DIRECTOR_APPROVED_TARGET_CLOSE",
+      "actor_bands": "NOT_APPLICABLE_FOR_MONSTER_ACTOR",
+      "target_bands": "DIRECTOR_APPROVED_CLOSE",
+      "requirements": "DIRECTOR_APPROVED_COMPATIBLE_DAGGER_EQUIPPED_OWNER_PROVIDED",
+      "effects": "DIRECTOR_APPROVED_DAMAGE_AND_ST_BLEED_SHARED_SUCCESS_GATE",
+      "check": "DIRECTOR_APPROVED_ONE_COMBAT_CHECK_CONFIGURATION_REBALANCE_REQUIRED",
       "cooldown": "REBALANCE_REQUIRED",
       "damage": "LEGACY_BALANCE",
-      "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY"
+      "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
+      "risk": "Damage, ST_Bleed details, Check Requirement / Difficulty, Cooldown, Tier and Threat remain REBALANCE_REQUIRED or Owner-defined"
     },
     "previous_migration_record": {
       "id": "SK_Stab",
@@ -1711,53 +1920,99 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
     "id": "SK_Brandmark",
     "name": "낙인새기기",
     "role": {
-      "status": "SOURCE_SUPPORTED",
+      "status": "DIRECTOR_APPROVED",
       "value": "control"
     },
     "target_rule": {
-      "status": "REVIEW_REQUIRED",
-      "value": null
+      "status": "DIRECTOR_APPROVED",
+      "value": "single_enemy"
     },
     "position": {
-      "status": "REVIEW_REQUIRED",
-      "applicability": "UNDEFINED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED"
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "APPLICABLE_TO_TARGET",
+      "actor_bands": {
+        "status": "NOT_APPLICABLE_FOR_MONSTER_ACTOR"
+      },
+      "target_bands": {
+        "status": "DIRECTOR_APPROVED",
+        "values": [
+          "Close"
+        ]
+      }
     },
     "requirements": {
-      "status": "SOURCE_EXPLICIT",
+      "status": "DIRECTOR_APPROVED",
       "items": [
         {
           "type": "equipment_requirement",
-          "condition": "weapon_held"
+          "condition": "compatible_dagger_equipped",
+          "eligibility_owner": "EQUIPMENT_OWNER"
         }
       ]
     },
+    "tier": {
+      "status": "REVIEW_REQUIRED"
+    },
     "effects": {
-      "status": "REVIEW_REQUIRED",
+      "status": "DIRECTOR_APPROVED_DIRECTION",
       "items": [
         {
           "type": "apply_combat_status",
-          "status_id": "ST_Brand"
+          "status_id": "ST_Brand",
+          "resolution_condition": "check_success",
+          "application_owner": "MECH_Combat_Status_Effect_System"
         }
-      ]
+      ],
+      "damage": "NOT_APPLICABLE"
+    },
+    "check": {
+      "status": "REQUIRED",
+      "source": {
+        "status": "DIRECTOR_APPROVED",
+        "value": "Combat"
+      },
+      "roll_scope": "ONE_ACTION_CHECK",
+      "success_gate": "apply_ST_Brand_request",
+      "configuration_status": "REBALANCE_REQUIRED"
+    },
+    "cooldown_rounds": {
+      "status": "REBALANCE_REQUIRED",
+      "value": null
+    },
+    "usage_limit": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT"
+    },
+    "prepared_trigger": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "special_handler_ref": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "position_change": {
+      "monster": "NONE",
+      "target": "NONE"
     }
   },
   "migration": {
     "review": {
-      "record_state": "INCOMPLETE_MIGRATION_RECORD",
-      "role": "SOURCE_EXPLICIT",
-      "tier": "REVIEW_REQUIRED",
-      "target_rule": "REVIEW_REQUIRED",
-      "position_applicability": "REVIEW_REQUIRED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED",
-      "requirements": "SOURCE_EXPLICIT",
-      "effects": "REVIEW_REQUIRED",
-      "check": "REBALANCE_REQUIRED",
+      "record_state": "STRUCTURE_AND_MEANING_APPROVED_BALANCE_PENDING",
+      "runtime_readiness": "NOT_READY_REBALANCE_REQUIRED",
+      "role": "DIRECTOR_APPROVED",
+      "tier": "REVIEW_REQUIRED_BALANCE_CLASSIFICATION",
+      "target_rule": "DIRECTOR_APPROVED_SINGLE_ENEMY",
+      "position_applicability": "DIRECTOR_APPROVED_TARGET_CLOSE",
+      "actor_bands": "NOT_APPLICABLE_FOR_MONSTER_ACTOR",
+      "target_bands": "DIRECTOR_APPROVED_CLOSE",
+      "requirements": "DIRECTOR_APPROVED_COMPATIBLE_DAGGER_EQUIPPED_OWNER_PROVIDED",
+      "effects": "DIRECTOR_APPROVED_ST_BRAND_ONLY_NO_DAMAGE",
+      "check": "DIRECTOR_APPROVED_ONE_COMBAT_CHECK_CONFIGURATION_REBALANCE_REQUIRED",
       "cooldown": "REBALANCE_REQUIRED",
-      "damage": "LEGACY_BALANCE",
-      "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY"
+      "damage": "NOT_APPLICABLE",
+      "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
+      "risk": "ST_Brand details and future consumer / consumption rules, Check Requirement / Difficulty, Cooldown, Tier and Threat remain REBALANCE_REQUIRED or Owner-defined"
     },
     "previous_migration_record": {
       "id": "SK_Brandmark",
@@ -1906,53 +2161,102 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
     "id": "SK_AimedShot",
     "name": "정조준 격발",
     "role": {
-      "status": "SOURCE_SUPPORTED",
+      "status": "DIRECTOR_APPROVED",
       "value": "attack"
     },
     "target_rule": {
-      "status": "REVIEW_REQUIRED",
-      "value": null
+      "status": "DIRECTOR_APPROVED",
+      "value": "single_enemy"
     },
     "position": {
-      "status": "REVIEW_REQUIRED",
-      "applicability": "UNDEFINED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED"
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "CONTEXT_ONLY_NO_MONSTER_ACTION_ELIGIBILITY_RESTRICTION",
+      "actor_bands": {
+        "status": "NOT_APPLICABLE_FOR_MONSTER_ACTOR",
+        "survivor_consumer_boundary": "MID_OR_FAR_ACTOR_ALLOWED_CLOSE_ACTOR_NOT_ALLOWED"
+      },
+      "target_bands": {
+        "status": "NO_ELIGIBILITY_RESTRICTION",
+        "values": [
+          "Close",
+          "Mid",
+          "Far"
+        ],
+        "accuracy_modifier_by_target_band": "REBALANCE_REQUIRED"
+      }
     },
     "requirements": {
-      "status": "SOURCE_EXPLICIT",
+      "status": "DIRECTOR_APPROVED",
       "items": [
         {
           "type": "equipment_requirement",
-          "condition": "weapon_held"
+          "condition": "firearm_equipped_and_usable",
+          "eligibility_owner": "EQUIPMENT_OWNER"
         }
       ]
     },
+    "tier": {
+      "status": "REVIEW_REQUIRED"
+    },
     "effects": {
-      "status": "REVIEW_REQUIRED",
+      "status": "DIRECTOR_APPROVED_DIRECTION",
       "items": [
         {
-          "type": "damage"
+          "type": "damage",
+          "resolution_condition": "check_success",
+          "configuration_status": "REBALANCE_REQUIRED"
         }
       ]
+    },
+    "check": {
+      "status": "REQUIRED",
+      "source": {
+        "status": "DIRECTOR_APPROVED",
+        "value": "Combat"
+      },
+      "roll_scope": "ONE_ACTION_CHECK",
+      "success_gate": "damage_request",
+      "configuration_status": "REBALANCE_REQUIRED"
+    },
+    "cooldown_rounds": {
+      "status": "REBALANCE_REQUIRED",
+      "value": null
+    },
+    "usage_limit": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT"
+    },
+    "prepared_trigger": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "special_handler_ref": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE_LEGACY_WEAPON_TYPE_VARIANT_NOT_PROMOTED"
+    },
+    "position_change": {
+      "monster": "NONE",
+      "target": "NONE"
     }
   },
   "migration": {
     "review": {
-      "record_state": "INCOMPLETE_MIGRATION_RECORD",
-      "role": "SOURCE_EXPLICIT",
-      "tier": "REVIEW_REQUIRED",
-      "target_rule": "REVIEW_REQUIRED",
-      "position_applicability": "REVIEW_REQUIRED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED",
-      "requirements": "SOURCE_EXPLICIT",
-      "effects": "REVIEW_REQUIRED",
-      "check": "REBALANCE_REQUIRED",
+      "record_state": "STRUCTURE_AND_MEANING_APPROVED_BALANCE_PENDING",
+      "runtime_readiness": "NOT_READY_REBALANCE_REQUIRED",
+      "role": "DIRECTOR_APPROVED",
+      "tier": "REVIEW_REQUIRED_BALANCE_CLASSIFICATION",
+      "target_rule": "DIRECTOR_APPROVED_SINGLE_ENEMY",
+      "position_applicability": "DIRECTOR_APPROVED_MONSTER_NO_BAND_ELIGIBILITY_RESTRICTION_SURVIVOR_ACTOR_MID_OR_FAR_ONLY",
+      "actor_bands": "NOT_APPLICABLE_FOR_MONSTER_ACTOR",
+      "target_bands": "NO_ELIGIBILITY_RESTRICTION_CLOSE_MID_FAR_VALID",
+      "requirements": "DIRECTOR_APPROVED_FIREARM_EQUIPPED_AND_USABLE_OWNER_PROVIDED",
+      "effects": "DIRECTOR_APPROVED_DAMAGE_ONLY",
+      "check": "DIRECTOR_APPROVED_ONE_COMBAT_CHECK_CONFIGURATION_REBALANCE_REQUIRED",
       "cooldown": "REBALANCE_REQUIRED",
       "damage": "LEGACY_BALANCE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "firearm description versus weapon variant ownership conflict REVIEW_REQUIRED"
+      "legacy_weapon_variant": "NOT_PROMOTED_MONSTER_ACTION_IS_FIREARM_ONLY",
+      "risk": "Damage, Check Requirement / Difficulty, target-band Accuracy modifiers, Cooldown, Tier and Threat remain REBALANCE_REQUIRED; Survivor consumer Actor Band boundary is approved but not a Survivor Action Definition"
     },
     "previous_migration_record": {
       "id": "SK_AimedShot",
@@ -2110,44 +2414,104 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
     "id": "SK_StunGun",
     "name": "스턴건",
     "role": {
-      "status": "SOURCE_SUPPORTED",
+      "status": "DIRECTOR_APPROVED",
       "value": "control"
     },
     "target_rule": {
-      "status": "REVIEW_REQUIRED",
-      "value": null
+      "status": "DIRECTOR_APPROVED",
+      "value": "single_enemy"
     },
     "position": {
-      "status": "REVIEW_REQUIRED",
-      "applicability": "UNDEFINED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED"
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "APPLICABLE_TO_TARGET",
+      "actor_bands": {
+        "status": "NOT_APPLICABLE_FOR_MONSTER_ACTOR"
+      },
+      "target_bands": {
+        "status": "DIRECTOR_APPROVED",
+        "values": [
+          "Close"
+        ]
+      }
     },
     "requirements": {
-      "status": "REVIEW_REQUIRED",
-      "items": null
+      "status": "DIRECTOR_APPROVED",
+      "items": [
+        {
+          "type": "equipment_requirement",
+          "condition": "stun_device_equipped_and_usable",
+          "eligibility_owner": "EQUIPMENT_OWNER"
+        }
+      ]
+    },
+    "tier": {
+      "status": "REVIEW_REQUIRED"
     },
     "effects": {
+      "status": "DIRECTOR_APPROVED_DIRECTION_SELECTOR_PENDING",
+      "items": [
+        {
+          "type": "apply_one_combat_status",
+          "resolution_condition": "check_success",
+          "selection": "MUTUALLY_EXCLUSIVE_ONE",
+          "candidates": [
+            "ST_Stun",
+            "ST_Paralysis"
+          ],
+          "selection_rule": "REVIEW_REQUIRED",
+          "application_owner": "MECH_Combat_Status_Effect_System"
+        }
+      ],
+      "damage": "NOT_APPLICABLE"
+    },
+    "check": {
+      "status": "REQUIRED",
+      "source": {
+        "status": "DIRECTOR_APPROVED",
+        "value": "Combat"
+      },
+      "roll_scope": "ONE_ACTION_CHECK",
+      "success_gate": "apply_exactly_one_control_status_request",
+      "configuration_status": "REBALANCE_REQUIRED"
+    },
+    "cooldown_rounds": {
+      "status": "REBALANCE_REQUIRED",
+      "value": null
+    },
+    "usage_limit": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NO_ADDITIONAL_ACTION_SPECIFIC_LIMIT"
+    },
+    "prepared_trigger": {
+      "status": "DIRECTOR_APPROVED",
+      "applicability": "NOT_APPLICABLE"
+    },
+    "special_handler_ref": {
       "status": "REVIEW_REQUIRED",
-      "items": null
+      "applicability": "PENDING_STATUS_SELECTOR_RULE"
+    },
+    "position_change": {
+      "monster": "NONE",
+      "target": "NONE"
     }
   },
   "migration": {
     "review": {
-      "record_state": "INCOMPLETE_MIGRATION_RECORD",
-      "role": "SOURCE_EXPLICIT",
-      "tier": "REVIEW_REQUIRED",
-      "target_rule": "REVIEW_REQUIRED",
-      "position_applicability": "REVIEW_REQUIRED",
-      "actor_bands": "REVIEW_REQUIRED",
-      "target_bands": "REVIEW_REQUIRED",
-      "requirements": "REVIEW_REQUIRED",
-      "effects": "REVIEW_REQUIRED",
-      "check": "REBALANCE_REQUIRED",
+      "record_state": "STRUCTURE_AND_MEANING_APPROVED_STATUS_SELECTOR_PENDING",
+      "runtime_readiness": "NOT_READY_STATUS_SELECTOR_AND_REBALANCE_REQUIRED",
+      "role": "DIRECTOR_APPROVED",
+      "tier": "REVIEW_REQUIRED_BALANCE_CLASSIFICATION",
+      "target_rule": "DIRECTOR_APPROVED_SINGLE_ENEMY",
+      "position_applicability": "DIRECTOR_APPROVED_TARGET_CLOSE",
+      "actor_bands": "NOT_APPLICABLE_FOR_MONSTER_ACTOR",
+      "target_bands": "DIRECTOR_APPROVED_CLOSE",
+      "requirements": "DIRECTOR_APPROVED_STUN_DEVICE_EQUIPPED_AND_USABLE_OWNER_PROVIDED",
+      "effects": "DIRECTOR_APPROVED_EXACTLY_ONE_OF_ST_STUN_OR_ST_PARALYSIS_SELECTOR_PENDING",
+      "check": "DIRECTOR_APPROVED_ONE_COMBAT_CHECK_CONFIGURATION_REBALANCE_REQUIRED",
       "cooldown": "REBALANCE_REQUIRED",
-      "damage": "LEGACY_BALANCE",
+      "damage": "NOT_APPLICABLE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "ST_Stun or ST_Paralysis selection REVIEW_REQUIRED; equipment requirement REVIEW_REQUIRED"
+      "risk": "ST_Stun or ST_Paralysis selection rule, Check Requirement / Difficulty, Cooldown, Tier and Threat remain REVIEW_REQUIRED or REBALANCE_REQUIRED; broader general-purpose Control Action is a separate future design candidate"
     },
     "previous_migration_record": {
       "id": "SK_StunGun",

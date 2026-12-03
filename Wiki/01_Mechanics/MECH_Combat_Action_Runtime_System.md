@@ -4,7 +4,7 @@ title: Downfall Combat Action Runtime System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 1.1.0
+version: 1.1.1
 
 parent:
   - MECH_Combat_Action_System
@@ -424,7 +424,9 @@ WaryStep은 Trigger Count 1을 가진다. 첫 유효 Trigger에서 해당 Counte
 
 WaryStep Counter Ready는 Setup Resolution 후 시작하여 Owner의 다음 정상 Activation이 시작하기 직전에 미사용 상태가 만료된다. Counter는 다음 정상 Activation을 소비하지 않는다. Reactive Resolution은 Weighted Random, AI Profile, 일반 후보 선택이나 Fallback 선택을 수행하지 않고 Source Action이 정의한 Reactive Effect를 해결한다.
 
-Source Action의 Cooldown은 정상 사용 / Resolution 시 기존 계약에 따라 등록한다. 이후 Counter Trigger만으로 같은 Source Action의 Cooldown을 다시 등록하지 않는다. Counter Resolution이 별도 Action ID를 가지지 않으면 별도 Cooldown도 만들지 않는다. Counter Damage, Check Source / Requirement, Status, Accuracy와 Bite 사용 여부는 이 Contract가 정하지 않는다.
+Source Action의 Cooldown은 정상 사용 / Resolution 시 기존 계약에 따라 등록한다. 이후 Counter Trigger만으로 같은 Source Action의 Cooldown을 다시 등록하지 않는다. Counter Resolution이 별도 Action ID를 가지지 않으면 별도 Cooldown도 만들지 않는다.
+
+첫 Consumer인 WaryStep의 개별 Effect는 `DATA_Monster_Action_Catalog`가 제공한다. Counter Resolution에서 Combat Check 한 번을 요청하고 성공 시 Triggering Attacker에게 Damage만 요청하며, 별도 Status를 요청하거나 `SK_Bite`를 내부 호출하지 않는다. Damage와 Check Difficulty 같은 수치는 Balance 검토까지 보류한다. 이는 모든 Reactive Effect가 Combat Check 또는 Damage를 사용한다는 범용 규칙이 아니다.
 
 ## 23.5 Cleanup / Log / Host Authority
 

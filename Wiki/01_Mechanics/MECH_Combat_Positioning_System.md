@@ -4,7 +4,7 @@ title: Downfall Combat Positioning System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 1.1.0
+version: 1.2.0
 
 parent:
   - MECH_Combat_System
@@ -351,6 +351,12 @@ Positioning은 Band Context, Action Range Validity와 Formation State를 제공�
 Weapon / Action Data는 Optimal Band, Allowed Band, Accuracy / Damage Modifier를 정의할 수 있다.
 이 문서는 개별 무기 밸런스나 Modifier 수치를 소유하지 않는다.
 
+Director 승인된 AimedShot 경계는 다음과 같다. Survivor가 사용하는 형태는 Actor가 Mid 또는 Far일 때
+사용할 수 있고 Close Actor일 때 사용할 수 없다. 이는 Close Target을 금지한다는 뜻이 아니다.
+Monster Action Catalog의 `SK_AimedShot`은 Monster Actor Band 제한과 Survivor Target Band에 따른
+Eligibility 제한이 없으며, Target Band에 따른 Accuracy 등의 패널티는 후속 Weapon / Action Balance가
+정한다.
+
 ---
 
 # 24. Movement Eligibility
@@ -378,9 +384,12 @@ Movement와 Accuracy Modifier는 현재 정의하지 않는다.
 
 # 26. Monster Position
 
-Monster도 필요하면 Position Band Context를 가질 수 있다.
-Survivor ↔ Monster Pair Distance를 생성하지 않는다.
-정확한 Monster Position Data와 Movement Rule은 Action / Monster Data 단계에서 구체화한다.
+Monster도 Position Band Context를 가질 수 있지만 일반 Monster Action은 Monster 자신의 Actor Band를
+기본 사용 제한으로 검사하지 않는다. `SK_Base_Backstep`처럼 Position 또는 Movement를 명시적으로
+소유하는 Action은 승인된 Definition에 따라 Actor Band Context를 사용할 수 있다. Survivor ↔ Monster
+Pair Distance는 생성하지 않는다. Monster Action은 Survivor Target Band에 따른 Target Exposure,
+Priority 또는 Accuracy Context를 사용할 수 있다. 정확한 Monster Position Data와 Movement Rule은
+Action / Monster Data 단계에서 구체화한다.
 
 ---
 

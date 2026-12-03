@@ -4,7 +4,7 @@ title: Downfall Project Documentation Index
 type: governance
 authority: CURRENT
 status: APPROVED
-version: 0.3.0
+version: 0.3.4
 
 parent:
   - GOV_Project_Charter
@@ -400,14 +400,14 @@ Wiki/01_Mechanics/MECH_Combat_Action_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 1.0.0
+Version: 1.1.0
 
 Purpose:
 Combat Action의 공통 Definition, Requirement, Check/Effect 연결 및 Survivor/Monster Action 확장 경계를 정의한다.
 
 Migration Note:
 Monster shared Action의 Migration은
-DATA_Monster_Action_Catalog v1.1에서 진행 중이다.
+DATA_Monster_Action_Catalog v1.5에서 진행 중이다.
 
 MECH_Skill_Catalog v1.3.0은
 Migration verification이 완료될 때까지 Legacy Action Asset Source로 유지한다.
@@ -424,7 +424,7 @@ Wiki/01_Mechanics/MECH_Combat_Action_Runtime_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 1.1.0
+Version: 1.1.1
 
 Purpose:
 Combat Action의 Cooldown, 사용 이력, Prepared / Reactive State, Latest Player Action Context,
@@ -470,7 +470,7 @@ Wiki/01_Mechanics/MECH_Combat_Positioning_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 1.1.0
+Version: 1.2.0
 
 Purpose:
 Close / Mid / Far의 추상 Combat Formation을 통해 무기 운용 거리, 전열/후열, Movement,
@@ -575,7 +575,7 @@ Wiki/03_Entities/Monsters/DATA_Monster_Action_Catalog.md
 
 Authority: CURRENT_CANDIDATE
 Status: REVIEW
-Version: 1.1.0
+Version: 1.5.0
 
 Purpose:
 Monster가 사용하는 실행 가능한 Combat Action의 단일 데이터 출처. `MECH_Combat_Action_System`의 공통 계약을 따르며 Monster는 Action ID만 참조한다.
@@ -681,7 +681,7 @@ Wiki/01_Mechanics/MECH_Monster_AI.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 2.1.0
+Version: 2.1.1
 Audit Result: REFACTOR COMPLETE
 
 Purpose:

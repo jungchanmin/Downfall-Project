@@ -4,7 +4,7 @@ title: Downfall Monster Combat AI System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 2.1.0
+version: 2.1.1
 
 parent:
   - MECH_Combat_System
@@ -202,6 +202,11 @@ Action Runtime이 제공하는 Recent Close-to-Mid Survivor 집합은 ClawLunge�
 입력이다. ClawLunge가 선택되면 현재 유효 Target 중 최근 후퇴 Context와 현재 Position / Status 등
 Owner 제공 Context를 함께 평가해 최종 Target을 선택하고 실행 직전에 다시 검증한다. 최근 후퇴 대상은
 강제 Target이 아니며 정확한 Weight, 지능별 차이와 동률 처리는 후속 AI Profile / Balance 작업이다.
+
+Recent Close-to-Mid Context는 ClawLunge가 선택된 뒤 Target 평가에만 사용하는 soft positive
+Preference다. 이 Context만으로 ClawLunge의 Action Weight, Check, Damage, Status 또는 Cooldown을
+변경하지 않는다. 최근 후퇴 Target이 여러 명이면 모두 같은 Context 대상이며 최종 선택은 현재
+Eligibility와 다른 승인된 Target Context 및 AI Profile을 함께 따른다.
 
 Context가 없거나 Recent 집합이 비어 있는 경우 Preference만 적용하지 않는다. ClawLunge의 Close / Mid
 Target Eligibility를 제거하거나 Action 실패로 처리하지 않는다. Context의 생성·수명·이동 귀속은
