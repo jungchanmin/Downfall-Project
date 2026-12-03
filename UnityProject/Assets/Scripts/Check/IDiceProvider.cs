@@ -1,4 +1,4 @@
-namespace Downfall.Core.Check
+namespace Downfall.Check
 {
     /// <summary>
     /// 난수 공급 분리 (MECH_Check_System §36). 테스트에서는 고정 값을 주입한다.

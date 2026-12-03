@@ -1,6 +1,6 @@
 using System;
 
-namespace Downfall.Core.Check
+namespace Downfall.Check
 {
     /// <summary>
     /// Difficulty Tier → Requirement 매핑. MECH_Check_System §19 (승인된 7/9/11/13/15/17).

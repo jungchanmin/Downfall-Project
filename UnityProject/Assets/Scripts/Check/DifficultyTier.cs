@@ -1,4 +1,4 @@
-namespace Downfall.Core.Check
+namespace Downfall.Check
 {
     /// <summary>
     /// 판정 난이도 Tier. MECH_Check_System §17 / §19 (APPROVED v1.0.0).

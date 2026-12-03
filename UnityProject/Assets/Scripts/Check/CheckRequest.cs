@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Downfall.Core.Check
+namespace Downfall.Check
 {
     /// <summary>
     /// 판정 요청 (MECH_Check_System §6). Actor / Context 필드는 Technical Specification에서

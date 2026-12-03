@@ -1,4 +1,4 @@
-namespace Downfall.Core.Check
+namespace Downfall.Check
 {
     /// <summary>
     /// 출처가 추적되는 정수 Modifier (MECH_Check_System §14).

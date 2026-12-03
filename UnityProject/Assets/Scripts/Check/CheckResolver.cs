@@ -1,6 +1,6 @@
 using System;
 
-namespace Downfall.Core.Check
+namespace Downfall.Check
 {
     /// <summary>
     /// 1d12 Check 해석기. MECH_Check_System (APPROVED v1.0.0) 구현.
@@ -32,23 +32,31 @@ namespace Downfall.Core.Check
             bool guaranteedSuccess = 1 + flatBonus >= request.Requirement;
             bool guaranteedFailure = DieSides + flatBonus < request.Requirement;
 
-            // 1d12는 항상 굴려 결과에 기록한다 (추정: 확정 상황의 Check 생략은 Consumer 책임, §19.1).
-            int roll = dice.RollD12();
-            if (roll < 1 || roll > DieSides)
-                throw new InvalidOperationException($"IDiceProvider.RollD12 returned {roll}; expected 1..{DieSides}.");
-
-            int finalValue = roll + flatBonus;
-            bool baseSuccess = finalValue >= request.Requirement;
-
+            int? roll = null;
+            int? finalValue = null;
             int? fateRoll = null;
             bool fateApplied = false;
+            bool baseSuccess;
+
             if (guaranteedSuccess || guaranteedFailure)
             {
+                // 확정 성공/실패: 일반 1d12는 의미가 없으므로 생략하고 결과를 결정한다 (Director 결정).
+                // 이 경우에만 Fate Override 1d100을 굴린다 (§19.1).
+                baseSuccess = guaranteedSuccess;
                 int d100 = dice.RollD100();
                 if (d100 < 1 || d100 > 100)
                     throw new InvalidOperationException($"IDiceProvider.RollD100 returned {d100}; expected 1..100.");
                 fateRoll = d100;
                 fateApplied = d100 <= FateOverrideFlipMax;
+            }
+            else
+            {
+                int r = dice.RollD12();
+                if (r < 1 || r > DieSides)
+                    throw new InvalidOperationException($"IDiceProvider.RollD12 returned {r}; expected 1..{DieSides}.");
+                roll = r;
+                finalValue = r + flatBonus;
+                baseSuccess = finalValue.Value >= request.Requirement;
             }
 
             return new CheckResult(roll, request.SourceValue, request.Modifiers, rawModifierTotal,

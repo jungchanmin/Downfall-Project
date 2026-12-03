@@ -1,6 +1,6 @@
 using System;
 
-namespace Downfall.Core.Check
+namespace Downfall.Check
 {
     /// <summary>
     /// Composite Check Source 계산 (MECH_Check_System §11.1).

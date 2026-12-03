@@ -1,6 +1,6 @@
 using System;
 
-namespace Downfall.Core.Check
+namespace Downfall.Check
 {
     /// <summary>System.Random 기반 기본 IDiceProvider. 시드 지정 시 재현 가능.</summary>
     public sealed class SystemRandomDiceProvider : IDiceProvider

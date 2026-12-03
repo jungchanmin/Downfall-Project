@@ -1,0 +1,7 @@
+{
+  "name": "Downfall.Check.EditModeTests",
+  "rootNamespace": "Downfall.Check.Tests",
+  "references": ["Downfall.Check"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
