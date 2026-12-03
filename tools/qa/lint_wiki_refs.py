@@ -32,7 +32,6 @@ LEGACY_UNINDEXED = {
     "Wiki/00_System/Planning/04_Solo_Dev_AI_Tools_Tutorial.md",
     "Wiki/00_Templates/EVT_NotificationTest.md",
     "Wiki/02_World/World_Concept.md",
-    "Wiki/03_Entities/Entities.md",
     "Wiki/PROJECT_STATE.md",
 }
 
@@ -117,6 +116,12 @@ def scan() -> tuple[list[str], list[str]]:
                 warnings.append(
                     f"{rel}: filename prefix {file_match.group(1)} != id prefix {id_match.group(1)}"
                 )
+
+        if path.name.startswith("EVT_") and path.stem != doc_id:
+            file_match = EVENT_FILE_RE.match(path.stem)
+            id_match = EVENT_ID_RE.match(doc_id)
+            if file_match and id_match and file_match.group(1) == id_match.group(1):
+                warnings.append(f"{rel}: filename stem '{path.stem}' != id '{doc_id}'")
 
         for key in ("depends_on", "emits", "tags", "keywords"):
             value = meta.get(key)

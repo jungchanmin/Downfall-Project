@@ -7,7 +7,7 @@ summary: 과거 '은빛 칼날' 펜싱 국가대표였으나 동료의 사보타
 tags: [lore, character, survivor, leader_candidate]
 keywords: [레이첼, Rachel, Lopez, 사냥개, 은빛 칼날, 펜싱, 피스트, 리더]
 depends_on:
-  - TMPL_Universal_Survivor_Guide_Bot
+  - TMPL_Survivor_Lore_Bible
 emits:
   - Trait_비정상적_침착함
   - Trait_펜싱_룰

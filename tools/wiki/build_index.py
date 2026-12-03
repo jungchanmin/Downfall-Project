@@ -64,7 +64,6 @@ LEGACY_UNINDEXED = {
     "Wiki/00_System/Planning/04_Solo_Dev_AI_Tools_Tutorial.md",
     "Wiki/00_Templates/EVT_NotificationTest.md",
     "Wiki/02_World/World_Concept.md",
-    "Wiki/03_Entities/Entities.md",
     "Wiki/PROJECT_STATE.md",
 }
 
