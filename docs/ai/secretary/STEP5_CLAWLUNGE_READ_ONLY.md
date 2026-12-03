@@ -70,6 +70,9 @@ Execution Mode: Read-only Investigation / Design Review
 
 CONTEXT_CURRENT에 기록된 다음 의미를 검증 기준으로 사용한다.
 
+아래 목록은 STEP 5 실행 당시의 검증 기준을 보존한다. 2026-11-13 후속 Director 결정으로 현재
+Gameplay 의미가 변경됐으며, 현행 계약은 이 문서 끝의 `후속 Gameplay 결정`과 해당 TECH_SPEC을 따른다.
+
 - ClawLunge는 일반 Monster Activation에서 선택된다.
 - Reaction이 아니다.
 - 직전 Player Action 전 유효한 Close 교전 대상이 해당 Action 중 Close → Mid로 이동한 경우 해당 대상에 대해 추격 Eligibility가 유지된다.
@@ -169,6 +172,14 @@ CONTEXT_CURRENT에 기록된 다음 의미를 검증 기준으로 사용한다.
 - 위 종료 승인은 비서 운영 시험에 한정된다. ClawLunge Gameplay Contract, V001 Runtime Schema 제안 및 Monster Action Catalog의 승인·승격을 뜻하지 않는다. 최근 Context의 Source of Truth와 Runtime Schema는 후속 Director 결정이 필요하다.
 
 근거: [Secretary Session의 V002 검수 및 Director 종료 결정](https://chatgpt.com/c/6aecbc86-a9a0-83ee-9e55-e4c92c4a7c11). 이 기록은 세션의 검수 보고와 Director 지시에 근거한 요약이다. 이 문서 정리 작업에서는 V001 / V002 첨부 원본 보고서와 원본 실행 로그를 직접 확인하지 못했다. Unity 빌드, 자동 테스트 및 Gameplay 시뮬레이션의 통과를 주장하지 않는다.
+
+### 후속 Gameplay 결정
+
+위 종료 기록은 당시의 증거 경계와 미승인 상태를 역사적으로 보존한다. 이후 Director는 2026-11-13에
+ClawLunge Recent Player Action Context의 `A4 / B1 / C1 / D1 / E1 / F1` 결정 세트를 별도로 승인했다.
+현재 Gameplay 및 Runtime 계약은 `TECH_SPEC_ClawLunge_Recent_Action_Context`와 관련 CURRENT / APPROVED
+Owner를 따른다. 이 후속 결정은 STEP 5 운영 시험의 과거 판정이나 V001 / V002 증거 한계를 소급 변경하지 않으며,
+Monster Action Catalog 전체를 승인·승격하지 않는다.
 
 ## v0.2 후속 개선 후보
 

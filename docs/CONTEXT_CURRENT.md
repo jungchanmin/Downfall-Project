@@ -29,6 +29,7 @@ Combat System Refactor → Core Contract 정리 완료 단계 → Monster Action
 - Cooldown N은 사용 후 N개의 완전한 Round 동안 재사용을 막는다. 일반 후보가 0일 때만 Cooldown을 제외한 모든 조건이 유효한 후보를 Fallback 대상으로 삼으며 가장 오래 사용하지 않은 후보를 복구한다. 해당 후보도 없을 때 최종 처리는 미정이다.
 - Prepared는 선행 Action Resolution 성공과 Trigger 충족 후 생성된다. 기본적으로 Telegraph 하나가 Prepared Action 하나에 대응한다. 다음 유효 Activation에서 Target과 Requirement를 재검증하고 실행 또는 Fizzle한다. Fizzle은 Activation을 소비하고 기본 Full Cooldown을 적용한다(승인된 Action별 override 가능). Combat 종료 시 전투 전용 Runtime을 폐기한다.
 - Reactive State는 Prepared와 별개다. 유효한 상대 Attack Attempt에서 Trigger를 소비 / 예약하고 원 Action을 먼저 해결한 뒤 Owner / Attacker / Position Eligibility를 재검증해 Counter를 실행 또는 취소한다. 원 공격의 Miss는 반격을 자동 취소하지 않는다. Combat 종료 시 Reactive 상태와 예약을 폐기한다.
+- ClawLunge Recent Player Action Context는 Combat 공용 Pending / Latest Runtime으로 관리한다. 원 Player Action의 직접 귀속 이동만 수집하고 연결 Reactive Chain 종료 후 Latest를 공개한다. 여러 Monster가 순차 Activation에서 비소비성으로 공유하며 다음 정상 Player Action 종료 시 교체하고 Combat 종료 시 폐기한다.
 
 ## Monster AI / Status
 
@@ -40,9 +41,9 @@ Monster Activation → Hostile Context → Prepared Action 확인 → Available 
 
 Catalog 자체는 `CURRENT_CANDIDATE / REVIEW`다. vNext Schema 방향은 Director 승인 완료이며 §8 문서 반영도 완료됐다.
 
-`DATA_Monster_Action_Catalog`의 Version은 `1.0.0`이며 기존 Action 18개를 보존한다. Batch 1 / 2 / 3의 Check 방향은 승인됐고 필요한 Check의 미확정 설정은 `REBALANCE_REQUIRED`, Legacy Damage는 `LEGACY_BALANCE`다.
+`DATA_Monster_Action_Catalog`의 Version은 `1.5.0`이며 기존 Action 18개를 보존한다. Batch 1 / 2 / 3의 Check 방향은 승인됐고 필요한 Check의 미확정 설정은 `REBALANCE_REQUIRED`, Legacy Damage는 `LEGACY_BALANCE`다.
 
-**BATCH 3 CORE ACTION DIRECTIONS AND COUNTER / REACTIVE RUNTIME MINIMUM CONTRACT APPROVED AND DOCUMENTED → CLAWLUNGE REVIEW / DECISION / APPROVAL REPORTED COMPLETE; DECISION DETAILS AND OWNER INTEGRATION TO VERIFY.** Director 지시에 따라 ClawLunge 결정안의 검수·결정·승인은 완료된 것으로 보고 진행한다. 다만 승인된 개별 선택과 승인 원문은 이 저장소에서 확인되지 않았으며 관련 Owner에 아직 반영되지 않았다. 18개 기록의 Migration Metadata와 원문은 보존한다. Balance Pass는 시작하지 않았고 Catalog는 승격되지 않았다.
+**CLAWLUNGE, TAILSWIPE, WARYSTEP AND WEAPON-BASED SINGLE-TARGET ACTION STRUCTURE / MEANING REVIEWS APPROVED AND DOCUMENTED.** `SK_Stab`, `SK_Brandmark`, `SK_AimedShot`은 구조·의미 승인 및 Balance 보류 상태다. `SK_StunGun`은 Close 단일 대상과 장비·Check·상호 배타적 Status 후보 방향이 승인됐고 Status Selector만 보류한다. 18개 기록의 Migration Metadata와 원문을 보존하며 Balance Pass는 시작하지 않았고 Catalog는 `CURRENT_CANDIDATE / REVIEW`에서 승격되지 않았다.
 
 - Batch 1: Strike는 Single Enemy / Target Close / Damage / Check Required, Source Combat이다. Threaten은 Single Enemy / Target Close + Mid / Check Required, 단일 Source Dialogue이며 성공 시 ST_Cower 적용을 요청한다. 둘 다 무기가 필요 없으며 추가 Actor Band 제한 없이 일반 Eligibility를 따른다.
 - Brace는 Self / Position Not Applicable / Defensive Mitigation / Check Not Applicable이다. 첫 유효 피격 시 완화를 적용하고 소비하며, 피격이 먼저 없으면 사용자 다음 Activation 시작 시 만료한다. 중첩하지 않으며 재사용 시 처리와 Runtime 저장 방식은 미정이다.
@@ -51,9 +52,12 @@ Catalog 자체는 `CURRENT_CANDIDATE / REVIEW`다. vNext Schema 방향은 Direct
 - Grab은 Single Enemy / Target Close / ST_Bound / Combat Check이며 Gate B나 Prepared 후속 행동을 자동 생성하지 않는다. LootEquip은 Single Enemy / Target Close / Bound와 제거 가능한 장비 요구 / Technique Check 후 Item / Equipment Owner에게 제거·이전을 요청한다.
 - Shout은 Action당 Dialogue Check 한 번을 굴리고 성공 시 유효한 Close / Mid 적 모두에게 ST_Cower 적용을 요청한다. 실제 적용 가능 여부는 Status Owner가 결정한다. Grab의 Bound는 이후 일반 Eligibility / AI 선택을 통해 후속 Action을 가능하게 할 수 있다.
 - LootEquip의 제거 가능한 장비 존재 여부는 Item / Equipment Owner가 제공한다. Swing은 Weapon Held와 Damage 요청을 소유하며 필요한 장착 무기 Context는 Resolver에 제공될 수 있다. 무기 수치·속성은 Weapon / Item Owner 영역이며 구체 Owner 계약은 후속 작업이다.
-- Batch 3: Bite는 Close 단일 대상 Combat Check 후 Damage / ST_Bound 요청이며 자동 후속 행동이 없다. TailSwipe는 Close Small AoE에 Combat Action Check 한 번 후 Damage / ST_Stagger 요청을 한다. 대상 수는 미정이고 Cover 효과는 Legacy다.
-- ClawLunge는 정상 Monster Activation에서 선택하며, 직전 Player Action 전 유효한 Close 교전 대상이 그 Action 중 Close → Mid로 이동한 경우 해당 대상에 한해 추격 Eligibility가 유지된다. Reaction이 아니며 양측 Position을 이동하지 않는다. 정확한 최근 교전 / 이동 Context 소유와 Runtime Schema는 후속 검토다.
-- WaryStep은 이동 없는 Self Defense setup이며 Counter Ready ≠ Prepared다. 다음 Monster Activation 직전까지 Close의 Survivor가 이 Monster에 유효한 Hostile Attack을 시도하면 Hit / Miss와 무관하게 Trigger를 소비 / 예약한다. 원 공격 해결 후 재검증하여 Counter를 실행 또는 취소하며 다음 Activation은 정상 진행한다. Catalog의 Resolution Order는 Runtime Owner에 정합화됐다.
+- Batch 3: Bite는 Close 단일 대상 Combat Check 후 Damage / ST_Bound 요청이며 자동 후속 행동이 없다. TailSwipe는 주 대상 1명과 추가 유효 Close 대상 최대 1명, 총 2명의 Small AoE다. Action당 Combat Check 한 번을 공유하고 성공 시 각 유효 대상에게 Damage / ST_Stagger 적용을 개별 요청한다. 일부 대상 무효화 시 남은 유효 대상을 해결하며 Cover 효과는 `LEGACY_ONLY`다.
+- ClawLunge는 정상 Monster Activation에서 선택하는 Close + Mid Single Enemy Attack이며 Monster Actor Band 추가 제한, Action-specific Requirement, Usage Limit, Telegraph, Prepared Trigger와 Special Handler가 없다. Reaction이 아니고 양측 Position을 이동하지 않는다. Monster–Survivor 쌍별 Engagement를 사용하지 않으며 최근 Close → Mid Survivor는 Eligibility나 Action Weight가 아닌 soft positive Target Preference 입력이다. Combat Check 1회의 성공을 Damage / ST_Pain 요청이 공유한다. ClawLunge는 Signature가 아니며 Basic / Advanced, Threat, Damage, Cooldown, Check Requirement / Difficulty와 정확한 Preference Weight는 Balance / 분류 검토까지 보류한다.
+- WaryStep은 이동과 Setup Check가 없는 Self Defense setup이며 Counter Ready ≠ Prepared다. 다음 Monster Activation 직전까지 Close의 Survivor가 이 Monster에 유효한 Hostile Attack을 시도하면 Hit / Miss와 무관하게 Trigger를 소비 / 예약한다. 원 공격 해결 후 Triggering Attacker와 Owner를 재검증하며, 유효하면 Combat Check 한 번 후 성공 시 Damage만 요청하고 실패하면 Effect가 없다. 다른 대상으로 재지정하지 않고 `SK_Bite`나 Status를 호출하지 않으며 Counter가 별도 Cooldown을 등록하지 않는다. 다음 Activation은 정상 진행한다.
+- Stab은 Close 단일 대상에게 Combat Check 후 Damage / ST_Bleed를 요청하고 호환 단검을 요구한다. Brandmark는 Close 단일 대상에게 Combat Check 후 Damage 없이 ST_Brand만 요청하고 호환 단검을 요구한다. Equipment Owner가 실제 장비 적합성을 제공한다.
+- AimedShot은 총기 전용 단일 대상 Monster Action이다. Monster Actor Band와 Survivor Target Band는 Eligibility를 제한하지 않으며 Close / Mid / Far Target이 모두 가능하다. Survivor가 사용하는 형태는 Actor가 Mid / Far일 때만 사용할 수 있고 Close Actor는 사용할 수 없지만 Close Target 자체를 금지하지 않는다. Target Band별 Accuracy 패널티는 Balance 단계까지 보류하며 Legacy Weapon Variant Handler는 승격하지 않는다.
+- StunGun은 사용 가능한 스턴 장비를 요구하는 Close 단일 대상 Combat Check Control Action이다. 성공 시 Damage 없이 ST_Stun 또는 ST_Paralysis 중 정확히 하나를 요청하되 Selector 규칙은 보류한다. 더 보편적인 Control 기술은 별도 미래 Action 후보이며 StunGun 범위를 자동 확장하지 않는다.
 
 - 최종 Definition은 Action ID, Display Name, Role, Target Rule, Position Container, Requirements와 Effects를 필수로 한다. 미확정 기록은 Migration 상태로 보류하며 빈 조건으로 확정하지 않는다.
 - Position Container는 적용 여부를 구분한다. Actor / Target Bands는 Position 적용 시 조건부다. Threat Field는 Optional이며 enum은 보류한다.
@@ -65,31 +69,31 @@ Catalog 자체는 `CURRENT_CANDIDATE / REVIEW`다. vNext Schema 방향은 Direct
 
 - `SK_Grab` / `SK_Bite` / `SK_LootEquip`: Bound 연계가 있으나 Prepared를 자동 확정하지 않는다. Grab Gate B는 Legacy이며 LootEquip의 장비 이관은 Item / Equipment Owner가 담당한다.
 - `SK_Shout`: Legacy 증원 분기는 Encounter / Swarm 또는 별도 Action의 후속 Owner 검토 대상이다.
-- `SK_TailSwipe`: Cover 부분은 `LEGACY_ONLY`이며 Small AoE 최대 대상 수는 미정이다.
-- `SK_WaryStep`: 최소 Reactive Runtime Contract는 승인됐으며 Catalog Resolution Order와 정합화됐다. Legacy 자동 Bite / Claw 및 함정 정보는 승격하지 않는다.
+- `SK_TailSwipe`: Cover 부분은 `LEGACY_ONLY`다. Small AoE는 주 대상과 추가 Close 대상 최대 1명, 총 2명이며 Action당 Check 한 번을 공유한다.
+- `SK_WaryStep`: Reactive Runtime과 Damage-only Counter 구조·의미는 승인됐다. Legacy 자동 Bite / Claw 및 함정 정보는 승격하지 않으며 Damage, Check Difficulty와 Source Cooldown 값은 Balance 검토 대상이다.
 - `SK_OminousPrayer`: Percentage Damage / Quirk Scaling 재검토.
-- `SK_AimedShot`: 총기 설명과 Weapon Variant 책임 / 범위 충돌 검토.
+- `SK_AimedShot`: Monster는 Band Eligibility 제한 없이 총기 전용으로 승인됐다. Target Band별 Accuracy Modifier는 Balance 검토 대상이며 Legacy Weapon Variant는 승격하지 않는다.
 - `SK_CallSupport`: `ST_Reinforce`는 Consumer Migration 전 Legacy Reference; Pending Reinforcement로의 이관 후보.
-- `SK_StunGun`: `ST_Stun` / `ST_Paralysis` 선택 기준과 장비 조건 미확정.
+- `SK_StunGun`: 장비 조건과 상호 배타적 Status 후보는 승인됐으며 `ST_Stun` / `ST_Paralysis` Selector 규칙은 미확정이다. 보편적 Control Action은 별도 미래 후보다.
 
 ## Do Not Reopen Without New Evidence
 
-Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제안으로 되돌리지 않는다: 1d12 Check; Modifier Cap -3..+3; Difficulty 7/9/11/13/15/17; Natural Critical 없음; Fate Override; Equal Weight Composite `Floor(Average())`; Close / Mid / Far; Position Change ≠ Universal Dodge; 기본 1 Action = 1 Band; Frontline Anchor; Line Compression 최대 1 Band / Round; Cover는 Positioning v1 범위 밖; Core의 R18 의존 금지; Round Cooldown; Prepared Fizzle의 Activation 소비; Monster AI Weighted Random.
+Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제안으로 되돌리지 않는다: 1d12 Check; Modifier Cap -3..+3; Difficulty 7/9/11/13/15/17; Natural Critical 없음; Fate Override; Equal Weight Composite `Floor(Average())`; Close / Mid / Far; 일반 Monster Action은 Actor Band를 기본 사용 제한으로 검사하지 않되 명시적 Position / Movement Action은 승인된 Definition을 따름; Position Change ≠ Universal Dodge; 기본 1 Action = 1 Band; Frontline Anchor; Line Compression 최대 1 Band / Round; Cover는 Positioning v1 범위 밖; Core의 R18 의존 금지; Round Cooldown; Prepared Fizzle의 Activation 소비; Monster AI Weighted Random; ClawLunge Close + Mid와 Recent Close → Mid soft Target Preference; Combat 공용 비소비성 Latest Player Action Context; ClawLunge 추가 Actor Band / Requirement / Usage Limit / Telegraph / Prepared / Special Handler 없음; Action당 Combat Check 1회와 Damage / ST_Pain 공유 성공 Gate; ClawLunge는 Signature가 아님; TailSwipe Small AoE 최대 2명; Action당 Combat Check 1회 공유; 대상별 Damage / ST_Stagger 적용 판정; 부분 무효화 시 남은 유효 대상 해결; Cover 효과 `LEGACY_ONLY`; WaryStep Setup Check와 이동 없음; Triggering Attacker 고정; Counter Combat Check 1회 성공 시 Damage-only; Bite / Status / 별도 Counter Cooldown 없음; Stab Damage + ST_Bleed와 단검 Requirement; Brandmark ST_Brand-only와 단검 Requirement; AimedShot Monster Actor Band Eligibility 제한 없음 / 총기 전용 / 모든 Survivor Target Band 가능; Survivor AimedShot Actor Mid/Far 전용; StunGun Close / 스턴 장비 / Damage 없음 / 두 Status 후보 중 하나.
 
 ## Current Open Items
 
 - 18개 Monster Action별 구조 / 의미 검토와 미확정 항목 해소.
 - 나머지 Action별 Band, Role / Tier / Threat와 Check Source 및 Action별 Check Requirement / Difficulty, Cooldown, Damage Balance. Batch 1 / 2의 승인된 Check Source는 Catalog를 따른다.
 - Brace 완화량 / 공식 / 반복 사용 처리 / Runtime 저장 방식, ST_Cower 상세 데이터, Backstep의 Status별 판정은 관련 Owner와 후속 검토한다.
-- Weapon / Item Combat Owner, `SK_AimedShot` Weapon 관계, `SK_StunGun` Status 선택 규칙, `ST_Reinforce` 후속 Owner / Consumer Migration.
+- Weapon / Item Combat Owner의 정확한 장비 Capability 계약, `SK_AimedShot` Target Band별 Accuracy Modifier, `SK_StunGun` Status Selector 규칙, 보편적 Control Action 후보와 `ST_Reinforce` 후속 Owner / Consumer Migration.
 - Opposed Check Formula, Weighted Composite, Universal Great Success / Failure Threshold, Fractional Modifier.
-- Action Runtime Schema와 Fallback Tie-break.
-- WaryStep Counter Damage / Check / Status 및 개별 Effect, Reactive Runtime 정확한 DTO / Event / Sync Schema와 Action별 상세 Eligibility.
-- ClawLunge 결정안의 검수·결정·승인은 Director 지시에 따라 완료로 간주한다. 승인된 구체 선택과 근거를 확인하고, 현재 Owner에 미반영인 최근 유효 Close 교전 대상 / 직전 Player Action 이동 Context의 Source of Truth·Lifecycle·Runtime Schema를 승인 내용과 대조해 정합화한다. 개별 선택은 확인 전 추정하지 않는다.
+- 일반 Action Runtime의 정확한 DTO / Save / Network Schema와 Fallback Tie-break.
+- WaryStep Counter Damage 수치, Combat Check Requirement / Difficulty, Source Cooldown 값과 Reactive Runtime 정확한 DTO / Event / Sync Schema.
+- ClawLunge의 Basic / Advanced Tier, Threat, Damage 공식 / 배율, Cooldown 보유 여부 / 값, Check Requirement / Difficulty와 정확한 Target Preference Weight. Monster 기본 공격력 × Skill 배율 × 판정 구조는 Proposal이며 승인 공식이 아니다.
 
 ## Current Next Task
 
-CLAWLUNGE DECISION / APPROVAL REPORTED COMPLETE → 승인된 구체 결정과 증거 확인 → 관련 Owner에 승인 내용 정합화 → Batch 3 Detail Review. 확인 전 구체 Runtime 규칙을 추정하지 않는다. 수치 Balance는 아직 시작하지 않았다.
+WEAPON-BASED SINGLE-TARGET ACTION REVIEW COMPLETE; STUNGUN SELECTOR PENDING → SPECIAL ACTION OWNER BOUNDARY REVIEW. 다음은 `SK_OminousPrayer`의 정신 피해 / Quirk Scaling과 `SK_CallSupport`의 Pending Reinforcement / Encounter Owner 경계를 별도 핵심 승인 묶음으로 검토한다. 새 승인 없이 배율, 확률, Duration 또는 증원 수치를 추정하지 않는다.
 
 ## Update Rule / Handoff
 
