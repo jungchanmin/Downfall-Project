@@ -1,6 +1,6 @@
 # 🗂️ Downfall Wiki Master Index
 
-*Auto-generated on 2026-12-03T13:00:41*  
+*Auto-generated on 2026-12-03T16:49:49*  
 *Total entries: 74*  
 *⚠️ DO NOT EDIT BY HAND — modify each file's frontmatter, then re-run build_index.py.*
 
@@ -105,7 +105,7 @@
 ### 🟢 `MECH_Combat_Action_Runtime_System.md`
 - **Title:** Downfall Combat Action Runtime System
 - **ID:** `MECH_Combat_Action_Runtime_System` | **Type:** `mechanic`
-- **Summary:** Combat Action의 전투 중 Runtime State, Round 기반 Cooldown, Prepared Action, Reactive State, Telegraph 연계, Fizzle, 사용 이력 및 Runtime Cleanup을 정의한다.
+- **Summary:** Combat Action의 전투 중 Runtime State, Round 기반 Cooldown, Prepared Action, Reactive State, Latest Player Action Context, Telegraph 연계, Fizzle, 사용 이력 및 Runtime Cleanup을 정의한다.
 - **Keywords:** Action Runtime, Cooldown, Prepared Action, Telegraph, Fizzle, Last Used Round, Activation
 
 ### 🟢 `MECH_Combat_Action_System.md`
@@ -117,7 +117,7 @@
 ### 🟢 `MECH_Combat_Positioning_System.md`
 - **Title:** Downfall Combat Positioning System
 - **ID:** `MECH_Combat_Positioning_System` | **Type:** `mechanic`
-- **Summary:** Close / Mid / Far의 추상 Combat Formation을 통해 전열·후열, 무기 운용 거리, 타겟 우선순위, Movement와 Line Compression을 정의한다.
+- **Summary:** Close / Mid / Far의 추상 Combat Formation을 통해 전열·후열, 무기 운용 거리, 타겟 우선순위, Movement, 실제 적용 Position Result와 Line Compression을 정의한다.
 - **Keywords:** Close, Mid, Far, Formation, Movement, Line Compression, Frontline, Target Priority
 
 ### 🟢 `MECH_Combat_Status_Effect_System.md`
@@ -153,7 +153,7 @@
 ### 🟢 `MECH_Monster_AI.md`
 - **Title:** Downfall Monster Combat AI System
 - **ID:** `MECH_Monster_AI` | **Type:** `mechanic`
-- **Summary:** Hostile Encounter에서 Monster가 사용 가능한 Combat Action을 Context와 AI Profile, Action 특성 및 Weighted Random을 통해 선택하는 공통 계약을 정의한다.
+- **Summary:** Hostile Encounter에서 Monster가 Activation마다 교전 상황을 재평가하고 사용 가능한 Combat Action과 Target을 Context, AI Profile, Action 특성 및 Weighted Random을 통해 선택하는 공통 계약을 정의한다.
 - **Keywords:** Monster AI, Action Selection, Eligibility, AI Profile, Weighted Random, Telegraph, Cooldown, Prepared Action
 
 ### 🟢 `MECH_NPC_Stats_System.md`
