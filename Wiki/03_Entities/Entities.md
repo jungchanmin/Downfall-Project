@@ -1,8 +1,8 @@
 ---
 id: ENTITY_Index
 title: Downfall 엔티티 인덱스
-type: entity_index
-status: active
+type: lore_world
+status: complete
 summary: 생존자, 세력, 적대 집단, 광신도, 괴물과 내부 위협 문서의 분류 기준과 진입점을 제공한다.
 tags: [entity, index, survivor, faction, monster]
 keywords: [생존자, 세력, 적대 집단, 광신도, 괴물, 적대자]

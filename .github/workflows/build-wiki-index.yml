@@ -44,17 +44,31 @@ jobs:
           git config user.name  "wiki-bot"
           git config user.email "wiki-bot@users.noreply.github.com"
 
-          # 변경 사항이 있을 때만 커밋
-          if [[ -n "$(git status --porcelain Wiki/00_System/Wiki_Index.md)" ]]; then
-            git add Wiki/00_System/Wiki_Index.md
+          # project-governance.yml 도 main 에 자동 푸시하므로 경합할 수 있다.
+          # 푸시가 거절되면 최신 main 위에서 인덱스를 다시 생성해 재시도한다.
+          for attempt in 1 2 3 4 5; do
+            if [[ -z "$(git status --porcelain Wiki/00_System/Wiki_Index.md)" ]]; then
+              echo "ℹ️  No index changes — nothing to commit."
+              exit 0
+            fi
+            # 매니페스트는 Wiki_Index.md 해시를 포함하므로 같은 커밋에서 함께 갱신한다.
+            python tools/repository/build_manifest.py
+            git add Wiki/00_System/Wiki_Index.md PROJECT_MANIFEST.md
             # [skip ci] 태그로 무한 루프 방지
             git commit -m "chore(wiki): auto-update index [skip ci]"
-            git push
-            echo "✅ Index updated and pushed."
-          else
-            echo "ℹ️  No index changes — nothing to commit."
-          fi
-          
+            if git push origin HEAD:main; then
+              echo "✅ Index updated and pushed."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); regenerating index on latest main."
+            git fetch origin main
+            git reset --hard origin/main
+            python tools/wiki/build_index.py --verbose
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not push index after retries."
+          exit 1
+
       - name: Validate frontmatter (lint mode)
         run: python tools/wiki/build_index.py --check
         # YAML 파싱 오류가 있으면 exit 1 → 커밋 차단
