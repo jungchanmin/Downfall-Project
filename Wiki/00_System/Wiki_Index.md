@@ -1,7 +1,7 @@
 # 🗂️ Downfall Wiki Master Index
 
-*Auto-generated on 2026-12-02T07:46:58*  
-*Total entries: 70*  
+*Auto-generated on 2026-12-03T12:15:31*  
+*Total entries: 73*  
 *⚠️ DO NOT EDIT BY HAND — modify each file's frontmatter, then re-run build_index.py.*
 
 ---
@@ -91,6 +91,11 @@
 
 ## 📁 `01_Mechanics/`
 
+### 🟢 `LOG_Resource_Survival_Ownership_2026-12-03.md`
+- **Title:** Resource and Survival Ownership Work Record
+- **ID:** `LOG_Resource_Survival_Ownership_2026_12_03` | **Type:** `log`
+- **Summary:** 2026-12-03 Director 결정에 따른 자원 위치와 식사 소유권 문서 정합화 기록.
+
 ### 🟢 `MECH_Check_System.md`
 - **Title:** Downfall Check / Resolution System
 - **ID:** `MECH_Check_System` | **Type:** `mechanic`
@@ -139,6 +144,11 @@
 - **Summary:** 완성된 이벤트 출력물(텍스트·선택지)을 입력으로 받아 스탯 패널티·기벽·자원· 판정 난이도를 역방향으로 산정하는 총체적 보상 책정 사양서. 강도 밴드 가산점 모델, 패널티/보상 이중 사다리, 성패 4단 구조, 복합 스탯 판정, 기벽 계열 결정 트리를 규정. Downfall AI Assistant 모드 D(태그·보상·코드 통합)의 상세 사양서 역할.
 - **Keywords:** 보상 책정, 패널티, 강도 밴드, 성패 분기, 복합 판정, 기벽 부여, 자원 보상, 난이도, DC
 - **Depends on:** `SYS_Manifest`, `SYS_Downfall_AI_Assistant`, `MECH_NPC_Stats_System`, `MECH_Resource_System`, `MECH_Quirk_Physical_DB`, `MECH_Quirk_Mental_DB`, `MECH_Quirk_R18_DB`
+
+### 🟢 `MECH_Inventory_Storage_System.md`
+- **Title:** Inventory and Storage System
+- **ID:** `MECH_Inventory_Storage_System` | **Type:** `mechanic`
+- **Summary:** 식량, 금화, 부품 및 장비의 위치별 보관과 배분 경계를 정의한다.
 
 ### 🟢 `MECH_Monster_AI.md`
 - **Title:** Downfall Monster Combat AI System
@@ -211,6 +221,11 @@
 - **Summary:** 모든 상태이상·전투기벽의 정의 단일 출처(single source of truth). 일반 전투·R18·굴복 페이즈 전용을 ID 체계로 통합 관리. 기술 카탈로그·MONSTER_DB는 status_inflict 에 본 DB의 ID를 참조만 한다. 신규 상태이상 도입은 본 DB 등록 + 디렉터 승인 게이트. 중복 정의(같은 이름 다른 효과)를 원천 차단.
 - **Keywords:** 상태이상, 전투기벽, 속박, 고통, 공포, 출혈, 낙인, 최면, 홀림, 광분, 타락욕망, 무방비, 비틀거림, 은신, 절정 여운, 굴복 페이즈, 단일 출처, ID 참조
 - **Depends on:** `SYS_Manifest`, `MECH_Combat_System`, `MECH_Quirk_R18_DB`
+
+### 🟢 `MECH_Survival_Meal_System.md`
+- **Title:** Survival and Meal System
+- **ID:** `MECH_Survival_Meal_System` | **Type:** `mechanic`
+- **Summary:** 승인된 식량 배분, 허기 변화 및 생존 규칙의 경계를 정의한다.
 
 ### 🟢 `Time_System.md`
 - **Title:** Downfall Time System
