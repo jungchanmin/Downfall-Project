@@ -4,7 +4,7 @@ title: Downfall Monster Action Catalog
 type: data
 authority: CURRENT_CANDIDATE
 status: REVIEW
-version: 1.5.0
+version: 1.5.1
 parent:
   - MECH_Combat_Action_System
 references:
@@ -22,7 +22,7 @@ references:
 summary: >
   Legacy Skill Catalog의 실행 Action 18개를 공통 계약에 맞게 구조화한 Migration 데이터.
   기존 수치와 미확정 판정을 분리하고 Monster 고유 행동 및 Passive의 후속 이관 목록을 기록한다.
-last_updated: 2026-11-13
+last_updated: 2026-12-06
 ---
 
 # Downfall Monster Action Catalog
@@ -1100,6 +1100,15 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "scope": "NO_ADDITIONAL_ACTION_SPECIFIC_REQUIREMENT",
       "general_eligibility_applies": true
     },
+    "tier": {
+      "status": "DIRECTOR_APPROVED",
+      "value": "Basic"
+    },
+    "threat": {
+      "status": "DIRECTOR_APPROVED_CANDIDATE",
+      "value": "Normal",
+      "enum": "NORMAL_STRONG_TWO_LEVEL_CANDIDATE_RUNTIME_ENUM_NOT_FINAL"
+    },
     "effects": {
       "status": "DIRECTOR_APPROVED_DIRECTION",
       "items": [
@@ -1129,7 +1138,7 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
     "review": {
       "record_state": "INCOMPLETE_MIGRATION_RECORD",
       "role": "DIRECTOR_APPROVED",
-      "tier": "REVIEW_REQUIRED",
+      "tier": "DIRECTOR_APPROVED_BASIC",
       "target_rule": "DIRECTOR_APPROVED",
       "position_applicability": "DIRECTOR_APPROVED",
       "actor_bands": "NO_ADDITIONAL_ACTION_SPECIFIC_RESTRICTION",
@@ -1140,7 +1149,8 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "cooldown": "REBALANCE_REQUIRED",
       "damage": "LEGACY_BALANCE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "fx_bite_grip legacy action lock not promoted; Bound status rules owned by Status / Eligibility; no automatic Prepared or follow-up"
+      "risk": "fx_bite_grip legacy action lock not promoted; Bound status rules owned by Status / Eligibility; no automatic Prepared or follow-up",
+      "threat": "DIRECTOR_APPROVED_CANDIDATE_NORMAL"
     },
     "previous_migration_record": {
       "id": "SK_Bite",
@@ -1232,7 +1242,13 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "general_eligibility_applies": true
     },
     "tier": {
-      "status": "REVIEW_REQUIRED"
+      "status": "DIRECTOR_APPROVED",
+      "value": "Basic"
+    },
+    "threat": {
+      "status": "DIRECTOR_APPROVED_CANDIDATE",
+      "value": "Normal",
+      "enum": "NORMAL_STRONG_TWO_LEVEL_CANDIDATE_RUNTIME_ENUM_NOT_FINAL"
     },
     "effects": {
       "status": "DIRECTOR_APPROVED_DIRECTION",
@@ -1304,7 +1320,7 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "record_state": "STRUCTURE_AND_MEANING_APPROVED_BALANCE_PENDING",
       "runtime_readiness": "NOT_READY_REBALANCE_REQUIRED",
       "role": "DIRECTOR_APPROVED",
-      "tier": "REVIEW_REQUIRED_BALANCE_CLASSIFICATION",
+      "tier": "DIRECTOR_APPROVED_BASIC",
       "target_rule": "DIRECTOR_APPROVED",
       "position_applicability": "DIRECTOR_APPROVED",
       "actor_bands": "NO_ADDITIONAL_ACTION_SPECIFIC_RESTRICTION",
@@ -1320,7 +1336,8 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "special_handler_ref": "NOT_APPLICABLE",
       "damage": "LEGACY_BALANCE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "fx_cover_reduces cover effect remains LEGACY_ONLY; Damage, Check Requirement / Difficulty, Cooldown presence / value, Tier, Threat and exact additional-target weight / tie-break remain REBALANCE_REQUIRED or deferred"
+      "risk": "fx_cover_reduces cover effect remains LEGACY_ONLY; Damage, Check Requirement / Difficulty, Cooldown presence / value and exact additional-target weight / tie-break remain REBALANCE_REQUIRED or deferred",
+      "threat": "DIRECTOR_APPROVED_CANDIDATE_NORMAL"
     },
     "previous_migration_record": {
       "id": "SK_TailSwipe",
@@ -1602,7 +1619,13 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "general_eligibility_applies": true
     },
     "tier": {
-      "status": "REVIEW_REQUIRED"
+      "status": "DIRECTOR_APPROVED",
+      "value": "Advanced"
+    },
+    "threat": {
+      "status": "DIRECTOR_APPROVED_CANDIDATE",
+      "value": "Strong",
+      "enum": "NORMAL_STRONG_TWO_LEVEL_CANDIDATE_RUNTIME_ENUM_NOT_FINAL"
     },
     "effects": {
       "status": "DIRECTOR_APPROVED_DIRECTION",
@@ -1689,7 +1712,7 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "record_state": "STRUCTURE_AND_MEANING_APPROVED_BALANCE_PENDING",
       "runtime_readiness": "NOT_READY_REBALANCE_REQUIRED",
       "role": "DIRECTOR_APPROVED",
-      "tier": "REVIEW_REQUIRED_BALANCE_CLASSIFICATION",
+      "tier": "DIRECTOR_APPROVED_ADVANCED",
       "target_rule": "DIRECTOR_APPROVED",
       "position_applicability": "DIRECTOR_APPROVED_SETUP_NOT_APPLICABLE_REACTIVE_TRIGGER_REQUIRES_ATTACKER_CLOSE",
       "actor_bands": "NO_ADDITIONAL_ACTION_SPECIFIC_RESTRICTION",
@@ -1703,7 +1726,8 @@ Bite / Grab의 basic Tier는 기존 Migration 기록의 권장 해석이며 승�
       "special_handler_ref": "NOT_APPLICABLE",
       "damage": "LEGACY_BALANCE",
       "source_order": "SOURCE_ORDER_PRESERVED_NO_RUNTIME_PRIORITY",
-      "risk": "Counter Damage, Combat Check Requirement / Difficulty, source Action Cooldown presence / value, Tier and Threat remain REBALANCE_REQUIRED or deferred; legacy fx_wary_branch retained; automatic Bite / Claw branches and trap detection not promoted"
+      "risk": "Counter Damage, Combat Check Requirement / Difficulty, source Action Cooldown presence / value remain REBALANCE_REQUIRED or deferred; legacy fx_wary_branch retained; automatic Bite / Claw branches and trap detection not promoted",
+      "threat": "DIRECTOR_APPROVED_CANDIDATE_STRONG"
     },
     "previous_migration_record": {
       "id": "SK_WaryStep",
