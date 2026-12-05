@@ -672,7 +672,7 @@ ID: `MECH_Inventory_Storage_System`
 Path: `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md`
 Authority: CURRENT
 Status: APPROVED
-Version: 1.0.0
+Version: 1.1.0
 
 식량, 부품, 금화, 장비의 위치별 수량과 보관·배분 경계를 소유한다.
 

@@ -104,6 +104,10 @@ WEAPON-BASED SINGLE-TARGET ACTION REVIEW COMPLETE; STUNGUN SELECTOR PENDING → 
 
 ## Resource / Survival Development Handoff
 
+2026-12-03 Director 추가 지시: Noon 외출 중인 생존자에게 아지트에서 원격 배분하지 않는다. 반면 아지트 내부 이벤트에는 아지트에 남은 가용 장비와 공용 재화를 사용할 수 있다. 장비는 생존자별 소지 개수 제한이 있으나 구체 수치는 미정이다. 식량 이동 첫 시연은 Morning 수동 배분, Noon 외출·개인 획득, Evening 모의 복귀 확인 후 반환으로 한정한다. 아침 전용 수동 배분은 시연 범위다. 구현 명세 후보는 `docs/planning/TECH_SPEC_Food_Transfer_Prototype.md`.
+
+PR #44 DayCycle은 2026-12-03 main에 병합됐다. 식량 이동 시연은 `codex/food-flow-slice`에서 구현·검증 중이며 상세와 한계는 `docs/planning/REPORT_Food_Transfer_Prototype.md`를 따른다. 로드맵은 REVIEW다.
+
 2026-12-03 Director 결정으로 식량·금화·부품·장비는 위치별로 보관·배분한다. `MECH_Inventory_Storage_System`은 위치별 실물 수량과 보관·이동, `MECH_Survival_Meal_System`은 식사 배분과 허기 변화 규칙, `MECH_NPC_Stats_System`은 생존자 허기 상태를 소유한다. 공용 식량과 탐험자 개인 식량은 구분한다. 식량 실험은 채택하지 않는다. 허기 UI 구간과 추가 연속 효과의 수치·시점, 사망 시 분실 및 기벽 예외 상세는 미정이다. Owner 문서 경로는 Index Resource Domain을 따른다.
 
 Unity PR #44는 별도 검증과 조건부 병합을 기다린다. 이 브랜치는 main 기준 문서 작업이며 로컬 Combat 변경과 개발 트랙의 최신 미커밋 Context를 포함하지 않는다. 통합 시 양쪽 내용과 최신 main을 보존해 정합화한다.
