@@ -106,8 +106,16 @@ WEAPON-BASED SINGLE-TARGET ACTION REVIEW COMPLETE; STUNGUN SELECTOR PENDING → 
 
 2026-12-03 Director 결정으로 식량·금화·부품·장비는 위치별로 보관·배분한다. `MECH_Inventory_Storage_System`은 위치별 실물 수량과 보관·이동, `MECH_Survival_Meal_System`은 식사 배분과 허기 변화 규칙, `MECH_NPC_Stats_System`은 생존자 허기 상태를 소유한다. 공용 식량과 탐험자 개인 식량은 구분한다. 식량 실험은 채택하지 않는다. 허기 UI 구간과 추가 연속 효과의 수치·시점, 사망 시 분실 및 기벽 예외 상세는 미정이다. Owner 문서 경로는 Index Resource Domain을 따른다.
 
-Unity PR #44는 별도 검증과 조건부 병합을 기다린다. 이 브랜치는 main 기준 문서 작업이며 로컬 Combat 변경과 개발 트랙의 최신 미커밋 Context를 포함하지 않는다. 통합 시 양쪽 내용과 최신 main을 보존해 정합화한다.
+2026-12-06 로컬 main 확인. PR #51 병합 커밋 `4cad1ea`에 Unity DayCycle과 1d12 Check 구현 및 EditMode 테스트가 포함되어 있다. `acee780`의 격리 복사본에서 EditMode 37/37과 DayCycle Windows 실행 파일의 Day 1 Dawn → Day 2 Dawn을 검증했다. 식량 이동 시연과 Director 화면 확인 기록은 별도 `origin/codex/food-flow-slice`의 `0446480`에 있다. 식량 이동 재사용 검토 후보와 빌드 검증 결과는 [구현 로드맵](planning/IMPLEMENTATION_ROADMAP.md)에 기록했다.
+
+같은 기준점으로 만든 `codex/food-flow-current-main` 작업트리에서 식량 이동 시연을 다시 검증했다. 격리 복사본의 EditMode는 40/40이며 Check 29, Time 8, Food Transfer 3을 포함한다.
+
+첫 하루 빌드는 별도 `DayOneSurvivalPrototype` 씬에서 수동 식사와 시연용 외출·획득·복귀를 DayCycle에 연결한다. 격리 복사본의 EditMode 44/44와 Windows 개발 빌드에서 Day 1 Dawn → Day 2 Dawn을 검증했다. 정식 탐험·복귀 계약은 미정이다. 다음 로드맵 검토는 생존 선택이 관계나 사건에 영향을 주는 첫 대표 장면이다. 세부 범위와 증거는 [하루 생존 빌드 보고서](planning/REPORT_Day_One_Survival.md)에 기록했다.
+
+Windows 개발 빌드는 `DownfallDevelopmentBuild.BuildDayOneWindows` 명령으로 재생성할 수 있다. 기본 빌드 씬 목록을 그대로 둔 격리 복사본에서 빌드와 Day 1 Dawn 진입, 기존 출력 경로 거부, EditMode 44/44를 검증했다. [실행 방법](planning/REPORT_Day_One_Survival.md#windows-개발-빌드-재생성)
+
+첫 하루 내부 테스트용 Windows ZIP을 생성하고 새 폴더에서 301개 파일의 해시와 Day 1 Dawn 진입을 확인했다. 패키지 위치와 검증 범위는 [하루 생존 빌드 보고서](planning/REPORT_Day_One_Survival.md#내부-테스트-패키지)에 있다.
 
 ## Governance / CI Status
 
-2026-12-02 Director 승인: Project Governance CI 차단 요인(`MECH_NPC_Stats_System` Frontmatter `----` 오류, Lifecycle Status 미허용, `data` Type 미지원)을 `DF-OPS-P0-GOVERNANCE-REPAIR-01` / PR #45로 해결해 main에 병합했고, PR #44에도 main을 반영해 CI가 통과한다. `tools/wiki/build_index.py`는 DOCUMENT_GOVERNANCE §5 Lifecycle Status와 §6 Legacy 상태를 함께 허용하며 `complete`는 `APPROVED`와 구분된다. Authority 필수화는 범위 밖이다. 남은 운영 과제: `Build Wiki Index`와 `Project Governance` 워크플로가 main에 동시에 자동 커밋을 push할 때 발생하는 경쟁 실패.
+2026-12-02 Director 승인: Project Governance CI 차단 요인(`MECH_NPC_Stats_System` Frontmatter `----` 오류, Lifecycle Status 미허용, `data` Type 미지원)을 `DF-OPS-P0-GOVERNANCE-REPAIR-01` / PR #45로 해결해 main에 병합했다. `tools/wiki/build_index.py`는 DOCUMENT_GOVERNANCE §5 Lifecycle Status와 §6 Legacy 상태를 함께 허용하며 `complete`는 `APPROVED`와 구분된다. Authority 필수화는 범위 밖이다. 남은 운영 과제는 `Build Wiki Index`와 `Project Governance` 워크플로가 main에 동시에 자동 커밋을 push할 때 발생하는 경쟁 실패다.

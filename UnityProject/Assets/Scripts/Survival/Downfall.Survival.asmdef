@@ -1,0 +1,5 @@
+{
+  "name": "Downfall.Survival",
+  "rootNamespace": "Downfall.Survival",
+  "references": ["Downfall.Time"]
+}
