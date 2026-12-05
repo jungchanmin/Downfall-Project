@@ -84,7 +84,7 @@ last_updated: 2026-12-06
 |---|---|---|---|
 | G1 | 배급 선택(지급·미지급·수량·대상)을 어디에 기록하는가. 일 경계를 넘어 보존하는가 | Meal 규칙은 "마지막 배급 이후 시간", "연속 급식/미급식"을 참조하지만 내부 값과 초기화가 미정이다. 코드는 일 단위 플래그를 초기화한다 | `UNDEFINED REQUIREMENT` |
 | G2 | Event System Contract: 발동 조건 문법, 후보 선정, 가중치, 1회성, 기록 | Event Domain `UNREVIEWED`. 원안은 `trigger.all/any/not`, `event_history`, `flag`를 쓰나 해석 규칙의 Owner가 없다 | `UNDEFINED REQUIREMENT` |
-| G3 | 사건을 언제 평가하는가 | Time Owner는 Dawn에 "World Event 판정"과 Event Token 생성을 두고, 원안 사건은 phase `아침`에 발생한다 | 충돌 가능, §5 참조 |
+| G3 | 사건을 언제 평가하는가 | Time_System은 Dawn 신호에 반응하는 시스템이 World Event 판정과 Event Token을 만든다고 기술하고, 원안 사건은 phase `아침`에 발생한다 | 충돌 가능, §5 참조 |
 | G4 | 한 번만 적용 | 원안의 `event_history`/기억 플래그가 유일한 근거. 복귀 중복 방지(`ConfirmReturn`)와 같은 종류의 멱등 계약이 없다 | `UNDEFINED REQUIREMENT` |
 | G5 | 관계 데이터 모델 | NPC Stats §9: 관계는 Relationship System 소유, 친밀도/신뢰/적대는 NPC 단독 Stat이 아니다. 이벤트 원안은 `친밀도`, `호감도`, `종속도`를 stat처럼 읽는다 | 용어 충돌 + 문서 부재 |
 | G6 | 사건 판정을 1d12 Check와 어떻게 연결하는가 | 원안 `stat_check dc: 12`·보정 `+2/+1/-1/-2`가 승인 Check(1d12, 난이도 7~17, 보정 상한 ±3)와 맞지 않는다. Source Value 산출 미정 | `REBALANCE_REQUIRED` |
@@ -95,7 +95,7 @@ last_updated: 2026-12-06
 
 **CONFLICT-1 — 사건 평가 시점**
 
-- Source A: `Time_System` Dawn: "World Event 판정, Event Token 생성"을 Dawn에서 해당 시스템이 처리한다고 기록한다.
+- Source A: `Time_System` §6 Dawn: World Event 판정과 Event Token 생성은 Time이 소유하지 않고, 해당 시스템이 Dawn 전환 신호에 반응해 처리한다고 기록한다.
 - Source B: `EVT_A005` 등 원안 사건은 `phase: 아침` 발생을 전제하고 `Flag_Daily_Ration_Received_Yesterday`를 읽는다. 배급 자체는 `MECH_Survival_Meal_System`상 Morning 행동이다.
 - 충돌: 전일 배급 기록이 완성되는 시점(전일 Morning)부터 사건이 보이는 시점(다음 Morning)까지, 판정이 Dawn인지 Morning 진입인지 미정이다. 둘은 모순은 아니지만 "누가 언제 읽는가"를 하나로 정해야 한다.
 - 기술 영향: 사건 평가가 `DayStarted`에 걸리면 Day 2 Dawn 허기 감소와 같은 신호를 쓴다. 평가 순서(허기 감소 → 사건 평가)에 따라 허기 조건 사건의 결과가 달라진다.
