@@ -4,7 +4,7 @@ title: NPC Survivor Stat System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 2.1.0
+version: 2.1.1
 
 parent:
   - SYS_Design_Pillars
@@ -36,7 +36,7 @@ keywords:
   - 욕구불만
   - 성격
 
-last_updated: 2026-10-30
+last_updated: 2026-12-06
 ---
 
 # NPC Survivor Stat System
@@ -186,9 +186,9 @@ NPC가 장기적으로 유지하고 있는 정신적 안정성과 정신적 내�
 
 기본 범위:
 
-`0 ~ 10`
+`최대 10, 하한 없음`
 
-높을수록 양호하다.
+높을수록 양호하다. 시작값은 NPC마다 다르며 최대값은 10이다. 음수가 될 수 있다. 음수 멘탈의 새벽 회복과 사망 판정 연계 규칙은 이 문서가 소유하지 않으며 Mental State System과 Life / Character State System이 소유한다(2026-12-06 Director 승인: 멘탈 범위 갱신 허용).
 
 멘탈은 기존 문서에서 사용되던 `스트레스` 개념을 긍정 방향으로 재정의한 현행 용어다.
 
