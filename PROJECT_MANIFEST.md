@@ -4,17 +4,17 @@
 
 ## Repository summary
 
-- Total tracked candidates: 254
-- Text/config candidates: 169
-- Binary/other candidates: 85
+- Total tracked candidates: 272
+- Text/config candidates: 177
+- Binary/other candidates: 95
 
 ## Category summary
 
 | Category | Files |
 |---|---:|
-| Documentation | 28 |
+| Documentation | 30 |
 | GitHub automation | 2 |
-| Other | 134 |
+| Other | 150 |
 | Runtime code | 3 |
 | Tools | 6 |
 | Wiki | 81 |
@@ -23,15 +23,15 @@
 
 | Extension | Files |
 |---|---:|
-| `.md` | 132 |
-| `.meta` | 39 |
+| `.md` | 134 |
+| `.meta` | 48 |
 | `.asset` | 27 |
-| `.cs` | 19 |
+| `.cs` | 23 |
 | `(none)` | 16 |
+| `.asmdef` | 6 |
 | `.py` | 6 |
-| `.asmdef` | 4 |
+| `.unity` | 4 |
 | `.json` | 3 |
-| `.unity` | 3 |
 | `.yml` | 2 |
 | `.inputactions` | 1 |
 | `.scenetemplate` | 1 |
@@ -43,9 +43,9 @@
 
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
-| `docs/CONTEXT_CURRENT.md` | 20380 | text/config | `b91fc01f54ab` |
+| `docs/CONTEXT_CURRENT.md` | 21208 | text/config | `73308224006f` |
 | `docs/GITHUB_WORKFLOW.md` | 4804 | text/config | `347e6438da5e` |
-| `docs/PROJECT_INDEX.md` | 20734 | text/config | `1e7cb09c0cfc` |
+| `docs/PROJECT_INDEX.md` | 20734 | text/config | `6ac578c8c077` |
 | `docs/WIKI_MIGRATION_BACKLOG.md` | 3457 | text/config | `bc05ffab6f4f` |
 | `docs/ai/SOLO_DEV_AI_TOOLS_TUTORIAL.md` | 18126 | text/config | `6aca143c1b34` |
 | `docs/ai/UNITY_EDITOR_WORKFLOW.md` | 1251 | text/config | `a3674051d489` |
@@ -69,8 +69,10 @@
 | `docs/planning/IMPLEMENTATION_ROADMAP.md` | 5719 | text/config | `32924263d0f3` |
 | `docs/planning/LOCATION_RESOURCE_MONSTER_CROSSCHECK.md` | 6360 | text/config | `b6d594558734` |
 | `docs/planning/PROJECT_STATE.md` | 2659 | text/config | `1be38f3c99ff` |
+| `docs/planning/REPORT_Food_Transfer_Prototype.md` | 2195 | text/config | `752eaea1b7a5` |
 | `docs/planning/TECH_SPEC_ClawLunge_Recent_Action_Context.md` | 8339 | text/config | `29331a84e47f` |
 | `docs/planning/TECH_SPEC_DayCycle_Prototype.md` | 3324 | text/config | `de88e5e32d70` |
+| `docs/planning/TECH_SPEC_Food_Transfer_Prototype.md` | 2675 | text/config | `abfc08c7a985` |
 
 ### GitHub automation
 
@@ -122,11 +124,15 @@
 | `ConfigureBook/Survivors/Vincent_Adler` | 9543 | binary/other | `554feb456fed` |
 | `ConfigureBook/Survivors/Walter_Wittmann` | 8898 | binary/other | `0ac3595c6e61` |
 | `README.md` | 3833 | text/config | `498874e5cdae` |
+| `UnityProject/Assets/Editor/CreateFoodTransferScene.cs` | 904 | text/config | `7fa097928898` |
+| `UnityProject/Assets/Editor/CreateFoodTransferScene.cs.meta` | 59 | binary/other | `d8b727c719b5` |
 | `UnityProject/Assets/Editor/DownfallExternalRefresh.cs` | 1393 | text/config | `0de13c31e508` |
 | `UnityProject/Assets/Editor/DownfallExternalRefresh.cs.meta` | 59 | binary/other | `775e54b05a17` |
 | `UnityProject/Assets/Editor.meta` | 172 | binary/other | `9c8eb51ae36b` |
 | `UnityProject/Assets/Scenes/DayCyclePrototype.unity` | 73774 | binary/other | `75e77fd26378` |
 | `UnityProject/Assets/Scenes/DayCyclePrototype.unity.meta` | 155 | binary/other | `46c4cfe18261` |
+| `UnityProject/Assets/Scenes/FoodTransferPrototype.unity` | 6854 | binary/other | `513b523314c3` |
+| `UnityProject/Assets/Scenes/FoodTransferPrototype.unity.meta` | 152 | binary/other | `5cf76b73c0ef` |
 | `UnityProject/Assets/Scenes/SampleScene.unity` | 9947 | binary/other | `387d8216a517` |
 | `UnityProject/Assets/Scenes/SampleScene.unity.meta` | 155 | binary/other | `204f446bc135` |
 | `UnityProject/Assets/Scenes.meta` | 172 | binary/other | `a80a7b316e7d` |
@@ -151,6 +157,13 @@
 | `UnityProject/Assets/Scripts/Check/SystemRandomDiceProvider.cs` | 527 | text/config | `e3cde94b58e2` |
 | `UnityProject/Assets/Scripts/Check/SystemRandomDiceProvider.cs.meta` | 243 | binary/other | `19ef71719fcb` |
 | `UnityProject/Assets/Scripts/Check.meta` | 172 | binary/other | `9c1c600dc5cd` |
+| `UnityProject/Assets/Scripts/FoodTransfer/Downfall.FoodTransfer.asmdef` | 73 | text/config | `b14edf869591` |
+| `UnityProject/Assets/Scripts/FoodTransfer/Downfall.FoodTransfer.asmdef.meta` | 163 | binary/other | `361d1794f244` |
+| `UnityProject/Assets/Scripts/FoodTransfer/FoodTransferDemo.cs` | 1940 | text/config | `50cc3254a54e` |
+| `UnityProject/Assets/Scripts/FoodTransfer/FoodTransferDemo.cs.meta` | 59 | binary/other | `457da9c377a2` |
+| `UnityProject/Assets/Scripts/FoodTransfer/FoodTransferPrototype.cs` | 1898 | text/config | `e033a378cced` |
+| `UnityProject/Assets/Scripts/FoodTransfer/FoodTransferPrototype.cs.meta` | 59 | binary/other | `8c235d9689ce` |
+| `UnityProject/Assets/Scripts/FoodTransfer.meta` | 169 | binary/other | `89018f0b2dc1` |
 | `UnityProject/Assets/Scripts/Time/DayCycle.cs` | 3451 | text/config | `9659a37b2655` |
 | `UnityProject/Assets/Scripts/Time/DayCycle.cs.meta` | 59 | binary/other | `d5369b0a03cd` |
 | `UnityProject/Assets/Scripts/Time/DayCycleHost.cs` | 842 | text/config | `a69d9fbf7cf8` |
@@ -189,6 +202,11 @@
 | `UnityProject/Assets/Tests/EditMode/Downfall.Time.EditModeTests.asmdef` | 204 | text/config | `77c9150ad69e` |
 | `UnityProject/Assets/Tests/EditMode/Downfall.Time.EditModeTests.asmdef.meta` | 166 | binary/other | `f4989821b2fc` |
 | `UnityProject/Assets/Tests/EditMode.meta` | 172 | binary/other | `3b356b4373d1` |
+| `UnityProject/Assets/Tests/FoodTransfer/Downfall.FoodTransfer.EditModeTests.asmdef` | 195 | text/config | `5c3bf9df75c8` |
+| `UnityProject/Assets/Tests/FoodTransfer/Downfall.FoodTransfer.EditModeTests.asmdef.meta` | 163 | binary/other | `e5543a84b79e` |
+| `UnityProject/Assets/Tests/FoodTransfer/FoodTransferTests.cs` | 1846 | text/config | `3fa4ce557c33` |
+| `UnityProject/Assets/Tests/FoodTransfer/FoodTransferTests.cs.meta` | 59 | binary/other | `6848e08f232a` |
+| `UnityProject/Assets/Tests/FoodTransfer.meta` | 169 | binary/other | `566dbc5fec99` |
 | `UnityProject/Assets/Tests.meta` | 172 | binary/other | `7f775bc21532` |
 | `UnityProject/Packages/manifest.json` | 2295 | text/config | `d957d7b19b0a` |
 | `UnityProject/Packages/packages-lock.json` | 15186 | text/config | `726872497e73` |
@@ -244,7 +262,7 @@
 | `Wiki/00_System/DESIGN_PILLARS.md` | 8784 | text/config | `d09e09e583cf` |
 | `Wiki/00_System/DOCUMENT_RULES.md` | 2706 | text/config | `d1087cbac9a9` |
 | `Wiki/00_System/PROJECT_CANON.md` | 6441 | text/config | `1875eab247bc` |
-| `Wiki/00_System/Wiki_Index.md` | 39829 | text/config | `41faa9089c5d` |
+| `Wiki/00_System/Wiki_Index.md` | 39829 | text/config | `016cf4570303` |
 | `Wiki/00_Templates/EVT_Conveyor_Belt_Master_Prompt.md` | 10003 | text/config | `28c8d951b3c8` |
 | `Wiki/00_Templates/EVT_Interactive.md` | 12053 | text/config | `326da972ccfb` |
 | `Wiki/00_Templates/EVT_Notification.md` | 15413 | text/config | `0fe965526be4` |
@@ -261,7 +279,7 @@
 | `Wiki/01_Mechanics/MECH_Combat_System.md` | 17925 | text/config | `0cd763ebd83a` |
 | `Wiki/01_Mechanics/MECH_Encounter_Resolution_System.md` | 17725 | text/config | `16059f716e80` |
 | `Wiki/01_Mechanics/MECH_Event_Reward_Appraisal.md` | 15529 | text/config | `9f667b4551c2` |
-| `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md` | 2336 | text/config | `2380124d6151` |
+| `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md` | 2765 | text/config | `fdb887255a28` |
 | `Wiki/01_Mechanics/MECH_Monster_AI.md` | 20890 | text/config | `e039338bc042` |
 | `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 14812 | text/config | `e7a0df4b45fc` |
 | `Wiki/01_Mechanics/MECH_Quirk_Mental_DB.md` | 13473 | text/config | `c61d31f1c196` |
