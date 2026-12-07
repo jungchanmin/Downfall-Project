@@ -4,7 +4,7 @@ title: Downfall Combat Action System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 1.0.0
+version: 1.1.0
 
 parent:
   - MECH_Combat_System
@@ -38,7 +38,7 @@ keywords:
   - Check
   - Effect
 
-last_updated: 2026-10-30
+last_updated: 2026-11-13
 ---
 
 # Downfall Combat Action System
@@ -348,6 +348,12 @@ All Participants
 ```
 
 정확한 Target Selection Logic은 Combat Runtime / Technical Specification에서 구현한다.
+
+다중 대상 Action은 Definition에서 Target 집합과 최대 Target 수를 명시한다. 별도 승인된 예외가
+없는 경우의 권장 기본형은 Action당 Check 한 번을 수행하고 그 결과를 유효 Target 집합이 공유하며,
+각 Effect의 실제 적용 가능 여부는 해당 Effect Owner가 Target별로 판정하는 방식이다. 이는 모든
+Area Action에 자동 적용되는 절대 규칙이 아니며, Target 수·Band·선택 방식·부분 무효화 처리는
+개별 Action Definition 또는 승인된 Technical Specification이 제공한다.
 
 ---
 

@@ -4,7 +4,7 @@ title: Downfall Combat Status Effect Catalog
 type: data
 authority: CURRENT_CANDIDATE
 status: REVIEW
-version: 1.0.0
+version: 1.0.1
 parent:
   - MECH_Combat_Status_Effect_System
 references:
@@ -17,7 +17,7 @@ references:
 summary: >
   Legacy Status DB의 general 전투 상태효과 13개를 공통 Status Contract에 맞게
   구조화한 검토용 Definition. 수치와 미확정 Owner는 승인 정본으로 승격하지 않는다.
-last_updated: 2026-10-27
+last_updated: 2026-12-06
 ---
 
 # Downfall Combat Status Effect Catalog
@@ -57,7 +57,7 @@ type: "combat_status_effect"
 name: "속박됨"
 allowed_target: "survivor"
 duration: {"status": "REVIEW_REQUIRED", "model_candidates": ["Until Condition"]}
-stacking: {"status": "REVIEW_REQUIRED"}
+stacking: {"status": "DIRECTOR_APPROVED", "model": "No Stack", "overlap": "ADDITIONAL_APPLICATION_WHILE_ACTIVE_IS_INVALID_NO_EFFECT"}
 clear_conditions: {"status": "REVIEW_REQUIRED", "source_terms": ["탈출 판정"]}
 effects: {"status": "REVIEW_REQUIRED", "candidates": ["Action Restriction", "Escape Restriction"]}
 application: {"status": "REVIEW_REQUIRED", "source_giver": "붙잡기·물기", "consumer_references": [{"action_id": "SK_Grab", "reference": "declared_effect"}, {"action_id": "SK_Bite", "reference": "declared_effect"}]}
@@ -74,12 +74,12 @@ id: "ST_Pain"
 type: "combat_status_effect"
 name: "고통"
 allowed_target: "survivor"
-duration: {"status": "REVIEW_REQUIRED", "model_candidates": []}
-stacking: {"status": "REVIEW_REQUIRED"}
-clear_conditions: {"status": "REVIEW_REQUIRED", "source_terms": ["일시"]}
-effects: {"status": "REBALANCE_REQUIRED", "candidates": ["Check Modifier Source"]}
+duration: {"status": "DIRECTOR_APPROVED_DIRECTION", "model": "Fixed Complete Rounds", "rounds": "REBALANCE_REQUIRED"}
+stacking: {"status": "DIRECTOR_APPROVED", "model": "No Stack", "overlap": "ADDITIONAL_APPLICATION_WHILE_ACTIVE_IS_INVALID_NO_EFFECT"}
+clear_conditions: {"status": "DIRECTOR_APPROVED_DIRECTION", "conditions": ["Duration Expiry", "Combat End"], "cure_sources": "NO_OWNER_DEFINED", "source_terms": ["일시"]}
+effects: {"status": "DIRECTOR_APPROVED_DIRECTION", "type": "Check Modifier", "scope": "TARGET_SURVIVOR_COMBAT_SOURCE_CHECKS", "direction": "NEGATIVE", "magnitude": "REBALANCE_REQUIRED"}
 application: {"status": "REVIEW_REQUIRED", "source_giver": "발톱치기", "consumer_references": [{"action_id": "SK_ClawLunge", "reference": "declared_effect"}]}
-persistence: {"status": "REVIEW_REQUIRED"}
+persistence: {"status": "DIRECTOR_APPROVED", "scope": "COMBAT_ONLY_DISCARDED_AT_COMBAT_END", "npc_status_stat": "SEPARATE"}
 special_effect: {"id": null, "status": "REVIEW_REQUIRED"}
 legacy: {"source": "MECH_Status_Effect_DB v1.1.0 / SECTION 1 general", "original_kind": "지속", "original_effect": "전투 주사위 −1", "original_clear": "일시", "balance_status": "LEGACY_BALANCE", "check_modifier": {"status": "REBALANCE_REQUIRED", "legacy_value": "전투 주사위 −1"}}
 review_note: "전투 주사위 감소를 전역 Modifier로 변환하지 않는다. 적용 Check와 값은 REBALANCE_REQUIRED."

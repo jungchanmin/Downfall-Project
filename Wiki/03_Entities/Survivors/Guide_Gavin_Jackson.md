@@ -9,8 +9,8 @@ tags: [lore, character, survivor, leader_candidate]
 keywords: [가빈, Gavin, Jackson, 뱅커, 회계실, 자산_통제,
            강박적_수치화, 예방적_적대, 가빈_컴퍼니, 레이첼]
 depends_on:
-  - TMPL_Universal_Survivor_Guide_Bot
-  - MECH_Mental_Ailments
+  - TMPL_Survivor_Lore_Bible
+  - MECH_Quirk_Mental_DB
 emits:
   - Trait_강박적_수치화
   - Trait_예방적_적대

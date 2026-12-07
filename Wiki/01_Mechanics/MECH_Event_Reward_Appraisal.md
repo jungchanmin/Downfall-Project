@@ -27,7 +27,6 @@ keywords:
   - DC
 depends_on:
   - SYS_Manifest
-  - SYS_Downfall_AI_Assistant
   - MECH_NPC_Stats_System
   - MECH_Resource_System
   - MECH_Quirk_Physical_DB
@@ -71,7 +70,7 @@ last_updated: 2026-06-01
 ### 0-3. 역할 경계
 
 - 본 문서는 **수치·구조·난이도 산정**만 다룬다.
-- 텍스트의 문체·어휘·수위 평가는 **하지 않는다.** (`SYS_Downfall_AI_Assistant` SECTION 0 준수)
+- 텍스트의 문체·어휘·수위 평가는 **하지 않는다.** (레거시 `Wiki/Garbage/Downfall_AI_Writing.md` SECTION 0 기준, 정식 정본 미등재)
 
 ---
 

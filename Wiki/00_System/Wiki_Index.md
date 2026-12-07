@@ -1,7 +1,7 @@
 # 🗂️ Downfall Wiki Master Index
 
-*Auto-generated on 2026-12-03T12:15:31*  
-*Total entries: 73*  
+*Auto-generated on 2026-12-05T16:16:33*  
+*Total entries: 74*  
 *⚠️ DO NOT EDIT BY HAND — modify each file's frontmatter, then re-run build_index.py.*
 
 ---
@@ -72,7 +72,7 @@
 - **ID:** `SYS_EVT_Template_v2_Spec` | **Type:** `system`
 - **Summary:** EVT_Notification 의 콘텐츠 다양화·맥락 필터링·한국어 조사 처리·판정 구조를 통합한 v2 템플릿 사양. v2.1: 아이템·유물 획득 블록 확장.
 - **Keywords:** 이벤트, 템플릿, 필터링, 조사, 판정, DC, 유물, 아이템, relic_acquire, item_acquire
-- **Depends on:** `SYS_Manifest`, `TMPL_EVT_Notification`, `TMPL_EVT_Interactive`, `MECH_Resource_System`, `ITEM_Relic_DB`
+- **Depends on:** `SYS_Manifest`, `TMPL_EVT_Notification`, `TMPL_EVT_Interactive`, `MECH_Resource_System`
 
 ### 🗑️ `QA_Refactoring_Anchor_Protocol.md`
 - **Title:** 품질 보증 및 검증 사양서 — 프론트매터 앵커 기반 사후 리팩토링 지원 프로토콜
@@ -105,7 +105,7 @@
 ### 🟢 `MECH_Combat_Action_Runtime_System.md`
 - **Title:** Downfall Combat Action Runtime System
 - **ID:** `MECH_Combat_Action_Runtime_System` | **Type:** `mechanic`
-- **Summary:** Combat Action의 전투 중 Runtime State, Round 기반 Cooldown, Prepared Action, Reactive State, Telegraph 연계, Fizzle, 사용 이력 및 Runtime Cleanup을 정의한다.
+- **Summary:** Combat Action의 전투 중 Runtime State, Round 기반 Cooldown, Prepared Action, Reactive State, Latest Player Action Context, Telegraph 연계, Fizzle, 사용 이력 및 Runtime Cleanup을 정의한다.
 - **Keywords:** Action Runtime, Cooldown, Prepared Action, Telegraph, Fizzle, Last Used Round, Activation
 
 ### 🟢 `MECH_Combat_Action_System.md`
@@ -117,7 +117,7 @@
 ### 🟢 `MECH_Combat_Positioning_System.md`
 - **Title:** Downfall Combat Positioning System
 - **ID:** `MECH_Combat_Positioning_System` | **Type:** `mechanic`
-- **Summary:** Close / Mid / Far의 추상 Combat Formation을 통해 전열·후열, 무기 운용 거리, 타겟 우선순위, Movement와 Line Compression을 정의한다.
+- **Summary:** Close / Mid / Far의 추상 Combat Formation을 통해 전열·후열, 무기 운용 거리, 타겟 우선순위, Movement, 실제 적용 Position Result와 Line Compression을 정의한다.
 - **Keywords:** Close, Mid, Far, Formation, Movement, Line Compression, Frontline, Target Priority
 
 ### 🟢 `MECH_Combat_Status_Effect_System.md`
@@ -143,7 +143,7 @@
 - **ID:** `MECH_Event_Reward_Appraisal` | **Type:** `mechanic`
 - **Summary:** 완성된 이벤트 출력물(텍스트·선택지)을 입력으로 받아 스탯 패널티·기벽·자원· 판정 난이도를 역방향으로 산정하는 총체적 보상 책정 사양서. 강도 밴드 가산점 모델, 패널티/보상 이중 사다리, 성패 4단 구조, 복합 스탯 판정, 기벽 계열 결정 트리를 규정. Downfall AI Assistant 모드 D(태그·보상·코드 통합)의 상세 사양서 역할.
 - **Keywords:** 보상 책정, 패널티, 강도 밴드, 성패 분기, 복합 판정, 기벽 부여, 자원 보상, 난이도, DC
-- **Depends on:** `SYS_Manifest`, `SYS_Downfall_AI_Assistant`, `MECH_NPC_Stats_System`, `MECH_Resource_System`, `MECH_Quirk_Physical_DB`, `MECH_Quirk_Mental_DB`, `MECH_Quirk_R18_DB`
+- **Depends on:** `SYS_Manifest`, `MECH_NPC_Stats_System`, `MECH_Resource_System`, `MECH_Quirk_Physical_DB`, `MECH_Quirk_Mental_DB`, `MECH_Quirk_R18_DB`
 
 ### 🟢 `MECH_Inventory_Storage_System.md`
 - **Title:** Inventory and Storage System
@@ -153,7 +153,7 @@
 ### 🟢 `MECH_Monster_AI.md`
 - **Title:** Downfall Monster Combat AI System
 - **ID:** `MECH_Monster_AI` | **Type:** `mechanic`
-- **Summary:** Hostile Encounter에서 Monster가 사용 가능한 Combat Action을 Context와 AI Profile, Action 특성 및 Weighted Random을 통해 선택하는 공통 계약을 정의한다.
+- **Summary:** Hostile Encounter에서 Monster가 Activation마다 교전 상황을 재평가하고 사용 가능한 Combat Action과 Target을 Context, AI Profile, Action 특성 및 Weighted Random을 통해 선택하는 공통 계약을 정의한다.
 - **Keywords:** Monster AI, Action Selection, Eligibility, AI Profile, Weighted Random, Telegraph, Cooldown, Prepared Action
 
 ### 🟢 `MECH_NPC_Stats_System.md`
@@ -380,6 +380,16 @@
 - **Depends on:** `LORE_LOC_Obeng`, `ENTITY_Index`
 
 
+## 📁 `03_Entities/`
+
+### ✅ `Entities.md`
+- **Title:** Downfall 엔티티 인덱스
+- **ID:** `ENTITY_Index` | **Type:** `lore_world`
+- **Summary:** 생존자, 세력, 적대 집단, 광신도, 괴물과 내부 위협 문서의 분류 기준과 진입점을 제공한다.
+- **Keywords:** 생존자, 세력, 적대 집단, 광신도, 괴물, 적대자
+- **Depends on:** `SYS_Document_Rules`, `LORE_WORLD_Overview`
+
+
 ## 📁 `03_Entities/Combat/`
 
 ### 🔍 `DATA_Combat_Status_Effect_Catalog.md`
@@ -410,7 +420,7 @@
 - **ID:** `LORE_CHAR_Gavin_Jackson` | **Type:** `lore_char`
 - **Summary:** 실리콘밸리의 투자자이자 가빈 컴퍼니 CEO였으나 가족의 배신에 맞서 자신의 제국을 스스로 파괴했다. 현재는 아지트의 물자와 자산을 독점 관리하는 신경증적 통제관.
 - **Keywords:** 가빈, Gavin, Jackson, 뱅커, 회계실, 자산_통제, 강박적_수치화, 예방적_적대, 가빈_컴퍼니, 레이첼
-- **Depends on:** `TMPL_Universal_Survivor_Guide_Bot`, `MECH_Mental_Ailments`
+- **Depends on:** `TMPL_Survivor_Lore_Bible`, `MECH_Quirk_Mental_DB`
 - **Emits:** `Trait_강박적_수치화`, `Trait_예방적_적대`, `Trait_편집증적_마이크로_매니징`, `Flag_Past_Gavin_Company_Destroyed`, `Flag_Past_Gavin_Family_Betrayal`, `Rel_Gavin_Rachel_Conditional_Control`
 
 ### ✅ `Guide_Rachel_Lopez.md`
@@ -418,7 +428,7 @@
 - **ID:** `LORE_CHAR_Rachel_Lopez` | **Type:** `lore_char`
 - **Summary:** 과거 '은빛 칼날' 펜싱 국가대표였으나 동료의 사보타주로 몰락. 현재는 아지트의 '사냥개'로서 자신의 오만한 자부심을 증명하기 위해 선봉에 서는 차가운 엘리트 투사.
 - **Keywords:** 레이첼, Rachel, Lopez, 사냥개, 은빛 칼날, 펜싱, 피스트, 리더
-- **Depends on:** `TMPL_Universal_Survivor_Guide_Bot`
+- **Depends on:** `TMPL_Survivor_Lore_Bible`
 - **Emits:** `Trait_비정상적_침착함`, `Trait_펜싱_룰`, `Trait_엘리트_오만함`, `Flag_Past_Rachel_Career_Broken`, `Rel_Rachel_Leader_Blind_Devotion`
 
 
@@ -437,7 +447,7 @@
 - **ID:** `EVT_A002_FleshEaterMark` | **Type:** `event`
 - **Summary:** 아침 훈련 루틴 중 레이첼이 자신의 보폭과 정확히 일치하는 간격으로 훈련 동선 위에 새겨진 U.H-028의 표식을 발견하고, 사냥감으로 지목되었음을 인지하는 아지트 수영장 인근 단독 돌발 이벤트. 정신 판정에 따라 투지 발현 또는 강박 균열로 분기.
 - **Keywords:** 수영장, 레이첼, 표식, 살점포식자, UH028, 선공권, 훈련동선
-- **Depends on:** `LORE_CHAR_Rachel_Lopez`, `SYS_EVT_Template_v2_Spec`, `BESTIARY_UH028`
+- **Depends on:** `LORE_CHAR_Rachel_Lopez`, `SYS_EVT_Template_v2_Spec`, `MONSTER_DB`
 - **Emits:** `Flag_Memory_Rachel_FleshEaterMark`, `Flag_Lore_UH028_Rachel_Targeted`, `Flag_Trace_Rachel_HuntingInstinct`, `Flag_Trace_Rachel_PatternAnxiety`
 
 ### ✅ `EVT_A003_MusicBox.md`
@@ -488,7 +498,7 @@
 - **Depends on:** `LORE_CHAR_Rachel_Lopez`, `SYS_EVT_Template_v2_Spec`
 - **Emits:** `Flag_Memory_Rachel_WallpaperHypnosis`, `Flag_Trace_Rachel_WallSubjection`, `Flag_Trace_Rachel_EgoErosion_Morning`
 
-### ✅ `EVT_B001_Showerhair.md`
+### ✅ `EVT_B001_ShowerHair.md`
 - **Title:** 물소리가 잦아드는 순간
 - **ID:** `EVT_B001_ShowerHair` | **Type:** `event`
 - **Summary:** 아침 샤워 루틴 중 리더가 샤워실에 진입해 레이첼의 젖은 머리카락을 씻기고 수건으로 말려주는 과정에서 스킨십이 발생하는 아지트 샤워실 개입형 이벤트. 침식도에 따라 레이첼의 반응이 절제된 수용 또는 강박 붕괴로 분기됨.
@@ -509,7 +519,7 @@
 - **ID:** `EVT_B003_DaggerFound` | **Type:** `event`
 - **Summary:** 아침 장비 점검 중 레이첼이 작은 다락방 잡동사니 속에서 먼지 없이 깨끗한 이계의 단검을 발견하고, 리더에게 보고할지 숨길지 선택하는 아지트 단독 돌발 이벤트. 숨기면 유물 귀속·패널티 활성화, 보고하면 단검과 기억이 동시에 소멸하는 분기.
 - **Keywords:** 작은다락방, 레이첼, 단검, 유물, 대제사장, 기억소멸, 이계
-- **Depends on:** `LORE_CHAR_Rachel_Lopez`, `SYS_EVT_Template_v2_Spec`, `ITEM_Relic_DB`
+- **Depends on:** `LORE_CHAR_Rachel_Lopez`, `SYS_EVT_Template_v2_Spec`, `MECH_Resource_System`
 - **Emits:** `Flag_Memory_Rachel_DaggerFound`, `Flag_Item_HighPriestDagger_Owned`, `Flag_Item_HighPriestDagger_Reported`, `Flag_Trace_Rachel_DaggerObsession`, `Rel_Rachel_Leader_Trust_Up`
 
 ### ✅ `EVT_B004_SilentRequest.md`
@@ -530,7 +540,7 @@
 
 ### ✅ `EVT_B006_BasementInterrogation.md`
 - **Title:** 아침의 철장 — 지하실 심문 트랙
-- **ID:** `EVT_B022_BasementInterrogation` | **Type:** `event`
+- **ID:** `EVT_B006_BasementInterrogation` | **Type:** `event`
 - **Summary:** 아침 배급 직전, 물자 도난 혐의로 지하실 의자에 결박된 레이첼을 리더가 심문하는 R18 트랙 개입형 이벤트. 레이첼은 물리적 명령에 복종하여 나신으로 결박당하면서도, 거짓 자백을 거부하고 투지로 버티는 분기와 굴복하여 거짓으로 맹세하는 분기로 대치됨.
 - **Keywords:** 레이첼, 리더, 지하실, 심문, 나신, 가학, 결박
 - **Depends on:** `LORE_CHAR_Rachel_Lopez`, `SYS_EVT_Template_v2_Spec`

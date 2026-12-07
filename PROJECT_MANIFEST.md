@@ -4,17 +4,17 @@
 
 ## Repository summary
 
-- Total tracked candidates: 224
-- Text/config candidates: 153
-- Binary/other candidates: 71
+- Total tracked candidates: 254
+- Text/config candidates: 169
+- Binary/other candidates: 85
 
 ## Category summary
 
 | Category | Files |
 |---|---:|
-| Documentation | 24 |
+| Documentation | 28 |
 | GitHub automation | 2 |
-| Other | 108 |
+| Other | 134 |
 | Runtime code | 3 |
 | Tools | 6 |
 | Wiki | 81 |
@@ -23,15 +23,15 @@
 
 | Extension | Files |
 |---|---:|
-| `.md` | 128 |
+| `.md` | 132 |
+| `.meta` | 39 |
 | `.asset` | 27 |
-| `.meta` | 25 |
+| `.cs` | 19 |
 | `(none)` | 16 |
-| `.cs` | 9 |
 | `.py` | 6 |
+| `.asmdef` | 4 |
 | `.json` | 3 |
 | `.unity` | 3 |
-| `.asmdef` | 2 |
 | `.yml` | 2 |
 | `.inputactions` | 1 |
 | `.scenetemplate` | 1 |
@@ -43,16 +43,16 @@
 
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
-| `docs/CONTEXT_CURRENT.md` | 15868 | text/config | `1a53f8489c81` |
+| `docs/CONTEXT_CURRENT.md` | 20380 | text/config | `b91fc01f54ab` |
 | `docs/GITHUB_WORKFLOW.md` | 4804 | text/config | `347e6438da5e` |
-| `docs/PROJECT_INDEX.md` | 20026 | text/config | `31837cf9353f` |
+| `docs/PROJECT_INDEX.md` | 20734 | text/config | `1e7cb09c0cfc` |
 | `docs/WIKI_MIGRATION_BACKLOG.md` | 3457 | text/config | `bc05ffab6f4f` |
 | `docs/ai/SOLO_DEV_AI_TOOLS_TUTORIAL.md` | 18126 | text/config | `6aca143c1b34` |
 | `docs/ai/UNITY_EDITOR_WORKFLOW.md` | 1251 | text/config | `a3674051d489` |
 | `docs/ai/secretary/REVIEW_HANDOFF.md` | 7661 | text/config | `82267152c762` |
 | `docs/ai/secretary/SECRETARY_PROTOCOL.md` | 8418 | text/config | `3c11c0d8f098` |
 | `docs/ai/secretary/SESSION_INITIALIZATION.md` | 4732 | text/config | `31ca506a62ed` |
-| `docs/ai/secretary/STEP5_CLAWLUNGE_READ_ONLY.md` | 11423 | text/config | `3903bef5f2d3` |
+| `docs/ai/secretary/STEP5_CLAWLUNGE_READ_ONLY.md` | 12267 | text/config | `c98e63e9ca63` |
 | `docs/ai/secretary/TASK_ORCHESTRATION.md` | 7470 | text/config | `5925d7d9874d` |
 | `docs/ai/secretary/templates/TASK_CONTRACT.md` | 1272 | text/config | `f039ffe718f3` |
 | `docs/ai/secretary/templates/TASK_HANDOFF.md` | 2557 | text/config | `8d56d46431fb` |
@@ -65,15 +65,19 @@
 | `docs/governance/DOCUMENT_GOVERNANCE.md` | 19694 | text/config | `7461e4e84482` |
 | `docs/governance/PROJECT_CHARTER.md` | 14991 | text/config | `e32ac915b3e5` |
 | `docs/planning/CONFIGUREBOOK_IMPORT_TRACKER.md` | 4480 | text/config | `065d03f77b30` |
+| `docs/planning/DIRECTOR_INVENTORY_DECISIONS_2026-12-03.md` | 3789 | text/config | `3827afcb02bf` |
+| `docs/planning/IMPLEMENTATION_ROADMAP.md` | 5719 | text/config | `32924263d0f3` |
+| `docs/planning/LOCATION_RESOURCE_MONSTER_CROSSCHECK.md` | 6360 | text/config | `b6d594558734` |
 | `docs/planning/PROJECT_STATE.md` | 2659 | text/config | `1be38f3c99ff` |
+| `docs/planning/TECH_SPEC_ClawLunge_Recent_Action_Context.md` | 8339 | text/config | `29331a84e47f` |
 | `docs/planning/TECH_SPEC_DayCycle_Prototype.md` | 3324 | text/config | `de88e5e32d70` |
 
 ### GitHub automation
 
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
-| `.github/workflows/build-wiki-index.yml` | 1872 | text/config | `70933c5c1611` |
-| `.github/workflows/project-governance.yml` | 2840 | text/config | `62959d932be4` |
+| `.github/workflows/build-wiki-index.yml` | 2659 | text/config | `7aba213b50a5` |
+| `.github/workflows/project-governance.yml` | 3719 | text/config | `b82e10e34941` |
 
 ### Other
 
@@ -117,7 +121,7 @@
 | `ConfigureBook/Survivors/Oliver_Hoson` | 8448 | binary/other | `1c3c3d214b31` |
 | `ConfigureBook/Survivors/Vincent_Adler` | 9543 | binary/other | `554feb456fed` |
 | `ConfigureBook/Survivors/Walter_Wittmann` | 8898 | binary/other | `0ac3595c6e61` |
-| `README.md` | 18 | text/config | `3a9f8931b65b` |
+| `README.md` | 3833 | text/config | `498874e5cdae` |
 | `UnityProject/Assets/Editor/DownfallExternalRefresh.cs` | 1393 | text/config | `0de13c31e508` |
 | `UnityProject/Assets/Editor/DownfallExternalRefresh.cs.meta` | 59 | binary/other | `775e54b05a17` |
 | `UnityProject/Assets/Editor.meta` | 172 | binary/other | `9c8eb51ae36b` |
@@ -126,6 +130,27 @@
 | `UnityProject/Assets/Scenes/SampleScene.unity` | 9947 | binary/other | `387d8216a517` |
 | `UnityProject/Assets/Scenes/SampleScene.unity.meta` | 155 | binary/other | `204f446bc135` |
 | `UnityProject/Assets/Scenes.meta` | 172 | binary/other | `a80a7b316e7d` |
+| `UnityProject/Assets/Scripts/Check/CheckModifier.cs` | 596 | text/config | `746cea0f4e31` |
+| `UnityProject/Assets/Scripts/Check/CheckModifier.cs.meta` | 243 | binary/other | `a76f78adf9df` |
+| `UnityProject/Assets/Scripts/Check/CheckRequest.cs` | 1485 | text/config | `9674738c28c6` |
+| `UnityProject/Assets/Scripts/Check/CheckRequest.cs.meta` | 243 | binary/other | `98f326c78889` |
+| `UnityProject/Assets/Scripts/Check/CheckResolver.cs` | 4153 | text/config | `1e3e13f7ad17` |
+| `UnityProject/Assets/Scripts/Check/CheckResolver.cs.meta` | 243 | binary/other | `0d74487689a4` |
+| `UnityProject/Assets/Scripts/Check/CheckResult.cs` | 2398 | text/config | `778a57a5dbe1` |
+| `UnityProject/Assets/Scripts/Check/CheckResult.cs.meta` | 243 | binary/other | `eccbc59db5fe` |
+| `UnityProject/Assets/Scripts/Check/CompositeSource.cs` | 1007 | text/config | `28a92d3b32ab` |
+| `UnityProject/Assets/Scripts/Check/CompositeSource.cs.meta` | 243 | binary/other | `64af1e929f4a` |
+| `UnityProject/Assets/Scripts/Check/DifficultyTable.cs` | 1525 | text/config | `a98b094d10fc` |
+| `UnityProject/Assets/Scripts/Check/DifficultyTable.cs.meta` | 243 | binary/other | `ab6eb91e78da` |
+| `UnityProject/Assets/Scripts/Check/DifficultyTier.cs` | 488 | text/config | `1dbc0f4ebc64` |
+| `UnityProject/Assets/Scripts/Check/DifficultyTier.cs.meta` | 243 | binary/other | `7a92adc15bea` |
+| `UnityProject/Assets/Scripts/Check/Downfall.Check.asmdef` | 88 | text/config | `b29718d62afd` |
+| `UnityProject/Assets/Scripts/Check/Downfall.Check.asmdef.meta` | 166 | binary/other | `0b63d941bcd4` |
+| `UnityProject/Assets/Scripts/Check/IDiceProvider.cs` | 490 | text/config | `a4fa1607178d` |
+| `UnityProject/Assets/Scripts/Check/IDiceProvider.cs.meta` | 243 | binary/other | `12cde01e6b26` |
+| `UnityProject/Assets/Scripts/Check/SystemRandomDiceProvider.cs` | 527 | text/config | `e3cde94b58e2` |
+| `UnityProject/Assets/Scripts/Check/SystemRandomDiceProvider.cs.meta` | 243 | binary/other | `19ef71719fcb` |
+| `UnityProject/Assets/Scripts/Check.meta` | 172 | binary/other | `9c1c600dc5cd` |
 | `UnityProject/Assets/Scripts/Time/DayCycle.cs` | 3451 | text/config | `9659a37b2655` |
 | `UnityProject/Assets/Scripts/Time/DayCycle.cs.meta` | 59 | binary/other | `d5369b0a03cd` |
 | `UnityProject/Assets/Scripts/Time/DayCycleHost.cs` | 842 | text/config | `a69d9fbf7cf8` |
@@ -154,6 +179,11 @@
 | `UnityProject/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset` | 25301 | binary/other | `8bc49270e4b0` |
 | `UnityProject/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset.meta` | 189 | binary/other | `746a38b93f8f` |
 | `UnityProject/Assets/Settings.meta` | 172 | binary/other | `0b5ba35daae6` |
+| `UnityProject/Assets/Tests/EditMode/Check/CheckResolverTests.cs` | 7109 | text/config | `29f5ed2fdcc1` |
+| `UnityProject/Assets/Tests/EditMode/Check/CheckResolverTests.cs.meta` | 243 | binary/other | `4a6b476c453c` |
+| `UnityProject/Assets/Tests/EditMode/Check/Downfall.Check.EditModeTests.asmdef` | 207 | text/config | `b8c4c182e142` |
+| `UnityProject/Assets/Tests/EditMode/Check/Downfall.Check.EditModeTests.asmdef.meta` | 166 | binary/other | `05923094b4d2` |
+| `UnityProject/Assets/Tests/EditMode/Check.meta` | 172 | binary/other | `39a39a03558f` |
 | `UnityProject/Assets/Tests/EditMode/DayCycleTests.cs` | 6552 | text/config | `d779b7d649dd` |
 | `UnityProject/Assets/Tests/EditMode/DayCycleTests.cs.meta` | 59 | binary/other | `d3c337bc173c` |
 | `UnityProject/Assets/Tests/EditMode/Downfall.Time.EditModeTests.asmdef` | 204 | text/config | `77c9150ad69e` |
@@ -192,8 +222,8 @@
 
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
-| `Scripts/Core/DayCycleData.cs` | 1017 | text/config | `6d67fc403781` |
-| `Scripts/Core/DayCycleManager.cs` | 4514 | text/config | `6e93b06bbb3d` |
+| `Scripts/Core/DayCycleData.cs` | 1017 | text/config | `9d91b6ee41ee` |
+| `Scripts/Core/DayCycleManager.cs` | 4514 | text/config | `0dae43fa00a9` |
 | `Scripts/Core/TimeDebugger.cs` | 2489 | text/config | `625136e546ad` |
 
 ### Tools
@@ -201,10 +231,10 @@
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
 | `tools/qa/lint_event.py` | 18319 | text/config | `6c417aebcd4d` |
-| `tools/qa/lint_wiki_refs.py` | 4975 | text/config | `c8528fb84d0d` |
+| `tools/qa/lint_wiki_refs.py` | 5283 | text/config | `4312ae7e3a74` |
 | `tools/qa/test_lint_event.py` | 11670 | text/config | `5e073c553b42` |
 | `tools/repository/build_manifest.py` | 5620 | text/config | `dd24c166880c` |
-| `tools/wiki/build_index.py` | 8028 | text/config | `759ae39cea1f` |
+| `tools/wiki/build_index.py` | 7992 | text/config | `11f04bca6462` |
 | `tools/wiki/test_build_index.py` | 9652 | text/config | `00e6c6163c45` |
 
 ### Wiki
@@ -214,25 +244,25 @@
 | `Wiki/00_System/DESIGN_PILLARS.md` | 8784 | text/config | `d09e09e583cf` |
 | `Wiki/00_System/DOCUMENT_RULES.md` | 2706 | text/config | `d1087cbac9a9` |
 | `Wiki/00_System/PROJECT_CANON.md` | 6441 | text/config | `1875eab247bc` |
-| `Wiki/00_System/Wiki_Index.md` | 39352 | text/config | `65d8a3304b47` |
+| `Wiki/00_System/Wiki_Index.md` | 39829 | text/config | `41faa9089c5d` |
 | `Wiki/00_Templates/EVT_Conveyor_Belt_Master_Prompt.md` | 10003 | text/config | `28c8d951b3c8` |
 | `Wiki/00_Templates/EVT_Interactive.md` | 12053 | text/config | `326da972ccfb` |
 | `Wiki/00_Templates/EVT_Notification.md` | 15413 | text/config | `0fe965526be4` |
 | `Wiki/00_Templates/EVT_NotificationTest.md` | 3397 | text/config | `830d78ed93f8` |
-| `Wiki/00_Templates/EVT_Template_v2_Spec.md` | 12291 | text/config | `7329919648d7` |
+| `Wiki/00_Templates/EVT_Template_v2_Spec.md` | 12370 | text/config | `115e6c64eba1` |
 | `Wiki/00_Templates/QA_Refactoring_Anchor_Protocol.md` | 5046 | text/config | `2aef4a4f3fde` |
 | `Wiki/00_Templates/Survivor_Lore_Bible_Template.md` | 19288 | text/config | `39469294a693` |
 | `Wiki/01_Mechanics/LOG_Resource_Survival_Ownership_2026-12-03.md` | 1879 | text/config | `c7840bf6fb3a` |
 | `Wiki/01_Mechanics/MECH_Check_System.md` | 19570 | text/config | `8352dfb6a722` |
-| `Wiki/01_Mechanics/MECH_Combat_Action_Runtime_System.md` | 22949 | text/config | `7941849da3ab` |
-| `Wiki/01_Mechanics/MECH_Combat_Action_System.md` | 19504 | text/config | `f8769f30893b` |
-| `Wiki/01_Mechanics/MECH_Combat_Positioning_System.md` | 14532 | text/config | `ad7c5cb670ef` |
+| `Wiki/01_Mechanics/MECH_Combat_Action_Runtime_System.md` | 26203 | text/config | `914eed79cab8` |
+| `Wiki/01_Mechanics/MECH_Combat_Action_System.md` | 20082 | text/config | `c2a74a062290` |
+| `Wiki/01_Mechanics/MECH_Combat_Positioning_System.md` | 16868 | text/config | `870c80230af1` |
 | `Wiki/01_Mechanics/MECH_Combat_Status_Effect_System.md` | 15037 | text/config | `a5e1a6e9edec` |
 | `Wiki/01_Mechanics/MECH_Combat_System.md` | 17925 | text/config | `0cd763ebd83a` |
 | `Wiki/01_Mechanics/MECH_Encounter_Resolution_System.md` | 17725 | text/config | `16059f716e80` |
-| `Wiki/01_Mechanics/MECH_Event_Reward_Appraisal.md` | 15514 | text/config | `4113d2e438fe` |
+| `Wiki/01_Mechanics/MECH_Event_Reward_Appraisal.md` | 15529 | text/config | `9f667b4551c2` |
 | `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md` | 2336 | text/config | `2380124d6151` |
-| `Wiki/01_Mechanics/MECH_Monster_AI.md` | 18527 | text/config | `2ff996044717` |
+| `Wiki/01_Mechanics/MECH_Monster_AI.md` | 20890 | text/config | `e039338bc042` |
 | `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 14812 | text/config | `e7a0df4b45fc` |
 | `Wiki/01_Mechanics/MECH_Quirk_Mental_DB.md` | 13473 | text/config | `c61d31f1c196` |
 | `Wiki/01_Mechanics/MECH_Quirk_Physical_DB.md` | 8299 | text/config | `bf8cf994ea10` |
@@ -266,27 +296,27 @@
 | `Wiki/02_World/RITUAL_OF_25_DAYS.md` | 2771 | text/config | `f3ab97a68034` |
 | `Wiki/02_World/WORLD_OVERVIEW.md` | 2807 | text/config | `aa4d20a80116` |
 | `Wiki/02_World/World_Concept.md` | 1244 | text/config | `1cb1a3822af3` |
-| `Wiki/03_Entities/Combat/DATA_Combat_Status_Effect_Catalog.md` | 23747 | text/config | `7c42b6407f6e` |
-| `Wiki/03_Entities/Entities.md` | 2428 | text/config | `dad02dfb8580` |
-| `Wiki/03_Entities/Monsters/DATA_Monster_Action_Catalog.md` | 92082 | text/config | `ea4a3b68c634` |
+| `Wiki/03_Entities/Combat/DATA_Combat_Status_Effect_Catalog.md` | 24270 | text/config | `dce697c25e4c` |
+| `Wiki/03_Entities/Entities.md` | 2428 | text/config | `5b355106b903` |
+| `Wiki/03_Entities/Monsters/DATA_Monster_Action_Catalog.md` | 107352 | text/config | `1c4123b3b4bf` |
 | `Wiki/03_Entities/Monsters/MONSTER_DB.md` | 21460 | text/config | `c6a8b5af1c82` |
-| `Wiki/03_Entities/Survivors/Guide_Gavin_Jackson.md` | 18406 | text/config | `188e9e4692a3` |
-| `Wiki/03_Entities/Survivors/Guide_Rachel_Lopez.md` | 4399 | text/config | `a109a4f46e4f` |
+| `Wiki/03_Entities/Survivors/Guide_Gavin_Jackson.md` | 18397 | text/config | `6b0031573bd5` |
+| `Wiki/03_Entities/Survivors/Guide_Rachel_Lopez.md` | 4390 | text/config | `7f8a6af27524` |
 | `Wiki/05_Events/by_day/Day_any/EVT_A001_RibbonAnomaly.md` | 7342 | text/config | `c09edf0e60c8` |
-| `Wiki/05_Events/by_day/Day_any/EVT_A002_FleshEaterMark.md` | 6661 | text/config | `10e848c3d7da` |
+| `Wiki/05_Events/by_day/Day_any/EVT_A002_FleshEaterMark.md` | 6657 | text/config | `d192e449e6ec` |
 | `Wiki/05_Events/by_day/Day_any/EVT_A003_MusicBox.md` | 7166 | text/config | `69140ca6b464` |
 | `Wiki/05_Events/by_day/Day_any/EVT_A004_EchoStep.md` | 7672 | text/config | `77483baeb16a` |
 | `Wiki/05_Events/by_day/Day_any/EVT_A005_CanInPocket.md` | 7916 | text/config | `b352310c1708` |
 | `Wiki/05_Events/by_day/Day_any/EVT_A006_WashingMachineName.md` | 6811 | text/config | `ea936e76be63` |
 | `Wiki/05_Events/by_day/Day_any/EVT_A007_WaterAnomaly.md` | 4919 | text/config | `6882223a96e5` |
 | `Wiki/05_Events/by_day/Day_any/EVT_A008_WallpaperHypnosis.md` | 8720 | text/config | `5f1f3396dc13` |
-| `Wiki/05_Events/by_day/Day_any/EVT_B001_Showerhair.md` | 9946 | text/config | `b8513a9d97cf` |
+| `Wiki/05_Events/by_day/Day_any/EVT_B001_ShowerHair.md` | 9946 | text/config | `b8513a9d97cf` |
 | `Wiki/05_Events/by_day/Day_any/EVT_B002_VerandaCorrection.md` | 9778 | text/config | `684d0c36dd5b` |
-| `Wiki/05_Events/by_day/Day_any/EVT_B003_DaggerFound.md` | 6745 | text/config | `b7baecd1cde4` |
+| `Wiki/05_Events/by_day/Day_any/EVT_B003_DaggerFound.md` | 6752 | text/config | `6d49fc57d2d5` |
 | `Wiki/05_Events/by_day/Day_any/EVT_B004_SilentRequest.md` | 9145 | text/config | `cb86a17f3eef` |
 | `Wiki/05_Events/by_day/Day_any/EVT_B005_LeaderAbsoluteCommand.md` | 10735 | text/config | `138f2edfa1e7` |
-| `Wiki/05_Events/by_day/Day_any/EVT_B006_BasementInterrogation.md` | 8349 | text/config | `a9f0be5560bd` |
-| `Wiki/ConText_Manifest.md` | 5448 | text/config | `b231e8ce390c` |
+| `Wiki/05_Events/by_day/Day_any/EVT_B006_BasementInterrogation.md` | 8349 | text/config | `ce0b6fa038de` |
+| `Wiki/ConText_Manifest.md` | 5448 | text/config | `aa479b2239c0` |
 | `Wiki/Garbage/Downfall_AI_Writing.md` | 13343 | text/config | `933305ded2ed` |
 | `Wiki/Garbage/Downfall_AI_Writing_8.0.md` | 12466 | text/config | `ea7d5a910eb1` |
 | `Wiki/Garbage/Mental_Aliments.md` | 5674 | text/config | `4860ebace4ea` |
