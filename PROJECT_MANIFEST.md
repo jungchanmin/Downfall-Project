@@ -43,7 +43,7 @@
 
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
-| `docs/CONTEXT_CURRENT.md` | 19712 | text/config | `76b5c9fd33a2` |
+| `docs/CONTEXT_CURRENT.md` | 20380 | text/config | `b91fc01f54ab` |
 | `docs/GITHUB_WORKFLOW.md` | 4804 | text/config | `347e6438da5e` |
 | `docs/PROJECT_INDEX.md` | 20734 | text/config | `1e7cb09c0cfc` |
 | `docs/WIKI_MIGRATION_BACKLOG.md` | 3457 | text/config | `bc05ffab6f4f` |
@@ -66,7 +66,7 @@
 | `docs/governance/PROJECT_CHARTER.md` | 14991 | text/config | `e32ac915b3e5` |
 | `docs/planning/CONFIGUREBOOK_IMPORT_TRACKER.md` | 4480 | text/config | `065d03f77b30` |
 | `docs/planning/DIRECTOR_INVENTORY_DECISIONS_2026-12-03.md` | 3789 | text/config | `3827afcb02bf` |
-| `docs/planning/IMPLEMENTATION_ROADMAP.md` | 5618 | text/config | `f4290cc95a8b` |
+| `docs/planning/IMPLEMENTATION_ROADMAP.md` | 5719 | text/config | `32924263d0f3` |
 | `docs/planning/LOCATION_RESOURCE_MONSTER_CROSSCHECK.md` | 6360 | text/config | `b6d594558734` |
 | `docs/planning/PROJECT_STATE.md` | 2659 | text/config | `1be38f3c99ff` |
 | `docs/planning/TECH_SPEC_ClawLunge_Recent_Action_Context.md` | 8339 | text/config | `29331a84e47f` |
@@ -244,7 +244,7 @@
 | `Wiki/00_System/DESIGN_PILLARS.md` | 8784 | text/config | `d09e09e583cf` |
 | `Wiki/00_System/DOCUMENT_RULES.md` | 2706 | text/config | `d1087cbac9a9` |
 | `Wiki/00_System/PROJECT_CANON.md` | 6441 | text/config | `1875eab247bc` |
-| `Wiki/00_System/Wiki_Index.md` | 39829 | text/config | `ac4b1631915b` |
+| `Wiki/00_System/Wiki_Index.md` | 39829 | text/config | `41faa9089c5d` |
 | `Wiki/00_Templates/EVT_Conveyor_Belt_Master_Prompt.md` | 10003 | text/config | `28c8d951b3c8` |
 | `Wiki/00_Templates/EVT_Interactive.md` | 12053 | text/config | `326da972ccfb` |
 | `Wiki/00_Templates/EVT_Notification.md` | 15413 | text/config | `0fe965526be4` |
@@ -296,9 +296,9 @@
 | `Wiki/02_World/RITUAL_OF_25_DAYS.md` | 2771 | text/config | `f3ab97a68034` |
 | `Wiki/02_World/WORLD_OVERVIEW.md` | 2807 | text/config | `aa4d20a80116` |
 | `Wiki/02_World/World_Concept.md` | 1244 | text/config | `1cb1a3822af3` |
-| `Wiki/03_Entities/Combat/DATA_Combat_Status_Effect_Catalog.md` | 23747 | text/config | `7c42b6407f6e` |
+| `Wiki/03_Entities/Combat/DATA_Combat_Status_Effect_Catalog.md` | 24270 | text/config | `dce697c25e4c` |
 | `Wiki/03_Entities/Entities.md` | 2428 | text/config | `5b355106b903` |
-| `Wiki/03_Entities/Monsters/DATA_Monster_Action_Catalog.md` | 106600 | text/config | `05d28d3bd58d` |
+| `Wiki/03_Entities/Monsters/DATA_Monster_Action_Catalog.md` | 107352 | text/config | `1c4123b3b4bf` |
 | `Wiki/03_Entities/Monsters/MONSTER_DB.md` | 21460 | text/config | `c6a8b5af1c82` |
 | `Wiki/03_Entities/Survivors/Guide_Gavin_Jackson.md` | 18397 | text/config | `6b0031573bd5` |
 | `Wiki/03_Entities/Survivors/Guide_Rachel_Lopez.md` | 4390 | text/config | `7f8a6af27524` |

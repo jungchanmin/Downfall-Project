@@ -5,7 +5,7 @@ type: planning
 authority: CURRENT_CANDIDATE
 status: REVIEW
 version: 0.4.0
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 ---
 
 # Unity Implementation Roadmap — 정본화 검토 초안

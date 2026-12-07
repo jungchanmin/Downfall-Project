@@ -1,6 +1,6 @@
 # Downfall — Current Context Recovery
 
-Last reviewed: 2026-11-13
+Last reviewed: 2026-12-06
 
 이 문서는 세션 복구용 현재 상태 요약이다. **Gameplay Rule의 Authoritative Owner가 아니다.** 최신 Director 지시와 `PROJECT_INDEX`가 가리키는 실제 Owner를 확인하고 충돌은 보고한다. 이 요약으로 Candidate를 승인하거나 구현 요구사항을 새로 만들지 않는다.
 
@@ -41,7 +41,7 @@ Monster Activation → Hostile Context → Prepared Action 확인 → Available 
 
 Catalog 자체는 `CURRENT_CANDIDATE / REVIEW`다. vNext Schema 방향은 Director 승인 완료이며 §8 문서 반영도 완료됐다.
 
-`DATA_Monster_Action_Catalog`의 Version은 `1.5.0`이며 기존 Action 18개를 보존한다. Batch 1 / 2 / 3의 Check 방향은 승인됐고 필요한 Check의 미확정 설정은 `REBALANCE_REQUIRED`, Legacy Damage는 `LEGACY_BALANCE`다.
+`DATA_Monster_Action_Catalog`의 Version은 `1.5.1`이며 기존 Action 18개를 보존한다. Batch 1 / 2 / 3의 Check 방향은 승인됐고 필요한 Check의 미확정 설정은 `REBALANCE_REQUIRED`, Legacy Damage는 `LEGACY_BALANCE`다.
 
 **CLAWLUNGE, TAILSWIPE, WARYSTEP AND WEAPON-BASED SINGLE-TARGET ACTION STRUCTURE / MEANING REVIEWS APPROVED AND DOCUMENTED.** `SK_Stab`, `SK_Brandmark`, `SK_AimedShot`은 구조·의미 승인 및 Balance 보류 상태다. `SK_StunGun`은 Close 단일 대상과 장비·Check·상호 배타적 Status 후보 방향이 승인됐고 Status Selector만 보류한다. 18개 기록의 Migration Metadata와 원문을 보존하며 Balance Pass는 시작하지 않았고 Catalog는 `CURRENT_CANDIDATE / REVIEW`에서 승격되지 않았다.
 
@@ -55,6 +55,7 @@ Catalog 자체는 `CURRENT_CANDIDATE / REVIEW`다. vNext Schema 방향은 Direct
 - Batch 3: Bite는 Close 단일 대상 Combat Check 후 Damage / ST_Bound 요청이며 자동 후속 행동이 없다. TailSwipe는 주 대상 1명과 추가 유효 Close 대상 최대 1명, 총 2명의 Small AoE다. Action당 Combat Check 한 번을 공유하고 성공 시 각 유효 대상에게 Damage / ST_Stagger 적용을 개별 요청한다. 일부 대상 무효화 시 남은 유효 대상을 해결하며 Cover 효과는 `LEGACY_ONLY`다.
 - ClawLunge는 정상 Monster Activation에서 선택하는 Close + Mid Single Enemy Attack이며 Monster Actor Band 추가 제한, Action-specific Requirement, Usage Limit, Telegraph, Prepared Trigger와 Special Handler가 없다. Reaction이 아니고 양측 Position을 이동하지 않는다. Monster–Survivor 쌍별 Engagement를 사용하지 않으며 최근 Close → Mid Survivor는 Eligibility나 Action Weight가 아닌 soft positive Target Preference 입력이다. Combat Check 1회의 성공을 Damage / ST_Pain 요청이 공유한다. ClawLunge는 Signature가 아니며 Basic / Advanced, Threat, Damage, Cooldown, Check Requirement / Difficulty와 정확한 Preference Weight는 Balance / 분류 검토까지 보류한다.
 - WaryStep은 이동과 Setup Check가 없는 Self Defense setup이며 Counter Ready ≠ Prepared다. 다음 Monster Activation 직전까지 Close의 Survivor가 이 Monster에 유효한 Hostile Attack을 시도하면 Hit / Miss와 무관하게 Trigger를 소비 / 예약한다. 원 공격 해결 후 Triggering Attacker와 Owner를 재검증하며, 유효하면 Combat Check 한 번 후 성공 시 Damage만 요청하고 실패하면 Effect가 없다. 다른 대상으로 재지정하지 않고 `SK_Bite`나 Status를 호출하지 않으며 Counter가 별도 Cooldown을 등록하지 않는다. 다음 Activation은 정상 진행한다.
+- 2026-12-06 Director 승인(Batch 3 후속): Bound는 중첩하지 않으며 활성 중 추가 적용은 무효다. ST_Pain은 대상 Survivor의 Combat Source Check에 붙는 음의 Modifier이며 지속은 완전한 Round 단위(Round 수와 크기는 Balance), 중첩 무효, 지속 만료 또는 Combat 종료 시 해제, 전투 전용이다. Tier: Bite / TailSwipe Basic, WaryStep Advanced. Threat는 Normal / Strong 두 단계 후보로 승인하며 Bite / TailSwipe Normal, WaryStep Strong이다. ClawLunge Tier / Threat는 위 보류를 유지한다. 기존 승인된 TailSwipe 최대 2명과 ClawLunge 공용 Latest Context 방식은 변경하지 않는다.
 - Stab은 Close 단일 대상에게 Combat Check 후 Damage / ST_Bleed를 요청하고 호환 단검을 요구한다. Brandmark는 Close 단일 대상에게 Combat Check 후 Damage 없이 ST_Brand만 요청하고 호환 단검을 요구한다. Equipment Owner가 실제 장비 적합성을 제공한다.
 - AimedShot은 총기 전용 단일 대상 Monster Action이다. Monster Actor Band와 Survivor Target Band는 Eligibility를 제한하지 않으며 Close / Mid / Far Target이 모두 가능하다. Survivor가 사용하는 형태는 Actor가 Mid / Far일 때만 사용할 수 있고 Close Actor는 사용할 수 없지만 Close Target 자체를 금지하지 않는다. Target Band별 Accuracy 패널티는 Balance 단계까지 보류하며 Legacy Weapon Variant Handler는 승격하지 않는다.
 - StunGun은 사용 가능한 스턴 장비를 요구하는 Close 단일 대상 Combat Check Control Action이다. 성공 시 Damage 없이 ST_Stun 또는 ST_Paralysis 중 정확히 하나를 요청하되 Selector 규칙은 보류한다. 더 보편적인 Control 기술은 별도 미래 Action 후보이며 StunGun 범위를 자동 확장하지 않는다.
