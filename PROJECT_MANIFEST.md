@@ -4,26 +4,26 @@
 
 ## Repository summary
 
-- Total tracked candidates: 272
-- Text/config candidates: 177
+- Total tracked candidates: 278
+- Text/config candidates: 183
 - Binary/other candidates: 95
 
 ## Category summary
 
 | Category | Files |
 |---|---:|
-| Documentation | 30 |
+| Documentation | 33 |
 | GitHub automation | 2 |
 | Other | 150 |
 | Runtime code | 3 |
 | Tools | 6 |
-| Wiki | 81 |
+| Wiki | 84 |
 
 ## Extension summary
 
 | Extension | Files |
 |---|---:|
-| `.md` | 134 |
+| `.md` | 140 |
 | `.meta` | 48 |
 | `.asset` | 27 |
 | `.cs` | 23 |
@@ -70,6 +70,9 @@
 | `docs/planning/LOCATION_RESOURCE_MONSTER_CROSSCHECK.md` | 6360 | text/config | `b6d594558734` |
 | `docs/planning/PROJECT_STATE.md` | 2659 | text/config | `1be38f3c99ff` |
 | `docs/planning/REPORT_Food_Transfer_Prototype.md` | 2195 | text/config | `752eaea1b7a5` |
+| `docs/planning/REVIEW_Event_Term_Mapping.md` | 26096 | text/config | `bb6080eb5f45` |
+| `docs/planning/REVIEW_Representative_Scene_Candidates.md` | 15942 | text/config | `d7b606c50519` |
+| `docs/planning/SPEC_DRAFT_Dawn_Mental_And_Affinity.md` | 24497 | text/config | `2834a55ab5d8` |
 | `docs/planning/TECH_SPEC_ClawLunge_Recent_Action_Context.md` | 8339 | text/config | `29331a84e47f` |
 | `docs/planning/TECH_SPEC_DayCycle_Prototype.md` | 3324 | text/config | `de88e5e32d70` |
 | `docs/planning/TECH_SPEC_Food_Transfer_Prototype.md` | 2675 | text/config | `abfc08c7a985` |
@@ -262,7 +265,7 @@
 | `Wiki/00_System/DESIGN_PILLARS.md` | 8784 | text/config | `d09e09e583cf` |
 | `Wiki/00_System/DOCUMENT_RULES.md` | 2706 | text/config | `d1087cbac9a9` |
 | `Wiki/00_System/PROJECT_CANON.md` | 6441 | text/config | `1875eab247bc` |
-| `Wiki/00_System/Wiki_Index.md` | 39829 | text/config | `016cf4570303` |
+| `Wiki/00_System/Wiki_Index.md` | 41074 | text/config | `44f6605ae679` |
 | `Wiki/00_Templates/EVT_Conveyor_Belt_Master_Prompt.md` | 10003 | text/config | `28c8d951b3c8` |
 | `Wiki/00_Templates/EVT_Interactive.md` | 12053 | text/config | `326da972ccfb` |
 | `Wiki/00_Templates/EVT_Notification.md` | 15413 | text/config | `0fe965526be4` |
@@ -280,14 +283,17 @@
 | `Wiki/01_Mechanics/MECH_Encounter_Resolution_System.md` | 17725 | text/config | `16059f716e80` |
 | `Wiki/01_Mechanics/MECH_Event_Reward_Appraisal.md` | 15529 | text/config | `9f667b4551c2` |
 | `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md` | 2765 | text/config | `fdb887255a28` |
+| `Wiki/01_Mechanics/MECH_Life_State_System.md` | 5316 | text/config | `0f88c8de5548` |
+| `Wiki/01_Mechanics/MECH_Mental_State_System.md` | 3536 | text/config | `b3410cc130de` |
 | `Wiki/01_Mechanics/MECH_Monster_AI.md` | 20890 | text/config | `e039338bc042` |
-| `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 14812 | text/config | `e7a0df4b45fc` |
+| `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 15141 | text/config | `c28ec687a7f8` |
 | `Wiki/01_Mechanics/MECH_Quirk_Mental_DB.md` | 13473 | text/config | `c61d31f1c196` |
 | `Wiki/01_Mechanics/MECH_Quirk_Physical_DB.md` | 8299 | text/config | `bf8cf994ea10` |
 | `Wiki/01_Mechanics/MECH_Quirk_R18.md` | 15669 | text/config | `e31eb7ae3c85` |
 | `Wiki/01_Mechanics/MECH_R18_Disposition_System.md` | 8835 | text/config | `b3da63b15963` |
 | `Wiki/01_Mechanics/MECH_R18_Memory_Log.md` | 10862 | text/config | `16f597f41383` |
 | `Wiki/01_Mechanics/MECH_R18_Skill_Catalog.md` | 24100 | text/config | `b8aae3b63355` |
+| `Wiki/01_Mechanics/MECH_Relationship_System.md` | 7533 | text/config | `e434202abfdd` |
 | `Wiki/01_Mechanics/MECH_Resource_System.md` | 18976 | text/config | `0e9bbf151ad4` |
 | `Wiki/01_Mechanics/MECH_Skill_Catalog.md` | 14640 | text/config | `5c41173d0542` |
 | `Wiki/01_Mechanics/MECH_Status_Effect_DB.md` | 8113 | text/config | `83fff9caf51f` |

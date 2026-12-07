@@ -1,7 +1,7 @@
 # 🗂️ Downfall Wiki Master Index
 
-*Auto-generated on 2026-12-07T09:16:14*  
-*Total entries: 74*  
+*Auto-generated on 2026-12-07T13:07:03*  
+*Total entries: 77*  
 *⚠️ DO NOT EDIT BY HAND — modify each file's frontmatter, then re-run build_index.py.*
 
 ---
@@ -150,6 +150,16 @@
 - **ID:** `MECH_Inventory_Storage_System` | **Type:** `mechanic`
 - **Summary:** 식량, 금화, 부품 및 장비의 위치별 보관과 배분 경계를 정의한다.
 
+### 🔍 `MECH_Life_State_System.md`
+- **Title:** Life / Character State System (생존 스탯 0 처리와 사망)
+- **ID:** `MECH_Life_State_System` | **Type:** `mechanic`
+- **Summary:** 체력·정신력 0 도달과 특수 사망으로 시작되는 사망 판정의 순서, 아이템·생존자 효과의 개입 창, 사망 위치별 소지품 처리와 사망 후 반응의 틀을 정의하는 후보 Owner 문서.
+
+### 🔍 `MECH_Mental_State_System.md`
+- **Title:** Mental State System (새벽 멘탈 회복)
+- **ID:** `MECH_Mental_State_System` | **Type:** `mechanic`
+- **Summary:** 멘탈이 음수일 때 새벽에 정신력을 소모해 멘탈을 회복하는 규칙과 정신력 0 도달 시 사망 판정으로 연계하는 경계를 정의하는 후보 Owner 문서.
+
 ### 🟢 `MECH_Monster_AI.md`
 - **Title:** Downfall Monster Combat AI System
 - **ID:** `MECH_Monster_AI` | **Type:** `mechanic`
@@ -201,6 +211,11 @@
 - **Summary:** R18 전투 기술 정의의 단일 출처. 괴물 R18/굴복 커맨드(공유 풀)와 생존자 굴복 페이즈 기술 5대분류(봉사·유혹·농락·흡수·저항)를 ID로 정의. 개체/NPC는 참조만. 파일 단위로 SFW 빌드에서 제외(토글). 일반 기술 스키마(MECH_Skill_Catalog)를 확장해 R18 게이지·진척 필드를 추가.
 - **Keywords:** R18 기술, 굴복 기술, 굴복 페이즈, 봉사형, 유혹형, 농락형, 흡수형, 저항형, 음담패설, 주무르기, 옷찢기, 주도권, 흥분, 성감, 진척 가속, 기술 ID
 - **Depends on:** `SYS_Manifest`, `MECH_Combat_System`, `MECH_Skill_Catalog`, `MECH_R18_Memory_Log`, `MECH_Quirk_R18_DB`, `MONSTER_DB`
+
+### 🔍 `MECH_Relationship_System.md`
+- **Title:** Relationship System (친밀도·호감도)
+- **ID:** `MECH_Relationship_System` | **Type:** `mechanic`
+- **Summary:** 리더와 아지트 동료 사이의 방향 있는 관계쌍이 보유하는 친밀도(0~10)와 호감도(내부 6단계, 표시 3구간)의 의미, 초과·음수 이월, 표시 구간, 초기값 결정 방식, 저장 단위와 관계 태도 파생 상태를 정의하는 후보 Owner 문서.
 
 ### 🟢 `MECH_Resource_System.md`
 - **Title:** Downfall Resource System
