@@ -66,7 +66,7 @@
 | `docs/governance/PROJECT_CHARTER.md` | 14991 | text/config | `e32ac915b3e5` |
 | `docs/planning/CONFIGUREBOOK_IMPORT_TRACKER.md` | 4480 | text/config | `065d03f77b30` |
 | `docs/planning/DIRECTOR_INVENTORY_DECISIONS_2026-12-03.md` | 3789 | text/config | `3827afcb02bf` |
-| `docs/planning/IMPLEMENTATION_ROADMAP.md` | 5618 | text/config | `f4290cc95a8b` |
+| `docs/planning/IMPLEMENTATION_ROADMAP.md` | 5719 | text/config | `32924263d0f3` |
 | `docs/planning/LOCATION_RESOURCE_MONSTER_CROSSCHECK.md` | 6360 | text/config | `b6d594558734` |
 | `docs/planning/PROJECT_STATE.md` | 2659 | text/config | `1be38f3c99ff` |
 | `docs/planning/TECH_SPEC_ClawLunge_Recent_Action_Context.md` | 8339 | text/config | `29331a84e47f` |
