@@ -5,7 +5,7 @@ type: planning
 authority: CURRENT_CANDIDATE
 status: REVIEW
 version: 0.2.0
-last_updated: 2026-12-03
+last_updated: 2026-12-07
 ---
 
 # Unity Implementation Roadmap — 정본화 검토 초안
@@ -16,7 +16,7 @@ last_updated: 2026-12-03
 
 ## 기준 상태 — 2026-12-03
 
-- Unity 프로젝트와 DayCycle: PR #44, head `729e4f6`, OPEN. 승인된 DayCycle 기술 명세와 구현이 있으나 main에는 미병합이다. PR 본문은 8개 EditMode 테스트 통과를 보고하며 현재 head의 재실행 증거는 별도 확인이 필요하다.
+- Unity 프로젝트와 DayCycle: PR #44는 2026-12-03 main에 병합됐다(CLOSED/MERGED, head `729e4f6`). 승인된 DayCycle 기술 명세와 구현, 8개 EditMode 테스트가 main에 있다. 이후 1d12 Check 시스템(PR #50)과 Combat Monster Action 기록(PR #52)도 병합됐다. 최신 main에서의 EditMode 재실행 결과는 별도 확인이 필요하다.
 - main의 승인된 계약: `MECH_Inventory_Storage_System`, `MECH_Survival_Meal_System`, `MECH_NPC_Stats_System`, `MECH_Time_System`, `MECH_Resource_System`. 계약 문서의 병합과 게임 구현을 구분한다.
 - Food 소비 실험은 로컬 `codex/food-spend-prototype`에 보존한다. 임시 식량 3과 반복 소비는 게임 규칙이 아니며 정식 구현으로 채택하지 않는다. 테스트와 UI 접근법은 참고할 수 있다.
 - 기존 Combat과 Unity 설정 변경을 보존한다. 미승인 AI 패키지는 baseline에서 제외하고 LEGACY DayCycle은 유지한다.
@@ -25,7 +25,7 @@ last_updated: 2026-12-03
 
 | 단계 | 목표와 Unity에서 확인할 결과 | 진입 조건 | 완료·인계 조건 |
 |---|---|---|---|
-| R0 기준선 | DayCycle 씬을 열고 Phase를 진행한다 | PR #44와 최신 main, diff, 필수 검사 확인 및 기존 변경 보존 | 현재 head의 EditMode 결과와 화면 확인을 기록하고 검토 후 병합; main SHA와 복구 경로 기록 |
+| R0 기준선 | DayCycle 씬을 열고 Phase를 진행한다 | 최신 main(PR #44 병합 완료), 필수 검사 확인 및 기존 변경 보존 | 현재 head의 EditMode 결과와 화면 확인을 기록하고 검토 후 병합; main SHA와 복구 경로 기록 |
 | R1 Phase 연결 | 시간 상태와 완료 요청의 연결을 검토한다 | R0, Time Owner 및 기술 설계 검토 | 각 시스템의 조건을 Time에 복제하지 않음; 범용 Gate 구현은 별도 승인 전 제안 |
 | R2 위치별 보관 | Morning 보급 → Noon 외출 중 지급 차단·개인 식량 획득 → Evening 복귀 판정 후 반환을 화면으로 확인한다 | R0, Inventory / Storage 및 Resource Owner, Director의 Phase·위치 결정의 Owner 정합화, 작업별 기술 설계 | 위치별 단일 수량, 외출 중 지급 거부, 획득 귀속 및 복귀 확인 후 반환을 검증; 실제 탐험·사망·기벽의 미정 조건은 임시 판정과 구분 |
 | R3 생존자 상태 | 임시 생존자와 허기 상태를 확인한다 | R0, NPC Stats 및 Survival / Meal Owner, 최소 Roster 범위 결정 | 내부 허기 범위 검증; 표시 구간·실제 캐릭터 데이터가 미정이면 확정하지 않음 |
