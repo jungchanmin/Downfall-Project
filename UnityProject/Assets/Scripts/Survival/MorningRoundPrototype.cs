@@ -19,6 +19,27 @@ namespace Downfall.Survival
         private OrderedPass pendingOrderedPass;
         private bool orderedPassAdvancing;
 
+        // Test-only: decide every occurrence before drawing timings for any survivor.
+        public static MorningRoundPrototype<T> PlanRoster(IReadOnlyList<string> survivors,
+            Func<string, bool> chooseOccurrence, int timingCount, Random timingRandom)
+        {
+            if (survivors == null) throw new ArgumentNullException(nameof(survivors));
+            if (chooseOccurrence == null) throw new ArgumentNullException(nameof(chooseOccurrence));
+            if (timingRandom == null) throw new ArgumentNullException(nameof(timingRandom));
+            if (timingCount <= 0) throw new ArgumentOutOfRangeException(nameof(timingCount));
+            var roster = new List<string>(survivors);
+            var seen = new HashSet<string>();
+            foreach (var survivor in roster)
+                if (string.IsNullOrWhiteSpace(survivor) || !seen.Add(survivor))
+                    throw new ArgumentException("Survivors must be nonempty and unique.", nameof(survivors));
+
+            var occurrences = new bool[roster.Count];
+            for (var i = 0; i < roster.Count; i++) occurrences[i] = chooseOccurrence(roster[i]);
+            var round = new MorningRoundPrototype<T>();
+            for (var i = 0; i < roster.Count; i++) round.TryPlan(roster[i], occurrences[i], timingCount, timingRandom);
+            return round;
+        }
+
         // Test-only traversal of one timing. The caller finishes the selected event before advancing.
         public sealed class OrderedPass
         {

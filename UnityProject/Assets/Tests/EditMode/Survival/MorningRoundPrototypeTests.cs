@@ -13,6 +13,36 @@ public sealed class MorningRoundPrototypeTests
         public override int Next(int maxValue) { Calls++; return index; }
     }
 
+    [Test]
+    public void RosterPlanningDecidesAllOccurrencesBeforeAnyTimingDraw()
+    {
+        var random = new FixedRandom(2);
+        var order = new System.Collections.Generic.List<string>();
+        var survivors = new[] { "A", "B", "C" };
+        var round = MorningRoundPrototype<string>.PlanRoster(survivors, survivor =>
+        {
+            Assert.That(random.Calls, Is.Zero);
+            order.Add(survivor);
+            return survivor != "B";
+        }, 3, random);
+        Assert.That(order, Is.EqualTo(survivors));
+        Assert.That(random.Calls, Is.EqualTo(2));
+        Assert.That(round.Resolve("A", 2, new[] { "a" }, x => true, c => 0, out _), Is.EqualTo(Result.Selected));
+        Assert.That(round.Resolve("B", 2, new[] { "b" }, x => true, c => 0, out _), Is.EqualTo(Result.NoOccurrence));
+        Assert.That(round.Resolve("C", 2, new[] { "c" }, x => true, c => 0, out _), Is.EqualTo(Result.Selected));
+    }
+
+    [Test]
+    public void RosterPlanningRejectsDuplicateSurvivorsBeforeAnyRoll()
+    {
+        var random = new FixedRandom(0);
+        var occurrenceCalls = 0;
+        Assert.Throws<ArgumentException>(() => MorningRoundPrototype<string>.PlanRoster(new[] { "A", "A" },
+            _ => { occurrenceCalls++; return true; }, 3, random));
+        Assert.That(occurrenceCalls, Is.Zero);
+        Assert.That(random.Calls, Is.Zero);
+    }
+
     [TestCase(0)]
     [TestCase(1)]
     [TestCase(2)]
