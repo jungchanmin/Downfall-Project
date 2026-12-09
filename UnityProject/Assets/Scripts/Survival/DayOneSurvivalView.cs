@@ -306,12 +306,21 @@ namespace Downfall.Survival
                 if (GUILayout.Button("Resolve can: test success (6)")) unifiedCan.Resolve(new TestDice(6));
                 if (GUILayout.Button("Resolve can: test failure (5)")) unifiedCan.Resolve(new TestDice(5));
             }
-            else if (GUILayout.Button("Finish test incident"))
+            else
             {
-                if (threeTimingDemo.PendingEvent == UnifiedCan && !unifiedHistory.TryRecord(UnifiedCan, unifiedCan.Result.Success))
-                    throw new System.InvalidOperationException("Unified test event was already recorded.");
-                threeTimingDemo.FinishEvent();
-                AdvanceThreeTimingEvents();
+                if (threeTimingDemo.PendingEvent == UnifiedCan)
+                {
+                    GUILayout.Label(unifiedCan.Result.Success ? "TEST CHECK: Success" : "TEST CHECK: Failure");
+                    GUILayout.Label($"TEST VALUES — Sanity {CanInPocketPrototype.TestSanity} → {unifiedCan.Sanity}; " +
+                        $"Mental {CanInPocketPrototype.TestMental} → {unifiedCan.Mental}.");
+                }
+                if (GUILayout.Button("Finish test incident"))
+                {
+                    if (threeTimingDemo.PendingEvent == UnifiedCan && !unifiedHistory.TryRecord(UnifiedCan, unifiedCan.Result.Success))
+                        throw new System.InvalidOperationException("Unified test event was already recorded.");
+                    threeTimingDemo.FinishEvent();
+                    AdvanceThreeTimingEvents();
+                }
             }
         }
 
