@@ -4,8 +4,14 @@
 
 ## 실행
 
-1. [검토 ZIP](../../Builds/CanInPocket-2026-12-09/LatestReview/Downfall-LatestReview-Dev.zip)을 내려받아 모든 파일을 한 폴더에 압축 해제한다.
-2. 압축을 푼 폴더의 `Downfall.exe`를 실행한다. 처음 화면은 `Day 1 / Dawn`이며 공용 식량은 5다.
+1. 이 개발 PC에 있는 [검토 ZIP](../../Builds/CanInPocket-2026-12-09/LatestReview/Downfall-LatestReview-Dev.zip)을 사용할 수 있다면 모든 파일을 한 폴더에 압축 해제한다. `Builds/`는 Git에 포함되지 않으므로 GitHub나 다른 PC에서는 이 링크가 열리지 않는다. 그 경우 패키지를 별도 전달받거나 아래 방법으로 직접 빌드한다.
+2. 압축을 푼 폴더 또는 직접 만든 빌드의 `Downfall.exe`를 실행한다. 처음 화면은 `Day 1 / Dawn`이며 공용 식량은 5다.
+
+### 다른 PC에서 직접 빌드
+
+코드 PR #58의 커밋 `63831abd8f7170e9a1106f28f4669fc10d3c5ad0`이 포함된 체크아웃, Unity `6000.3.28f1`, Windows Build Support 및 유효한 Unity 라이선스가 필요하다. 저장소 루트에서 실행하는 빌드 명령과 빈 출력 폴더 조건은 [Day One 시연 보고서](REPORT_Day_One_Survival.md#windows-개발-빌드-재생성)를 따른다. 해당 명령의 출력 이름은 `Downfall-DayOne.exe`이며, 실행 시 같은 폴더의 데이터와 런타임 파일도 함께 필요하다.
+
+다른 변경이 섞인 체크아웃의 빌드는 위에 기록한 검토 ZIP과 동일하다고 가정하지 않는다. 빌드 오류가 나거나 Unity 초기화가 끝나지 않으면 지정한 로그를 확인하고 실행 검토를 완료한 것으로 표시하지 않는다.
 
 ## 조건 없는 통조림 수동 시험
 
