@@ -75,6 +75,20 @@ summary: 확정된 아침 돌발 규칙의 정식 구현 경계와 미정 항목
 
 이 계획은 선택한 방향의 실행 계획이며 일정 약속이나 전체 Event System Contract의 승인이 아니다. 실제 생존자 식별, 저장·오류 정책 및 관련 Owner 범위가 해결되지 않으면 해당 의존 부분의 정식 완료를 주장하지 않는다.
 
+#### 기존 코드와의 대응 — 첫 작업의 조사 결과
+
+| 승인된 책임 | 현재 시험의 대응 지점 | 정식 경계 검토에서 남은 일 |
+| --- | --- | --- |
+| 사건 정의 | 화면의 `UnifiedCan` 문자열과 가상 풀은 시험 입력이다. 창작 원문은 읽기 전용 참조다. | 정의의 소유자와 접근 계약을 Event Contract에서 정한다. 시험 문자열을 정식 ID로 바꾸지 않는다. |
+| 아침 예약 | `MorningTimingPrototype`과 `MorningRoundPrototype.TryPlan`이 이미 결정된 발생 여부와 선택 시점을 보관한다. | 실제 Roster의 안정적 식별·순서와 발생 판정 입력을 연결할 경계를 정한다. 정식 확률은 주입하지 않는다. |
+| 시점별 후보 선택 | `MorningRoundPrototype.OrderedPass`가 대상을 순회하고 각 차례에 후보를 평가한다. | 실제 시점별 정의 풀과 조건 조회 경계, 빈 풀 결과를 승인 계약에 맞게 연결한다. 시험 호출자가 순서를 보장한 결과를 실제 Roster 통합으로 간주하지 않는다. |
+| 사건 실행 | `CanInPocketPrototype`과 `DayOneSurvivalView`가 시험 판정·화면을 제공한다. | 선택과 진행 중 상태, 효과 적용 및 완료를 분리하는 계약을 구체화한다. 기존 시연을 복제하거나 그대로 정식 시스템으로 선언하지 않는다. |
+| 결과 이력 | `EventOutcomeHistoryPrototype`은 완료를 명시적으로 전달받는 메모리 사전이다. | 완료·성공/실패의 소비 경계를 정하고 Save Owner 결정 전에는 메모리 범위임을 유지한다. |
+
+`MorningTransitionPrototype`과 `MorningExitPrototype`은 위 책임 자체보다는 Dawn 정산·판정·시간 전환, 배급 완료·사건 대기의 **시험 조정 경로**다. 실제 Host의 모든 전환이 경유하는 정식 조정 계층은 아직 없다. 식량 실물 수량은 Inventory Owner, 배급 이력은 Meal Owner가 제공해야 하며, 현재 시연 필드를 정식 정본으로 승격하지 않는다.
+
+첫 구현 수용 기준은 기존 승인 동작에 한정한다: 무발생과 두 시점 중 하나, 선택 시점의 조건 평가 및 빈 풀 종료, 생존자 목록 순서와 앞선 결과 반영, 선택과 사건 완료의 구분, 통조림의 배급·재고 비관여를 가상 입력으로 검증한다. 미정인 결측 이력·부분 효과 실패·저장 복구는 결과를 임의로 결정하지 않고 해당 계약의 후속 범위로 둔다.
+
 ### 기존 사건 원본과의 이관 경계 — 미승인 검토
 
 [기존 이벤트 템플릿 v2](../../Wiki/00_Templates/EVT_Template_v2_Spec.md)는 `status: draft`이며 과거 Trigger DSL·수치·Stress 표현을 포함한다. [통조림 원본](../../Wiki/05_Events/by_day/Day_any/EVT_A005_CanInPocket.md)의 `status: complete` 역시 해당 파일의 작성 상태이지 정식 런타임 계약이나 레거시 수치의 승인이 아니다. 프로젝트 인덱스의 Event Domain은 `UNREVIEWED`다.
