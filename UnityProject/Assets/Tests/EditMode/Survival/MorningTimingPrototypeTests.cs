@@ -18,6 +18,28 @@ public sealed class MorningTimingPrototypeTests
         }
     }
 
+    [TestCase(30, 29, true)]
+    [TestCase(30, 30, false)]
+    [TestCase(40, 39, true)]
+    [TestCase(40, 40, false)]
+    [TestCase(50, 49, true)]
+    [TestCase(50, 50, false)]
+    public void OccurrenceUsesSuppliedDayTypeChance(int chance, int roll, bool expected)
+    {
+        var random = new ControlledRandom(roll);
+        Assert.That(MorningTimingPrototype.ChooseOccurrence(chance, random), Is.EqualTo(expected));
+        Assert.That(random.Calls, Is.EqualTo(1));
+        Assert.That(random.Bound, Is.EqualTo(100));
+    }
+
+    [Test]
+    public void InvalidOccurrenceInputsAreRejected()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => MorningTimingPrototype.ChooseOccurrence(-1, new ControlledRandom(0)));
+        Assert.Throws<ArgumentOutOfRangeException>(() => MorningTimingPrototype.ChooseOccurrence(101, new ControlledRandom(0)));
+        Assert.Throws<InvalidOperationException>(() => MorningTimingPrototype.ChooseOccurrence(30, new ControlledRandom(100)));
+    }
+
     [Test]
     public void NoOccurrenceDoesNotSelectATiming()
     {

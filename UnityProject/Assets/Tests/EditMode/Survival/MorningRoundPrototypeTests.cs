@@ -13,6 +13,46 @@ public sealed class MorningRoundPrototypeTests
         public override int Next(int maxValue) { Calls++; return index; }
     }
 
+    [TestCase(0)]
+    [TestCase(1)]
+    [TestCase(2)]
+    public void FiveSurvivorsAtTheSameTimingAreAllHandledInRosterOrder(int timing)
+    {
+        var round = new MorningRoundPrototype<string>();
+        var survivors = new[] { "A", "B", "C", "D", "E" };
+        foreach (var survivor in survivors)
+            Assert.That(round.TryPlan(survivor, true, 3, new FixedRandom(timing)), Is.True);
+
+        var pass = new MorningRoundPrototype<string>.OrderedPass(round, survivors, timing);
+        foreach (var survivor in survivors)
+        {
+            Assert.That(pass.Advance(s => new[] { s + " event" }, (s, e) => true, c => 0), Is.True);
+            Assert.That(pass.PendingSurvivor, Is.EqualTo(survivor));
+            pass.FinishEvent();
+        }
+        Assert.That(pass.Advance(s => new[] { s + " event" }, (s, e) => true, c => 0), Is.False);
+    }
+
+    [Test]
+    public void FiveFailedOccurrenceRollsDoNotLoadAnyTimingPool()
+    {
+        var round = new MorningRoundPrototype<string>();
+        var survivors = new[] { "A", "B", "C", "D", "E" };
+        foreach (var survivor in survivors)
+        {
+            var occurs = MorningTimingPrototype.ChooseOccurrence(30, new FixedRandom(30));
+            Assert.That(occurs, Is.False);
+            Assert.That(round.TryPlan(survivor, occurs, 3, new FixedRandom(0)), Is.True);
+        }
+
+        for (var timing = 0; timing < 3; timing++)
+        {
+            var pass = new MorningRoundPrototype<string>.OrderedPass(round, survivors, timing);
+            Assert.That(pass.Advance(_ => throw new AssertionException("A failed occurrence must not load a pool."),
+                (s, e) => true, c => 0), Is.False);
+        }
+    }
+
     [TestCase(true)]
     [TestCase(false)]
     public void OrderedPassWaitsForEarlierEventBeforeEvaluatingNextSurvivor(bool allowSecond)

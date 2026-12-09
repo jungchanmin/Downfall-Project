@@ -11,6 +11,8 @@ summary: 정신력 환산 시험 후보의 1d12 성공률과 정식 결정 전 �
 
 # 정신력 판정 환산 — 시험 후보 비교
 
+**후속 Director 결정 확인 — 2026-12-10:** Director가 지정한 `c6dba236ef5c2db01497a9e1f831a69c0bb822fd`의 [D03 결정 기록](https://github.com/jungchanmin/Downfall-Project/blob/c6dba236ef5c2db01497a9e1f831a69c0bb822fd/docs/planning/REVIEW_Director_Decisions.md#L28)은 아래 비교 후보 B인 `Source = 2 + floor(정신력 / 20)`을 선택했다고 기록한다. 아래 표는 결정 전 비교 기록이며 후보 A도 정식 채택됐다는 뜻이 아니다. 통조림 사건의 요구치·효과는 별도 결정이다.
+
 ## 범위와 전제
 
 Director는 0~100 정신력을 판정용 값으로 환산하는 방향을 선택했다. 아래 수식과 요구치 11은 **비교를 위한 임시 후보**이며 승인된 규칙이나 레이첼의 실제 능력치가 아니다. 정신력이 0인 상태에서 사건이나 행동이 가능한지는 이 표가 결정하지 않는다. NPC Stats Owner의 정신력은 높을수록 양호하며 범위는 0~100이다. Check는 `1d12 + Source + Modifier >= Requirement`이고 보정 합은 -3~+3으로 제한된다. 수학적 0%·100%에만 Fate Override 2%가 적용된다.
