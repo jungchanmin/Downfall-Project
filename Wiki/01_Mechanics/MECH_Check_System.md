@@ -4,7 +4,7 @@ title: Downfall Check / Resolution System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 1.0.0
+version: 1.1.0
 
 parent:
   - SYS_Design_Pillars
@@ -12,6 +12,9 @@ parent:
 references:
   - MECH_NPC_Stats_System
   - MECH_Combat_System
+  - MECH_Life_State_System
+  - MECH_Mental_State_System
+  - MECH_Relationship_System
 
 summary: >
   Downfall 전역에서 사용되는 판정의 요청, 기본 Roll,
@@ -35,7 +38,7 @@ keywords:
   - Modifier
   - 난이도
 
-last_updated: 2026-10-30
+last_updated: 2026-12-10
 ---
 
 # Downfall Check / Resolution System
@@ -810,6 +813,26 @@ Check System은 Resolution만 수행한다.
 
 ---
 
+# 30.1 Confirmed Rule Boundaries (2026-12-06 ~ 12-07 Director 결정)
+
+아래는 Check가 아닌 규칙과 Check가 다른 System의 값을 읽는 경계다. 상세 규칙은 각 Owner가 소유하며 이 절은 경계만 기록한다.
+
+| 대상 | Check 여부 | Owner | 이 문서의 경계 |
+|---|---|---|---|
+| 체력 또는 정신력 0 도달 | **Check 아님.** 확정 규칙이며 기본 결과는 사망 | `MECH_Life_State_System`(후보) | Check Request를 만들지 않는다. §19.1 Fate Override도 적용하지 않는다 |
+| 특수 사망(몬스터 즉사, 종말 사건, 강력한 고유능력의 대가 등) | Check 아님. 스탯과 무관하게 진행 | 같은 문서 | 같음 |
+| 사망 전 개입(아이템·생존자 효과) | Check 아님. 항상 사망 판정보다 앞선다 | 같은 문서 | 개입 효과를 Check Modifier로 취급하지 않는다. 개입 효과 자체가 Check를 요청할지는 효과 Owner가 정한다 |
+| 새벽 멘탈 회복 | Check 아님. 정신력 1:1 소모, 새벽당 최대 3 | `MECH_Mental_State_System`(후보) | Check를 요청하지 않는다 |
+| 친밀도·호감도 변화량 | Check 아님 | `MECH_Relationship_System`(후보) | 변화량은 이벤트나 판정값이 정한다. 이 문서는 Margin만 제공한다 |
+| 호감도의 판정 보정 | 해당 시 Modifier | 같은 문서 | 값은 `UNDEFINED`. 더한다면 §13의 합계 ±3 제한을 따른다 |
+
+- **State Source의 값 범위.** §10의 State Check에서 멘탈 같은 State는 범위가 정해져 있다. 멘탈은 최대 10이며 하한이 없어 음수가 될 수 있다. Check System은 Source 값에 하한을 두지 않으며 음수 Source도 정수로 합산한다. 멘탈을 판정 Source로 쓸 수 있는지, 어떤 값을 쓰는지는 `MECH_NPC_Stats_System`과 `MECH_Mental_State_System`이 정하며 현재 `UNDEFINED`다.
+- **정신력과 멘탈은 다른 값이다.** 정신력은 생존 자원(체력과 같은 사망 트리거)이고 멘탈은 새벽 회복 대상 수치다. §10과 §35의 예시에 쓰인 `Sanity`는 개념 예시이며 실제 Source ID는 `MECH_NPC_Stats_System`의 정의를 따른다. 기존 이벤트의 `스트레스`는 이름뿐 아니라 값 방향이 `멘탈`과 반대이므로 Migration에서 단순 치환하지 않는다.
+- **능력치 영구 +1 성장.** 매우 어려움 난이도에서 Margin이 큰 대성공일 때만 허용하는 방향이 승인되어 있다(예시: 요구치 +2). 대성공 Margin 기준과 이벤트별 허용 여부는 §23대로 Consumer가 정하며 이 문서는 Margin만 제공한다. 보상 균형 수치는 `UNDEFINED`다.
+- **판정 대상 구분.** 아지트 이벤트의 매우 어려움, 금지구역 탐색 등 "매우 어려움"의 적용 범위는 Event / Exploration Consumer가 정한다. 이 문서의 Difficulty Tier(§17)는 이를 받아 Requirement로 변환할 뿐이다.
+
+---
+
 # 31. Legacy d6 Success Pool
 
 기존 Combat v0.3.x에는 다음 판정 구조가 있었다.
@@ -1040,6 +1063,9 @@ Quirk Effect
 Emotion Effect
 AI Decision
 Consumer-owned Critical Outcome
+Death Judgment (MECH_Life_State_System)
+Mental Recovery (MECH_Mental_State_System)
+Relationship Value Change (MECH_Relationship_System)
 ```
 
 ---
@@ -1054,6 +1080,8 @@ Universal Great Failure Threshold
 Opposed Check Formula
 Fractional Modifier Support
 Weighted Composite
+Mental as a Check Source (usability and value)
+Relationship Modifier Values
 ```
 
 이 항목은 별도 Balance / Feature Review 후 확정한다.
