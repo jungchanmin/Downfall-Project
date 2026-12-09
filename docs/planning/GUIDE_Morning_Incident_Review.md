@@ -9,7 +9,31 @@
 
 ### 다른 PC에서 직접 빌드
 
-코드 PR #58의 커밋 `63831abd8f7170e9a1106f28f4669fc10d3c5ad0`이 포함된 체크아웃, Unity `6000.3.28f1`, Windows Build Support 및 유효한 Unity 라이선스가 필요하다. 저장소 루트에서 실행하는 빌드 명령과 빈 출력 폴더 조건은 [Day One 시연 보고서](REPORT_Day_One_Survival.md#windows-개발-빌드-재생성)를 따른다. 해당 명령의 출력 이름은 `Downfall-DayOne.exe`이며, 실행 시 같은 폴더의 데이터와 런타임 파일도 함께 필요하다.
+코드 PR #58의 커밋 `63831abd8f7170e9a1106f28f4669fc10d3c5ad0`이 포함된 체크아웃, Unity `6000.3.28f1`, Windows Build Support 및 유효한 Unity 라이선스가 필요하다. 프로젝트 경로가 긴 시험에서 Unity 패키지 에셋 가져오기 실패를 관찰해, 아래 명령은 프로젝트를 새 짧은 임시 경로에 복사하고 빌드 로그를 확인한다. 저장소 루트의 PowerShell에서 실행한다.
+
+```powershell
+$editor = 'C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe'
+$sourceProject = (Resolve-Path 'UnityProject').Path
+$runRoot = 'C:/Temp/df-build-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
+$buildProject = Join-Path $runRoot 'Project'
+New-Item -ItemType Directory -Path $buildProject -Force | Out-Null
+foreach ($part in @('Assets', 'Packages', 'ProjectSettings')) {
+    Copy-Item -LiteralPath (Join-Path $sourceProject $part) -Destination $buildProject -Recurse
+}
+$player = Join-Path $runRoot 'Player/Downfall.exe'
+$log = Join-Path $runRoot 'build.log'
+$unityArgs = '-batchmode -nographics -quit -projectPath "{0}" -buildTarget Win64 -executeMethod DownfallDevelopmentBuild.BuildDayOneWindows -downfallBuildOutput "{1}" -logFile "{2}"' -f $buildProject, $player, $log
+$process = Start-Process -FilePath $editor -ArgumentList $unityArgs -WindowStyle Hidden -Wait -PassThru
+if ($process.ExitCode -ne 0 -or !(Test-Path -LiteralPath $player)) { throw "Build failed or executable missing; inspect $log" }
+$importErrors = @(Select-String -LiteralPath $log -Pattern 'Asset import failed' -SimpleMatch)
+if ($importErrors.Count -ne 0) { throw "Unity reported $($importErrors.Count) asset import failure(s); inspect $log" }
+Write-Output "Development build: $player"
+Write-Output "Build log: $log"
+```
+
+`C:/Temp`에 쓸 수 없다면 다른 짧은 쓰기 가능 경로를 사용한다. 결과의 `Player` 폴더에 있는 실행 파일과 데이터·런타임 파일을 함께 유지한다. 출력 폴더는 빌드 전에 비어 있어야 한다. 로그 문자열 검사는 알려진 가져오기 실패를 확인하지만 모든 오류가 없다는 보증은 아니다. 이전 Day One의 빌드 진입점 설명은 [시연 보고서](REPORT_Day_One_Survival.md#windows-개발-빌드-재생성)를 참고한다.
+
+2026-12-09에 코드 PR 작업 공간에서 위 명령을 그대로 실행해 개발 빌드가 생성되고 해당 가져오기 실패 항목이 0건임을 확인했다. 이 재현 실행의 플레이어 화면은 확인하지 않았다. Unity 설치·라이선스 및 쓰기 권한은 각 환경에서 별도로 필요하다.
 
 다른 변경이 섞인 체크아웃의 빌드는 위에 기록한 검토 ZIP과 동일하다고 가정하지 않는다. 빌드 오류가 나거나 Unity 초기화가 끝나지 않으면 지정한 로그를 확인하고 실행 검토를 완료한 것으로 표시하지 않는다.
 
