@@ -61,6 +61,7 @@ summary: 아침 돌발과 품속의 통조림 시험 구현의 검증 결과와 
 - 같은 압축 해제본의 독립 수동 시험에서 성공과 실패를 각각 선택해 한국어 원문 창을 열었다. 두 분기 모두 원문의 배급 서술이 실제 배급 결과와 다를 수 있어 수정 검토가 필요하다는 안내가 표시됐다. 원문 창은 공통 도입부에서 시작하므로 안내를 보려면 아래로 스크롤해야 했다. 이번 확인은 수동 시험 창에 한정되며 통합 시험의 양 분기 원문과 창작 원본 수정은 검증하지 않았다.
 - PR 분리 후 같은 격리 빌드 프로젝트에서 Unity EditMode를 다시 실행해 117/117 통과했다 (`Builds/CanInPocket-2026-12-09/LatestReview/editmode-after-pr.xml`, 로그 `editmode-after-pr.log`). Survival 폴더의 C# 소스와 테스트 파일 해시는 코드 PR 작업 공간과 일치했다. 나머지 에셋·설정 전체는 PR 기준 브랜치와 대조하지 않았으므로 이 결과를 PR 작업 공간 전체의 시험으로 간주하지 않는다. 결과 파일과 로그는 로컬 산출물이다.
 - 후속으로 코드 PR `63831abd8f7170e9a1106f28f4669fc10d3c5ad0`의 작업 공간에서 `Assets`, `Packages`, `ProjectSettings`를 새 검증 폴더에 복사해 Unity EditMode를 실행했고 117/117 통과했다. 결과는 로컬 `Builds/CanInPocket-2026-12-09/PR58-Verification/editmode.xml`, 로그는 `editmode.log`다. 이는 해당 PR의 프로젝트 복사본 시험이며 main 통합이나 저장 기능의 검증은 아니다.
+- 위 결과 XML에서 `PreCampaignHistoryFiltersTheDayOneTestCandidate`의 전날 수령·미수령 두 사례와 `OrderedSurvivorsObserveCanResultAndCompletedCanIsExcludedNextDay`의 통조림 성공·실패 두 사례가 각각 통과한 것을 이름별로 확인했다. 이는 가상 데이터로 Day 1 이력과 Day 2 후보 제외를 검사한 자동 시험이다. 다음 날 화면 조작이나 저장 복원의 확인으로 해석하지 않는다.
 - Windows 시험 빌드에서 Morning 종료 요청과 명시적 배급 완료 각각에 대한 가상 배급 후 사건 흐름을 확인했다. 명시적 완료 흐름에서 사건 종료 후 Morning 유지 및 추가 식사 거부도 확인했다. 배포용 완성도나 정식 사건 통합의 검증은 아니다.
 - 2026-12-08 작업 트리 `git diff --check`는 공백 오류 없이 종료했다. Git의 LF→CRLF 변환 경고는 남아 있다.
 
