@@ -24,6 +24,7 @@ namespace Downfall.Survival
         private bool unifiedTestRunning;
         private bool showBeforeMealTest;
         private bool threeTimingEnabled;
+        private int threeTimingOverride;
         private bool showThreeTimingEvent;
         private MorningThreeTimingDemo<string> threeTimingDemo;
         private static readonly string[] ThreeTimingSurvivors = { "demo-survivor-a", "demo-survivor-b" };
@@ -51,6 +52,12 @@ namespace Downfall.Survival
         private sealed class AfterMealTestTiming : System.Random
         {
             public override int Next(int maxValue) => 1;
+        }
+        private sealed class FixedTestTiming : System.Random
+        {
+            private readonly int timing;
+            public FixedTestTiming(int timing) { this.timing = timing; }
+            public override int Next(int maxValue) => timing;
         }
 
         private void Awake()
@@ -178,7 +185,7 @@ namespace Downfall.Survival
             if (showSourceText)
                 GUILayout.Window(121, new Rect(40, 35, 640, 470), DrawSourceWindow, "Can in Pocket — source text");
             if (showPoolDemo)
-                GUILayout.Window(122, new Rect(40, 35, 640, 290), DrawPoolDemoWindow, "Morning pool — separate test");
+                GUILayout.Window(122, new Rect(40, 35, 640, 330), DrawPoolDemoWindow, "Morning pool — separate test");
             if (showAfterMealTest)
                 GUILayout.Window(123, new Rect(40, 35, 640, 220), DrawAfterMealTestWindow, "After-meal event — test only");
             if (showBeforeMealTest)
@@ -196,7 +203,8 @@ namespace Downfall.Survival
             unifiedTestRunning = unifiedTestEnabled && !threeTimingEnabled;
             if (threeTimingEnabled)
             {
-                var round = MorningRoundPrototype<string>.PlanRoster(ThreeTimingSurvivors, _ => true, 3, new System.Random());
+                System.Random timingRandom = threeTimingOverride == 0 ? new System.Random() : new FixedTestTiming(threeTimingOverride - 1);
+                var round = MorningRoundPrototype<string>.PlanRoster(ThreeTimingSurvivors, _ => true, 3, timingRandom);
                 threeTimingDemo = new MorningThreeTimingDemo<string>(round, ThreeTimingSurvivors);
             }
             if (unifiedTestRunning)
@@ -210,7 +218,7 @@ namespace Downfall.Survival
         {
             var previousColor = GUI.color;
             GUI.color = new Color(0.07f, 0.10f, 0.16f, 1f);
-            GUI.DrawTexture(new Rect(0, 0, 640, 290), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(0, 0, 640, 330), Texture2D.whiteTexture);
             GUI.color = previousColor;
             var style = new GUIStyle(GUI.skin.label) { wordWrap = true };
             GUILayout.Label("Separate test: survivor A stands in for Rachel. Day 1 previous-day meal is set to received. Occurrence is forced and the timing count is 1; these are test settings.", style);
@@ -224,6 +232,11 @@ namespace Downfall.Survival
             {
                 unifiedTestEnabled = GUILayout.Toggle(unifiedTestEnabled, "Enable unified two-timing test for next Morning (occurrence forced)");
                 threeTimingEnabled = GUILayout.Toggle(threeTimingEnabled, "Enable three-timing action test for next Morning (occurrence forced)");
+                if (threeTimingEnabled)
+                {
+                    GUILayout.Label("TEST ONLY: timing override for both survivors", style);
+                    threeTimingOverride = GUILayout.Toolbar(threeTimingOverride, new[] { "Random", "Before meals", "After meals", "After action" });
+                }
             }
             if (GUILayout.Button("Enable separate after-meal pause test"))
                 EnableAfterMealTest();
