@@ -1,0 +1,6 @@
+{
+  "name": "Downfall.Survival.EditModeTests",
+  "references": ["Downfall.Survival", "Downfall.Time"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
