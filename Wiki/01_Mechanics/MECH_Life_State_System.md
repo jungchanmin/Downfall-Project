@@ -13,6 +13,7 @@ references:
   - MECH_NPC_Stats_System
   - MECH_Mental_State_System
   - MECH_Inventory_Storage_System
+  - MECH_Check_System
 
 summary: >
   체력·정신력 0 도달과 특수 사망으로 시작되는 사망 판정의 순서,
