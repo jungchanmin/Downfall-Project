@@ -7,6 +7,15 @@ namespace Downfall.Survival
     // Selection policy is injected because event weighting is not specified yet.
     public static class MorningCandidatePrototype
     {
+        // Uniform selection is only a test setting; production weighting is undecided.
+        public static int ChooseTestUniformIndex<T>(IReadOnlyList<T> candidates, Random random)
+        {
+            if (candidates == null) throw new ArgumentNullException(nameof(candidates));
+            if (random == null) throw new ArgumentNullException(nameof(random));
+            if (candidates.Count == 0) throw new ArgumentException("At least one candidate is required.", nameof(candidates));
+            return random.Next(candidates.Count);
+        }
+
         public static bool TryChoose<T>(IReadOnlyList<T> pool, Func<T, bool> isEligible,
             Func<IReadOnlyList<T>, int> chooseIndex, out T selected)
         {

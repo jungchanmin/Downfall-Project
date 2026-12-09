@@ -36,6 +36,7 @@ namespace Downfall.Survival
         private Vector2 sourceScroll;
         private CanInPocketPrototype canEvent = new CanInPocketPrototype();
         private readonly SystemRandomDiceProvider eventDice = new SystemRandomDiceProvider();
+        private readonly System.Random candidateTestRandom = new System.Random();
         private sealed class TestDice : IDiceProvider
         {
             private readonly int roll;
@@ -138,7 +139,7 @@ namespace Downfall.Survival
                     }
                     else if (cycle.CurrentPhase == DayPhase.Morning && afterMealTest != null)
                     {
-                        var testOutcome = afterMealTest.RequestMorningEnd(AfterMealTestPool, item => true, items => 0);
+                        var testOutcome = afterMealTest.RequestMorningEnd(AfterMealTestPool, item => true, ChooseTestCandidate);
                         if (testOutcome == MorningExitPrototype<string>.Outcome.EventPending)
                             showAfterMealTest = true;
                     }
@@ -229,7 +230,7 @@ namespace Downfall.Survival
             });
             var selection = afterMealTest.ReachBeforeMeals(new[] { UnifiedCan },
                 item => survival.Survivors[0].ReceivedMealPreviousDay == true && !unifiedHistory.HasCompleted(item),
-                items => 0);
+                ChooseTestCandidate);
             showBeforeMealTest = selection == MorningRoundPrototype<string>.Resolution.Selected;
             if (showBeforeMealTest) unifiedCan = new CanInPocketPrototype();
             result = showBeforeMealTest ? "Before-meal test event pending." : "Unified morning test: no before-meal event.";
@@ -389,7 +390,7 @@ namespace Downfall.Survival
                     {
                         if (afterMealTest != null)
                         {
-                            var testOutcome = afterMealTest.CompleteMeals(AfterMealTestPool, item => true, items => 0);
+                            var testOutcome = afterMealTest.CompleteMeals(AfterMealTestPool, item => true, ChooseTestCandidate);
                             showAfterMealTest = testOutcome == MorningExitPrototype<string>.Outcome.EventPending;
                             result = showAfterMealTest ? "Test event pending; Morning remains active." : "Meal distribution completed.";
                         }
@@ -434,6 +435,9 @@ namespace Downfall.Survival
         }
 
         private static bool ActionButton(string label) => GUILayout.Button(label, GUILayout.Height(36));
+
+        private int ChooseTestCandidate(System.Collections.Generic.IReadOnlyList<string> candidates)
+            => MorningCandidatePrototype.ChooseTestUniformIndex(candidates, candidateTestRandom);
 
         private void ShowResult(Outcome outcome, string success)
         {

@@ -4,6 +4,41 @@ using NUnit.Framework;
 
 public sealed class MorningCandidatePrototypeTests
 {
+    [TestCase(0, "A")]
+    [TestCase(1, "C")]
+    public void TestRandomSelectionUsesOnlyEligibleCandidates(int index, string expected)
+    {
+        var random = new FixedCandidateRandom(index);
+        var found = MorningCandidatePrototype.TryChoose(new[] { "A", "B", "C" },
+            item => item != "B",
+            items => MorningCandidatePrototype.ChooseTestUniformIndex(items, random), out var selected);
+
+        Assert.That(found, Is.True);
+        Assert.That(selected, Is.EqualTo(expected));
+        Assert.That(random.MaxValue, Is.EqualTo(2));
+        Assert.That(random.Calls, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void TestRandomSelectionIsNotCalledForAnEmptyEligiblePool()
+    {
+        var random = new FixedCandidateRandom(0);
+        var found = MorningCandidatePrototype.TryChoose(new[] { "A" }, item => false,
+            items => MorningCandidatePrototype.ChooseTestUniformIndex(items, random), out _);
+
+        Assert.That(found, Is.False);
+        Assert.That(random.Calls, Is.Zero);
+    }
+
+    private sealed class FixedCandidateRandom : Random
+    {
+        private readonly int index;
+        public int Calls { get; private set; }
+        public int MaxValue { get; private set; }
+        public FixedCandidateRandom(int index) { this.index = index; }
+        public override int Next(int maxValue) { Calls++; MaxValue = maxValue; return index; }
+    }
+
     [Test]
     public void FiltersBeforeChoosingAndReturnsTheSelectedEligibleCandidate()
     {
