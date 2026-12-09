@@ -89,6 +89,16 @@ summary: 확정된 아침 돌발 규칙의 정식 구현 경계와 미정 항목
 
 첫 구현 수용 기준은 기존 승인 동작에 한정한다: 무발생과 두 시점 중 하나, 선택 시점의 조건 평가 및 빈 풀 종료, 생존자 목록 순서와 앞선 결과 반영, 선택과 사건 완료의 구분, 통조림의 배급·재고 비관여를 가상 입력으로 검증한다. 미정인 결측 이력·부분 효과 실패·저장 복구는 결과를 임의로 결정하지 않고 해당 계약의 후속 범위로 둔다.
 
+| 수용 기준 | 기존 시험 근거 | 실제 연결 시 추가 확인 |
+| --- | --- | --- |
+| 무발생 또는 두 시점 중 하나 | `MorningTimingPrototypeTests`, `MorningMealMilestonesPrototypeTests` | 실제 발생 판정과 시간 경계; 확률 값은 미정 |
+| 선택 시점의 조건 평가, 빈 풀 종료 | `MorningCandidatePrototypeTests`, `MorningSliceIntegrationTests.NoOccurrenceOrIneligibleBeforePoolDoesNotFallBackAfterMeals` | 실제 시점별 정의 풀과 조건 데이터 |
+| 목록 순서와 이전 사건 결과 반영 | `MorningRoundPrototypeTests.OrderedPassWaitsForEarlierEventBeforeEvaluatingNextSurvivor`, `MorningSliceIntegrationTests.OrderedSurvivorsObserveCanResultAndCompletedCanIsExcludedNextDay` | 실제 Roster의 안정적 순서와 화면 실행 연결 |
+| 선택은 완료가 아니며 완료 후 결과를 기억 | `EventOutcomeHistoryPrototypeTests.CompletedOutcomePersistsAcrossMorningsAndPreventsRepeat` | 실행·이력 소유 경계, Save 계약 승인 후 복원 |
+| 통조림은 식량·배급을 변경하지 않음 | `CanInPocketPrototypeTests.AnomalousCanDoesNotChangeFoodForEitherOutcome`, `FailedEventDoesNotBlockTheDemoMealSystem` | 실제 Meal·Inventory 경계와 사건 실행 통합 |
+
+위 시험은 승인된 행동의 기존 사례이지 공통 구현이나 실제 데이터 연결의 완료 증거가 아니다. 정식 경계를 구현할 때 각 사례를 재사용하거나 동일한 행동을 독립적으로 검증하고, 시험 전제와 실제 연결의 차이를 구현 보고에 남긴다.
+
 ### 기존 사건 원본과의 이관 경계 — 미승인 검토
 
 [기존 이벤트 템플릿 v2](../../Wiki/00_Templates/EVT_Template_v2_Spec.md)는 `status: draft`이며 과거 Trigger DSL·수치·Stress 표현을 포함한다. [통조림 원본](../../Wiki/05_Events/by_day/Day_any/EVT_A005_CanInPocket.md)의 `status: complete` 역시 해당 파일의 작성 상태이지 정식 런타임 계약이나 레거시 수치의 승인이 아니다. 프로젝트 인덱스의 Event Domain은 `UNREVIEWED`다.
