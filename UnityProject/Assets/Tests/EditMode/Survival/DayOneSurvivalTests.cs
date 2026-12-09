@@ -8,6 +8,63 @@ using Outcome = Downfall.Survival.DayOneSurvival.Outcome;
 public sealed class DayOneSurvivalTests
 {
     [Test]
+    public void CompletedMealDistributionRejectsFurtherMealsAndResetsNextDay()
+    {
+        var cycle = new DayCycle();
+        using var survival = new DayOneSurvival(cycle, 3, -3, 0);
+        Assert.That(survival.CompleteMeals(), Is.EqualTo(Outcome.WrongPhase));
+        AdvanceTo(cycle, 1, DayPhase.Morning);
+        Assert.That(survival.ServeMeal(0), Is.EqualTo(Outcome.Success));
+        Assert.That(survival.CompleteMeals(), Is.EqualTo(Outcome.Success));
+        Assert.That(survival.CompleteMeals(), Is.EqualTo(Outcome.MealDistributionAlreadyCompleted));
+        Assert.That(survival.ServeMeal(0), Is.EqualTo(Outcome.MealDistributionClosed));
+        Assert.That(survival.ServeMeal(1), Is.EqualTo(Outcome.MealDistributionClosed));
+        Assert.That(survival.SharedFood, Is.EqualTo(2));
+        Assert.That(survival.Survivors[0].Hunger, Is.EqualTo(-1));
+        AdvanceTo(cycle, 2, DayPhase.Morning);
+        Assert.That(survival.MealsCompletedToday, Is.False);
+        Assert.That(survival.ServeMeal(0), Is.EqualTo(Outcome.Success));
+    }
+
+    [Test]
+    public void MealDistributionCanBeCompletedWithoutFeedingAnyone()
+    {
+        var cycle = new DayCycle();
+        using var survival = new DayOneSurvival(cycle, 2, 0, 0);
+        AdvanceTo(cycle, 1, DayPhase.Morning);
+        Assert.That(survival.CompleteMeals(), Is.EqualTo(Outcome.Success));
+        Assert.That(survival.ServeMeal(0), Is.EqualTo(Outcome.MealDistributionClosed));
+        Assert.That(survival.SharedFood, Is.EqualTo(2));
+        Assert.That(survival.Survivors[0].Hunger, Is.Zero);
+        AdvanceTo(cycle, 2, DayPhase.Dawn);
+        Assert.That(survival.Survivors[0].ReceivedMealPreviousDay, Is.False);
+    }
+
+    [Test]
+    public void PreviousDayMealHistoryUsesInitialInputAndRollsOverPerSurvivor()
+    {
+        var cycle = new DayCycle();
+        using var survival = new DayOneSurvival(cycle, 1, 2, 0, firstPreviousDayMeal: true);
+        var first = survival.Survivors[0];
+        var second = survival.Survivors[1];
+        Assert.That(first.ReceivedMealPreviousDay, Is.True);
+        Assert.That(second.ReceivedMealPreviousDay, Is.Null);
+
+        AdvanceTo(cycle, 1, DayPhase.Morning);
+        Assert.That(survival.ServeMeal(1), Is.EqualTo(Outcome.Success));
+        Assert.That(survival.ServeMeal(0), Is.EqualTo(Outcome.InsufficientFood));
+        Assert.That(first.ReceivedMealPreviousDay, Is.True, "Today's meal does not rewrite yesterday.");
+        Assert.That(second.ReceivedMealPreviousDay, Is.Null);
+
+        AdvanceTo(cycle, 2, DayPhase.Dawn);
+        Assert.That(first.ReceivedMealPreviousDay, Is.False);
+        Assert.That(second.ReceivedMealPreviousDay, Is.True);
+        AdvanceTo(cycle, 3, DayPhase.Dawn);
+        Assert.That(first.ReceivedMealPreviousDay, Is.False);
+        Assert.That(second.ReceivedMealPreviousDay, Is.False);
+    }
+
+    [Test]
     public void MealExpeditionAndReturnContinueIntoDayTwo()
     {
         var cycle = new DayCycle();
