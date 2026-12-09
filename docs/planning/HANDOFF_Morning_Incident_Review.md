@@ -32,9 +32,9 @@ Windows에서 코드 PR의 정확한 커밋 `63831abd8f7170e9a1106f28f4669fc10d3
 ```powershell
 $editor = 'C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe'
 $sourceProject = (Resolve-Path 'UnityProject').Path
-$runRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('downfall-editmode-' + [guid]::NewGuid().ToString('N'))
+$runRoot = 'C:/Temp/df-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
 $testProject = Join-Path $runRoot 'Project'
-New-Item -ItemType Directory -Path $testProject | Out-Null
+New-Item -ItemType Directory -Path $testProject -Force | Out-Null
 foreach ($part in @('Assets', 'Packages', 'ProjectSettings')) {
     Copy-Item -LiteralPath (Join-Path $sourceProject $part) -Destination $testProject -Recurse
 }
@@ -46,13 +46,15 @@ if ($process.ExitCode -ne 0 -or !(Test-Path -LiteralPath $results)) { throw "Uni
 [xml]$testResults = Get-Content -LiteralPath $results -Raw
 $run = $testResults.'test-run'
 if ($null -eq $run -or [int]$run.total -le 0 -or $run.result -ne 'Passed' -or [int]$run.failed -ne 0) { throw "Tests did not pass; inspect $results and $log" }
+$importErrors = @(Select-String -LiteralPath $log -Pattern 'Asset import failed' -SimpleMatch)
+if ($importErrors.Count -ne 0) { throw "Unity reported $($importErrors.Count) asset import failure(s); inspect $log" }
 Write-Output "Result: $($run.result); total: $($run.total); passed: $($run.passed); skipped: $($run.skipped)"
 Write-Output "Evidence: $runRoot"
 ```
 
-Unity 초기 가져오기나 라이선스 접근에 실패하면 로그를 남기고 미실행·실패로 보고한다. 테스트 수가 0이거나 결과 XML이 없으면 통과로 간주하지 않는다. 결과는 임시 폴더에 남으므로 필요하면 별도 보관한다. 이 명령은 PlayMode, Windows 플레이어 화면 또는 저장 복원을 검증하지 않는다.
+Unity 초기 가져오기나 라이선스 접근에 실패하면 로그를 남기고 미실행·실패로 보고한다. 테스트 수가 0이거나 결과 XML이 없으면 통과로 간주하지 않는다. 짧은 경로 예시 `C:/Temp`에 쓰기 권한이 없으면 사용 가능한 다른 짧은 경로로 바꾼다. 결과는 임시 폴더에 남으므로 필요하면 별도 보관한다. 로그에서 `Asset import failed`를 찾는 검사는 알려진 오류의 재발을 확인하며 모든 종류의 오류가 없음을 보장하지 않는다. 이 명령은 PlayMode, Windows 플레이어 화면 또는 저장 복원을 검증하지 않는다.
 
-2026-12-09에 위 코드 블록을 코드 PR 작업 공간에서 그대로 실행해 117개 통과, 실패·건너뜀 0개를 확인했다. 결과 XML과 로그는 당시 PC의 임시 폴더에 있으며 Git에는 포함되지 않는다. 실행 환경에 따라 Unity 경로나 라이선스 접근을 조정해야 한다.
+2026-12-09 이전 버전의 코드 블록을 실행해 117개 통과를 확인했으나, 후속 확인에서 그 실행의 로그에 Unity 패키지 에셋 가져오기 실패 4건이 있었다. 이후 짧은 경로에서 별도 실행해 117/117 통과 및 해당 로그 항목 0건을 확인했다. 위 수정된 코드 블록 전체는 아직 그대로 재실행하지 않았다. 결과 XML과 로그는 당시 PC의 임시 폴더에 있으며 Git에는 포함되지 않는다.
 
 ## 우선 검토 및 후속 작업
 
