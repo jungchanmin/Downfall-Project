@@ -2,6 +2,8 @@
 
 상태: 시험 구현과 DRAFT / REVIEW 문서. 정식 Event System Contract 또는 게임 밸런스 승인 아님. 기준 시점: 2026-12-09.
 
+2026-12-09 Director는 첫 아침 사건의 기술 방향 A를 선택했다. 사건 정의·예약·후보 선택·실행·결과 이력을 구분한다. 전체 Event Contract, 실제 인물 ID, 저장 방식과 정식 수치의 승인으로 확대하지 않는다. 이후 개발 목표를 재개했다.
+
 ## 새 세션의 읽기 순서
 
 1. 저장소의 `AGENTS.md`, `docs/governance/PROJECT_CHARTER.md`, `docs/PROJECT_INDEX.md`, `docs/CONTEXT_CURRENT.md`를 읽고 현재 브랜치와 최신 Director 지시를 확인한다. 이 인수인계는 Owner가 아니다.
@@ -54,7 +56,7 @@ Unity 초기 가져오기나 라이선스 접근에 실패하면 로그를 남�
 
 ## 우선 검토 및 후속 작업
 
-1. Event Domain은 Index에서 미검토 상태다. 새 세션은 기존 결정을 다시 제안하지 말고 DRAFT의 첫 Event Contract 경계 및 Director의 후속 결정을 확인한다.
+1. Event Domain은 Index에서 미검토 상태다. 새 세션은 위에서 승인한 첫 아침 사건 기술 방향을 다시 미결정으로 돌리지 말고, DRAFT의 상세 경계와 여전히 필요한 Event Contract 및 Director의 후속 결정을 확인한다.
 2. `MorningTransitionPrototype`은 시험 조정 경로다. 실제 필수 정산·다른 전환 경로의 우회 방지·실패 복구를 보장하지 않는다.
 3. 실제 생존자 식별 및 순서, 배급 이력, 저장·복구 소유권을 확인한 뒤 정식 세로 기능을 설계한다. 임시 시험을 정식 시스템으로 간주하지 않는다.
 4. 창작 원문의 성공·실패 배급 서술과 구현의 불일치를 창작 담당이 검토한다. 창작 원본과 ID를 임의 수정하지 않는다. 별도 ID 조사에서 `EVT_B005`의 두 ID가 불일치했다.
