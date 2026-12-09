@@ -156,4 +156,63 @@ namespace Downfall.Survival
             finally { attempt.Resolving = false; }
         }
     }
+
+    // Test-only ordering of the three incident windows and effect-free action milestones.
+    public sealed class MorningThreeTimingDemo<T>
+    {
+        public enum Step { BeforeMealsEvents, Meals, AfterMealsEvents, ActionDecision, AfterActionEvents, ActionSettlement, Complete }
+        private readonly MorningRoundPrototype<T> round;
+        private readonly IReadOnlyList<string> survivors;
+        private MorningRoundPrototype<T>.OrderedPass pass;
+        public Step Current { get; private set; } = Step.BeforeMealsEvents;
+        public bool HasPendingEvent => pass != null && pass.HasPendingEvent;
+        public string PendingSurvivor => HasPendingEvent ? pass.PendingSurvivor : null;
+        public T PendingEvent => HasPendingEvent ? pass.PendingEvent : default;
+
+        public MorningThreeTimingDemo(MorningRoundPrototype<T> round, IReadOnlyList<string> survivors)
+        {
+            this.round = round ?? throw new ArgumentNullException(nameof(round));
+            if (survivors == null) throw new ArgumentNullException(nameof(survivors));
+            this.survivors = new List<string>(survivors);
+            pass = new MorningRoundPrototype<T>.OrderedPass(round, this.survivors, 0);
+        }
+
+        public bool AdvanceEvents(Func<string, IReadOnlyList<T>> poolFor,
+            Func<string, T, bool> eligible, Func<IReadOnlyList<T>, int> chooseIndex)
+        {
+            if (Current != Step.BeforeMealsEvents && Current != Step.AfterMealsEvents && Current != Step.AfterActionEvents)
+                throw new InvalidOperationException("Not at an incident window.");
+            if (pass.Advance(poolFor, eligible, chooseIndex)) return true;
+            Current = Current == Step.BeforeMealsEvents ? Step.Meals :
+                Current == Step.AfterMealsEvents ? Step.ActionDecision : Step.ActionSettlement;
+            pass = null;
+            return false;
+        }
+
+        public void FinishEvent()
+        {
+            if (pass == null || !pass.HasPendingEvent) throw new InvalidOperationException("No event is pending.");
+            pass.FinishEvent();
+        }
+
+        public void CompleteMeals()
+        {
+            if (Current != Step.Meals) throw new InvalidOperationException("Meal distribution is not available.");
+            Current = Step.AfterMealsEvents;
+            pass = new MorningRoundPrototype<T>.OrderedPass(round, survivors, 1);
+        }
+
+        public void ChooseAction()
+        {
+            if (Current != Step.ActionDecision) throw new InvalidOperationException("Action decision is not available.");
+            Current = Step.AfterActionEvents;
+            pass = new MorningRoundPrototype<T>.OrderedPass(round, survivors, 2);
+        }
+
+        public void SettleAction()
+        {
+            if (Current != Step.ActionSettlement) throw new InvalidOperationException("Action settlement is not available.");
+            Current = Step.Complete;
+        }
+    }
 }

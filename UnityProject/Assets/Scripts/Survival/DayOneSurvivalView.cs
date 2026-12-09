@@ -23,6 +23,10 @@ namespace Downfall.Survival
         private bool unifiedTestEnabled;
         private bool unifiedTestRunning;
         private bool showBeforeMealTest;
+        private bool threeTimingEnabled;
+        private bool showThreeTimingEvent;
+        private MorningThreeTimingDemo<string> threeTimingDemo;
+        private static readonly string[] ThreeTimingSurvivors = { "demo-survivor-a", "demo-survivor-b" };
         private readonly EventOutcomeHistoryPrototype unifiedHistory = new EventOutcomeHistoryPrototype();
         private CanInPocketPrototype unifiedCan = new CanInPocketPrototype();
         private MorningMealMilestonesPrototype<string> unifiedMilestones;
@@ -80,7 +84,7 @@ namespace Downfall.Survival
             var position = new Vector3((Screen.width - 720f * scale) / 2f, 0f, 0f);
             GUI.matrix = Matrix4x4.TRS(position, Quaternion.identity, new Vector3(scale, scale, 1f));
 
-            GUI.enabled = !showSourceText && !showPoolDemo && !showAfterMealTest && !showBeforeMealTest;
+            GUI.enabled = !showSourceText && !showPoolDemo && !showAfterMealTest && !showBeforeMealTest && !showThreeTimingEvent;
             GUILayout.BeginArea(new Rect(24, 24, 672, 502), GUI.skin.box);
             var cycle = host.Cycle;
             GUILayout.Label(cycle.IsCampaignTimeEnded ? "Campaign time ended" : $"Day {cycle.CurrentDay} / {cycle.CurrentPhase}");
@@ -134,8 +138,15 @@ namespace Downfall.Survival
                 {
                     if (cycle.CurrentPhase == DayPhase.Dawn)
                     {
-                        if (dawnTransition.CompletePhase() && unifiedTestRunning)
-                            BeginUnifiedMorningTest();
+                        if (dawnTransition.CompletePhase())
+                        {
+                            if (threeTimingDemo != null) AdvanceThreeTimingEvents();
+                            else if (unifiedTestRunning) BeginUnifiedMorningTest();
+                        }
+                    }
+                    else if (cycle.CurrentPhase == DayPhase.Morning && threeTimingDemo != null)
+                    {
+                        RequestThreeTimingEnd();
                     }
                     else if (cycle.CurrentPhase == DayPhase.Morning && afterMealTest != null)
                     {
@@ -155,7 +166,7 @@ namespace Downfall.Survival
                         result = "A new day began. Daily hunger decrease applied.";
                     else if (showAfterMealTest)
                         result = "Test event pending; Morning remains active.";
-                    else
+                    else if (cycle.CurrentPhase != DayPhase.Morning || threeTimingDemo == null)
                         result = "Phase completed.";
                     LogState();
                 }
@@ -172,13 +183,22 @@ namespace Downfall.Survival
                 GUILayout.Window(123, new Rect(40, 35, 640, 220), DrawAfterMealTestWindow, "After-meal event — test only");
             if (showBeforeMealTest)
                 GUILayout.Window(124, new Rect(40, 35, 640, 220), DrawBeforeMealTestWindow, "Before-meal can — test only");
+            if (showThreeTimingEvent)
+                GUILayout.Window(125, new Rect(40, 35, 640, 220), DrawThreeTimingEventWindow, "Three-timing incident — test only");
             GUI.matrix = previousMatrix;
         }
 
         private void PrepareMorningTest(int day)
         {
             afterMealTest = null;
-            unifiedTestRunning = unifiedTestEnabled;
+            threeTimingDemo = null;
+            showThreeTimingEvent = false;
+            unifiedTestRunning = unifiedTestEnabled && !threeTimingEnabled;
+            if (threeTimingEnabled)
+            {
+                var round = MorningRoundPrototype<string>.PlanRoster(ThreeTimingSurvivors, _ => true, 3, new System.Random());
+                threeTimingDemo = new MorningThreeTimingDemo<string>(round, ThreeTimingSurvivors);
+            }
             if (unifiedTestRunning)
                 unifiedMilestones = new MorningMealMilestonesPrototype<string>("demo-survivor-a", true, new System.Random());
             poolDemo.Prepare(day);
@@ -201,7 +221,10 @@ namespace Downfall.Survival
                 : "Unified can test history: not completed (session only)", style);
             GUILayout.Label("Use in Morning before serving or completing meals. Restart the demo to compare another branch.", style);
             if (host.Cycle.CurrentPhase == DayPhase.Dawn)
+            {
                 unifiedTestEnabled = GUILayout.Toggle(unifiedTestEnabled, "Enable unified two-timing test for next Morning (occurrence forced)");
+                threeTimingEnabled = GUILayout.Toggle(threeTimingEnabled, "Enable three-timing action test for next Morning (occurrence forced)");
+            }
             if (GUILayout.Button("Enable separate after-meal pause test"))
                 EnableAfterMealTest();
             GUILayout.BeginHorizontal();
@@ -234,6 +257,62 @@ namespace Downfall.Survival
             showBeforeMealTest = selection == MorningRoundPrototype<string>.Resolution.Selected;
             if (showBeforeMealTest) unifiedCan = new CanInPocketPrototype();
             result = showBeforeMealTest ? "Before-meal test event pending." : "Unified morning test: no before-meal event.";
+        }
+
+        private void AdvanceThreeTimingEvents()
+        {
+            var step = threeTimingDemo.Current;
+            showThreeTimingEvent = threeTimingDemo.AdvanceEvents(survivor =>
+            {
+                if (step == MorningThreeTimingDemo<string>.Step.BeforeMealsEvents)
+                    return survivor == ThreeTimingSurvivors[0] ? new[] { UnifiedCan } : System.Array.Empty<string>();
+                return new[] { step == MorningThreeTimingDemo<string>.Step.AfterMealsEvents ? "test-after-meal" : "test-after-action" };
+            }, (survivor, item) => item != UnifiedCan ||
+                (survival.Survivors[0].ReceivedMealPreviousDay == true && !unifiedHistory.HasCompleted(item)), ChooseTestCandidate);
+            if (showThreeTimingEvent && threeTimingDemo.PendingEvent == UnifiedCan) unifiedCan = new CanInPocketPrototype();
+            result = showThreeTimingEvent ? "Test incident pending; Morning remains active." : $"Test step: {threeTimingDemo.Current}.";
+        }
+
+        private void RequestThreeTimingEnd()
+        {
+            if (threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.Meals)
+            {
+                if (!survival.MealsCompletedToday && survival.CompleteMeals() != Outcome.Success)
+                    throw new System.InvalidOperationException("Could not complete test meal distribution.");
+                threeTimingDemo.CompleteMeals();
+                AdvanceThreeTimingEvents();
+            }
+            else if (threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.ActionDecision)
+                result = "Choose the test morning action before ending Morning.";
+            else if (threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.ActionSettlement)
+                result = "Complete the test action settlement before ending Morning.";
+            else if (threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.Complete)
+            {
+                host.CompletePhase();
+                result = "Morning completed after test action settlement.";
+            }
+        }
+
+        private void DrawThreeTimingEventWindow(int windowId)
+        {
+            var previousColor = GUI.color;
+            GUI.color = new Color(0.07f, 0.10f, 0.16f, 1f);
+            GUI.DrawTexture(new Rect(0, 0, 640, 220), Texture2D.whiteTexture);
+            GUI.color = previousColor;
+            GUILayout.Label($"TEST ONLY: {threeTimingDemo.PendingSurvivor} / {threeTimingDemo.PendingEvent}");
+            if (threeTimingDemo.PendingEvent == UnifiedCan && unifiedCan.Result == null)
+            {
+                if (GUILayout.Button("Resolve can: random test check")) unifiedCan.Resolve(eventDice);
+                if (GUILayout.Button("Resolve can: test success (6)")) unifiedCan.Resolve(new TestDice(6));
+                if (GUILayout.Button("Resolve can: test failure (5)")) unifiedCan.Resolve(new TestDice(5));
+            }
+            else if (GUILayout.Button("Finish test incident"))
+            {
+                if (threeTimingDemo.PendingEvent == UnifiedCan && !unifiedHistory.TryRecord(UnifiedCan, unifiedCan.Result.Success))
+                    throw new System.InvalidOperationException("Unified test event was already recorded.");
+                threeTimingDemo.FinishEvent();
+                AdvanceThreeTimingEvents();
+            }
         }
 
         private void DrawBeforeMealTestWindow(int windowId)
@@ -278,7 +357,7 @@ namespace Downfall.Survival
         private void EnableAfterMealTest()
         {
             var cycle = host.Cycle;
-            if (cycle.CurrentPhase != DayPhase.Morning || survival.MealsCompletedToday || afterMealTest != null || unifiedTestRunning)
+            if (cycle.CurrentPhase != DayPhase.Morning || survival.MealsCompletedToday || afterMealTest != null || unifiedTestRunning || threeTimingDemo != null)
             {
                 poolResult = "Enable this test once in Morning before finishing meal distribution.";
                 return;
@@ -379,7 +458,9 @@ namespace Downfall.Survival
                     GUILayout.BeginHorizontal();
                     if (ActionButton("Serve 1 meal"))
                     {
-                        if (unifiedTestRunning && afterMealTest != null)
+                        if (threeTimingDemo != null && threeTimingDemo.Current != MorningThreeTimingDemo<string>.Step.Meals)
+                            result = "Meal distribution is not available at this test step.";
+                        else if (unifiedTestRunning && afterMealTest != null)
                         {
                             if (afterMealTest.TryServeMeal(selectedSurvivor, out var meal)) ShowResult(meal, "Meal served.");
                             else result = "Finish the before-meal test event first.";
@@ -388,7 +469,16 @@ namespace Downfall.Survival
                     }
                     if (ActionButton("Finish meal distribution"))
                     {
-                        if (afterMealTest != null)
+                        if (threeTimingDemo != null && threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.Meals)
+                        {
+                            if (!survival.MealsCompletedToday && survival.CompleteMeals() != Outcome.Success)
+                                throw new System.InvalidOperationException("Could not complete test meal distribution.");
+                            threeTimingDemo.CompleteMeals();
+                            AdvanceThreeTimingEvents();
+                        }
+                        else if (threeTimingDemo != null)
+                            result = "Meal distribution is not available at this test step.";
+                        else if (afterMealTest != null)
                         {
                             var testOutcome = afterMealTest.CompleteMeals(AfterMealTestPool, item => true, ChooseTestCandidate);
                             showAfterMealTest = testOutcome == MorningExitPrototype<string>.Outcome.EventPending;
@@ -397,6 +487,18 @@ namespace Downfall.Survival
                         else ShowResult(survival.CompleteMeals(), "Meal distribution completed.");
                     }
                     GUILayout.EndHorizontal();
+                    if (threeTimingDemo != null && threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.ActionDecision &&
+                        ActionButton("Choose test action (no effect)"))
+                    {
+                        threeTimingDemo.ChooseAction();
+                        AdvanceThreeTimingEvents();
+                    }
+                    if (threeTimingDemo != null && threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.ActionSettlement &&
+                        ActionButton("Settle test action (no effect)"))
+                    {
+                        threeTimingDemo.SettleAction();
+                        result = "Test action settled; Morning may now end.";
+                    }
                     DrawSupplyButton();
                     break;
                 case DayPhase.Noon:

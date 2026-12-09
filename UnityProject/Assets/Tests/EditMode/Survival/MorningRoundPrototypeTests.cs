@@ -14,6 +14,37 @@ public sealed class MorningRoundPrototypeTests
     }
 
     [Test]
+    public void ThreeTimingDemoRequiresMealsActionAndSettlementInOrder()
+    {
+        var round = new MorningRoundPrototype<string>();
+        var survivors = new[] { "A", "B", "C" };
+        for (var i = 0; i < survivors.Length; i++) round.TryPlan(survivors[i], true, 3, new FixedRandom(i));
+        var demo = new MorningThreeTimingDemo<string>(round, survivors);
+        Assert.Throws<InvalidOperationException>(() => demo.ChooseAction());
+        for (var timing = 0; timing < 3; timing++)
+        {
+            Assert.That(demo.AdvanceEvents(s => new[] { s }, (s, e) => true, c => 0), Is.True);
+            Assert.That(demo.PendingSurvivor, Is.EqualTo(survivors[timing]));
+            Assert.Throws<InvalidOperationException>(() => demo.AdvanceEvents(s => new[] { s }, (s, e) => true, c => 0));
+            demo.FinishEvent();
+            Assert.That(demo.AdvanceEvents(s => new[] { s }, (s, e) => true, c => 0), Is.False);
+            if (timing == 0)
+            {
+                Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.Meals));
+                demo.CompleteMeals();
+            }
+            else if (timing == 1)
+            {
+                Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.ActionDecision));
+                demo.ChooseAction();
+            }
+        }
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.ActionSettlement));
+        demo.SettleAction();
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.Complete));
+    }
+
+    [Test]
     public void RosterPlanningDecidesAllOccurrencesBeforeAnyTimingDraw()
     {
         var random = new FixedRandom(2);
