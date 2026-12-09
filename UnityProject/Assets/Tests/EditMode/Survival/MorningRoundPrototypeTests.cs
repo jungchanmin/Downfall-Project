@@ -53,6 +53,31 @@ public sealed class MorningRoundPrototypeTests
         }
     }
 
+    [Test]
+    public void ThreeTimingPassesSkipEmptyPoolWithoutRerollingOrBlockingOthers()
+    {
+        var round = new MorningRoundPrototype<string>();
+        var survivors = new[] { "A", "B", "C", "D" };
+        var emptyTiming = new FixedRandom(1);
+        round.TryPlan("A", true, 3, new FixedRandom(0));
+        round.TryPlan("B", true, 3, emptyTiming);
+        round.TryPlan("C", true, 3, new FixedRandom(1));
+        round.TryPlan("D", true, 3, new FixedRandom(2));
+        var visited = new System.Collections.Generic.List<string>();
+        for (var timing = 0; timing < 3; timing++)
+        {
+            var pass = new MorningRoundPrototype<string>.OrderedPass(round, survivors, timing);
+            while (pass.Advance(s => s == "B" ? Array.Empty<string>() : new[] { s }, (s, e) => true, c => 0))
+            {
+                visited.Add(pass.PendingSurvivor);
+                pass.FinishEvent();
+            }
+        }
+        Assert.That(visited, Is.EqualTo(new[] { "A", "C", "D" }));
+        Assert.That(emptyTiming.Calls, Is.EqualTo(1));
+        Assert.That(round.Resolve("B", 1, new[] { "late" }, x => true, c => 0, out _), Is.EqualTo(Result.AlreadyResolved));
+    }
+
     [TestCase(true)]
     [TestCase(false)]
     public void OrderedPassWaitsForEarlierEventBeforeEvaluatingNextSurvivor(bool allowSecond)
