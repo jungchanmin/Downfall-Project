@@ -23,6 +23,33 @@
 - 두 식량 시연의 상태 중복과 Owner 경계는 [식량 시연 통합 경계 검토](REVIEW_Food_Prototype_Integration.md)에 정리했다. 이는 정식 통합 구현이나 시연 삭제 승인이 아니다.
 - 이 브랜치 외 다른 세션의 최신 변경을 덮어쓰지 않는다. 특히 `docs/CONTEXT_CURRENT.md`와 로드맵은 병렬 변경 가능성이 있어 통째로 복사하지 않았다. 합치기 전 현재 main 및 각 Owner와 대조한다.
 
+### Unity EditMode 재현 방법
+
+Windows에서 코드 PR의 정확한 커밋 `63831abd8f7170e9a1106f28f4669fc10d3c5ad0`이 포함된 체크아웃을 준비하고, Unity `6000.3.28f1`과 유효한 라이선스를 사용한다. 저장소 루트의 PowerShell에서 아래를 실행하면 임시 폴더에 `Assets`, `Packages`, `ProjectSettings`만 복사해 전체 EditMode 테스트를 실행한다. 실제 결과 수는 이후 코드·패키지 변경에 따라 달라질 수 있다.
+
+```powershell
+$editor = 'C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe'
+$sourceProject = (Resolve-Path 'UnityProject').Path
+$runRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('downfall-editmode-' + [guid]::NewGuid().ToString('N'))
+$testProject = Join-Path $runRoot 'Project'
+New-Item -ItemType Directory -Path $testProject | Out-Null
+foreach ($part in @('Assets', 'Packages', 'ProjectSettings')) {
+    Copy-Item -LiteralPath (Join-Path $sourceProject $part) -Destination $testProject -Recurse
+}
+$results = Join-Path $runRoot 'editmode.xml'
+$log = Join-Path $runRoot 'editmode.log'
+$unityArgs = '-batchmode -nographics -projectPath "{0}" -runTests -testPlatform EditMode -testResults "{1}" -logFile "{2}"' -f $testProject, $results, $log
+$process = Start-Process -FilePath $editor -ArgumentList $unityArgs -WindowStyle Hidden -Wait -PassThru
+if ($process.ExitCode -ne 0 -or !(Test-Path -LiteralPath $results)) { throw "Unity test failed or produced no results; inspect $log" }
+[xml]$testResults = Get-Content -LiteralPath $results -Raw
+$run = $testResults.'test-run'
+if ($null -eq $run -or [int]$run.total -le 0 -or $run.result -ne 'Passed' -or [int]$run.failed -ne 0) { throw "Tests did not pass; inspect $results and $log" }
+Write-Output "Result: $($run.result); total: $($run.total); passed: $($run.passed); skipped: $($run.skipped)"
+Write-Output "Evidence: $runRoot"
+```
+
+Unity 초기 가져오기나 라이선스 접근에 실패하면 로그를 남기고 미실행·실패로 보고한다. 테스트 수가 0이거나 결과 XML이 없으면 통과로 간주하지 않는다. 결과는 임시 폴더에 남으므로 필요하면 별도 보관한다. 이 명령은 PlayMode, Windows 플레이어 화면 또는 저장 복원을 검증하지 않는다.
+
 ## 우선 검토 및 후속 작업
 
 1. Event Domain은 Index에서 미검토 상태다. 새 세션은 기존 결정을 다시 제안하지 말고 DRAFT의 첫 Event Contract 경계 및 Director의 후속 결정을 확인한다.
