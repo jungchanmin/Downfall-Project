@@ -1,0 +1,193 @@
+using System;
+using Downfall.Survival;
+using NUnit.Framework;
+using Result = Downfall.Survival.MorningRoundPrototype<string>.Resolution;
+
+public sealed class MorningRoundPrototypeTests
+{
+    private sealed class FixedRandom : Random
+    {
+        private readonly int index;
+        public int Calls { get; private set; }
+        public FixedRandom(int index) { this.index = index; }
+        public override int Next(int maxValue) { Calls++; return index; }
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void OrderedPassWaitsForEarlierEventBeforeEvaluatingNextSurvivor(bool allowSecond)
+    {
+        var round = new MorningRoundPrototype<string>();
+        var random = new FixedRandom(0);
+        round.TryPlan("A", true, 2, random);
+        round.TryPlan("B", true, 2, random);
+        var order = new[] { "A", "B" };
+        var pass = new MorningRoundPrototype<string>.OrderedPass(round, order, 0);
+        order[0] = "changed after construction";
+        var state = !allowSecond;
+        var secondEvaluations = 0;
+        bool Eligible(string survivor, string candidate)
+        {
+            if (survivor == "A") return true;
+            secondEvaluations++;
+            return state;
+        }
+        Assert.That(pass.Advance(s => new[] { s + " event" }, Eligible, c => 0), Is.True);
+        Assert.That(pass.PendingSurvivor, Is.EqualTo("A"));
+        Assert.That(secondEvaluations, Is.Zero);
+        Assert.Throws<InvalidOperationException>(() => pass.Advance(s => new[] { s }, Eligible, c => 0));
+        state = allowSecond;
+        pass.FinishEvent();
+        Assert.That(pass.Advance(s => new[] { s + " event" }, Eligible, c => 0), Is.EqualTo(allowSecond));
+        Assert.That(secondEvaluations, Is.EqualTo(1));
+        if (allowSecond)
+        {
+            Assert.That(pass.PendingSurvivor, Is.EqualTo("B"));
+            pass.FinishEvent();
+        }
+        Assert.That(pass.Advance(s => new[] { s }, Eligible, c => 0), Is.False);
+    }
+
+    [Test]
+    public void OrderedPassRejectsDuplicateSurvivors()
+    {
+        var round = new MorningRoundPrototype<string>();
+        Assert.Throws<ArgumentException>(() => new MorningRoundPrototype<string>.OrderedPass(round, new[] { "A", "A" }, 0));
+    }
+
+    [Test]
+    public void SeparatePassCannotAdvanceUntilPendingEventFinishes()
+    {
+        var round = new MorningRoundPrototype<string>();
+        round.TryPlan("A", true, 2, new FixedRandom(0));
+        round.TryPlan("B", true, 2, new FixedRandom(1));
+        var before = new MorningRoundPrototype<string>.OrderedPass(round, new[] { "A", "B" }, 0);
+        var after = new MorningRoundPrototype<string>.OrderedPass(round, new[] { "A", "B" }, 1);
+        Assert.That(before.Advance(s => new[] { s }, (s, e) => true, c => 0), Is.True);
+        Assert.Throws<InvalidOperationException>(() => after.Advance(s => new[] { s }, (s, e) => true, c => 0));
+        Assert.Throws<InvalidOperationException>(() => round.Resolve("B", 1, new[] { "B" }, x => true, c => 0, out _));
+        Assert.Throws<InvalidOperationException>(() => after.FinishEvent());
+        before.FinishEvent();
+        Assert.That(after.Advance(s => new[] { s }, (s, e) => true, c => 0), Is.True);
+        Assert.That(after.PendingSurvivor, Is.EqualTo("B"));
+    }
+
+    [Test]
+    public void NestedPassCannotAdvanceWhileAnotherPassEvaluates()
+    {
+        var round = new MorningRoundPrototype<string>();
+        round.TryPlan("A", true, 1, new FixedRandom(0));
+        round.TryPlan("B", true, 1, new FixedRandom(0));
+        var first = new MorningRoundPrototype<string>.OrderedPass(round, new[] { "A" }, 0);
+        var second = new MorningRoundPrototype<string>.OrderedPass(round, new[] { "B" }, 0);
+        Assert.That(first.Advance(s =>
+        {
+            Assert.Throws<InvalidOperationException>(() => second.Advance(x => new[] { x }, (x, e) => true, c => 0));
+            Assert.Throws<InvalidOperationException>(() => round.Resolve("B", 0, new[] { "B" }, x => true, c => 0, out _));
+            return new[] { s };
+        }, (s, e) => true, c => 0), Is.True);
+        first.FinishEvent();
+        Assert.That(second.Advance(s => new[] { s }, (s, e) => true, c => 0), Is.True);
+    }
+
+    [Test]
+    public void OrderedPassOnlyLoadsPoolAtEachSurvivorsChosenTiming()
+    {
+        var round = new MorningRoundPrototype<string>();
+        round.TryPlan("A", true, 2, new FixedRandom(0));
+        round.TryPlan("B", true, 2, new FixedRandom(1));
+        round.TryPlan("C", false, 2, new FixedRandom(0));
+        var requests = new System.Collections.Generic.List<string>();
+        string[] Pool(string survivor) { requests.Add(survivor); return new[] { survivor + " event" }; }
+        var before = new MorningRoundPrototype<string>.OrderedPass(round, new[] { "A", "B", "C" }, 0);
+        Assert.That(before.Advance(Pool, (s, e) => true, c => 0), Is.True);
+        Assert.That(before.PendingSurvivor, Is.EqualTo("A"));
+        before.FinishEvent();
+        Assert.That(before.Advance(Pool, (s, e) => true, c => 0), Is.False);
+        Assert.That(requests, Is.EqualTo(new[] { "A" }));
+        var after = new MorningRoundPrototype<string>.OrderedPass(round, new[] { "A", "B", "C" }, 1);
+        Assert.That(after.Advance(Pool, (s, e) => true, c => 0), Is.True);
+        Assert.That(after.PendingSurvivor, Is.EqualTo("B"));
+        after.FinishEvent();
+        Assert.That(after.Advance(Pool, (s, e) => true, c => 0), Is.False);
+        Assert.That(requests, Is.EqualTo(new[] { "A", "B" }));
+    }
+
+    [TestCase(true, Result.Selected)]
+    [TestCase(false, Result.NoCandidate)]
+    public void LaterSurvivorEvaluatesCandidatesAfterEarlierEventChangesState(bool stateAfterFirst, Result expected)
+    {
+        var round = new MorningRoundPrototype<string>();
+        var random = new FixedRandom(0);
+        round.TryPlan("A", true, 2, random);
+        round.TryPlan("B", true, 2, random);
+        var sharedState = !stateAfterFirst;
+        Assert.That(round.Resolve("A", 0, new[] { "first" }, x => true, c => 0,
+            selected => sharedState = stateAfterFirst, out _), Is.EqualTo(Result.Selected));
+        var evaluations = 0;
+        var result = round.Resolve("B", 0, new[] { "second" }, x =>
+        {
+            evaluations++;
+            return sharedState;
+        }, c => 0, out _);
+        Assert.That(evaluations, Is.EqualTo(1));
+        Assert.That(result, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void EachSurvivorPlansOnceAndOnlyItsChosenTimingCanSelect()
+    {
+        var round = new MorningRoundPrototype<string>();
+        var random = new FixedRandom(1);
+        Assert.That(round.TryPlan("A", true, 2, random), Is.True);
+        Assert.That(round.TryPlan("A", true, 2, random), Is.False);
+        Assert.That(round.TryPlan("B", false, 2, random), Is.True);
+        Assert.That(random.Calls, Is.EqualTo(1));
+        Assert.That(round.Resolve("A", 0, new[] { "event" }, x => true, c => 0, out _), Is.EqualTo(Result.WrongTiming));
+        Assert.That(round.Resolve("B", 1, new[] { "event" }, x => true, c => 0, out _), Is.EqualTo(Result.NoOccurrence));
+        Assert.That(round.Resolve("A", 1, new[] { "ineligible", "event" }, x => x == "event", c => 0, out var chosen), Is.EqualTo(Result.Selected));
+        Assert.That(chosen, Is.EqualTo("event"));
+        Assert.That(round.Resolve("A", 1, new[] { "event" }, x => true, c => 0, out _), Is.EqualTo(Result.AlreadyResolved));
+    }
+
+    [Test]
+    public void EmptyPoolClosesOnlyThatSurvivorsAttemptWithoutAnotherSelection()
+    {
+        var round = new MorningRoundPrototype<string>();
+        var random = new FixedRandom(0);
+        round.TryPlan("A", true, 2, random);
+        round.TryPlan("B", true, 2, random);
+        Assert.That(round.Resolve("A", 0, new[] { "unavailable" }, x => false, c => throw new AssertionException("No candidate"), out _), Is.EqualTo(Result.NoCandidate));
+        Assert.That(round.Resolve("A", 0, new[] { "event" }, x => true, c => 0, out _), Is.EqualTo(Result.AlreadyResolved));
+        Assert.That(round.Resolve("B", 0, new[] { "event" }, x => true, c => 0, out _), Is.EqualTo(Result.Selected));
+        Assert.That(random.Calls, Is.EqualTo(2));
+        var nextMorning = new MorningRoundPrototype<string>();
+        Assert.That(nextMorning.TryPlan("A", true, 2, random), Is.True);
+    }
+
+    [Test]
+    public void NestedResolutionCannotSelectTheSameSurvivorTwice()
+    {
+        var round = new MorningRoundPrototype<string>();
+        round.TryPlan("A", true, 1, new FixedRandom(0));
+        var callbacks = 0;
+        var result = round.Resolve("A", 0, new[] { "event" }, x => true, c => 0, selected =>
+        {
+            callbacks++;
+            Assert.Throws<InvalidOperationException>(() =>
+                round.Resolve("A", 0, new[] { "event" }, x => true, c => 0, out _));
+        }, out _);
+        Assert.That(result, Is.EqualTo(Result.Selected));
+        Assert.That(callbacks, Is.EqualTo(1));
+        Assert.That(round.Resolve("A", 0, new[] { "event" }, x => true, c => 0, out _), Is.EqualTo(Result.AlreadyResolved));
+    }
+
+    [Test]
+    public void InvalidSelectorDoesNotSilentlyConsumeTheAttempt()
+    {
+        var round = new MorningRoundPrototype<string>();
+        round.TryPlan("A", true, 1, new FixedRandom(0));
+        Assert.Throws<InvalidOperationException>(() => round.Resolve("A", 0, new[] { "event" }, x => true, c => 3, out _));
+        Assert.That(round.Resolve("A", 0, new[] { "event" }, x => true, c => 0, out _), Is.EqualTo(Result.Selected));
+    }
+}

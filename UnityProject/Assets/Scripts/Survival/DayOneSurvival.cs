@@ -15,6 +15,8 @@ namespace Downfall.Survival
             InvalidQuantity,
             InsufficientFood,
             MealLimitReached,
+            MealDistributionClosed,
+            MealDistributionAlreadyCompleted,
             FullHungerOutsideDemoScope
         }
 
@@ -24,12 +26,15 @@ namespace Downfall.Survival
             public int Hunger { get; internal set; }
             public int PersonalFood { get; internal set; }
             public bool IsAway { get; internal set; }
+            // null means the prototype was not given pre-campaign history.
+            public bool? ReceivedMealPreviousDay { get; internal set; }
             internal bool HasReceivedMealToday { get; set; }
 
-            internal Survivor(string name, int hunger)
+            internal Survivor(string name, int hunger, bool? previousDayMeal)
             {
                 Name = name;
                 Hunger = Math.Max(MinimumHunger, Math.Min(MaximumHunger, hunger));
+                ReceivedMealPreviousDay = previousDayMeal;
             }
         }
 
@@ -38,9 +43,11 @@ namespace Downfall.Survival
         private readonly DayCycle cycle;
 
         public int SharedFood { get; private set; }
+        public bool MealsCompletedToday { get; private set; }
         public IReadOnlyList<Survivor> Survivors { get; }
 
-        public DayOneSurvival(DayCycle cycle, int sharedFood, int firstHunger, int secondHunger)
+        public DayOneSurvival(DayCycle cycle, int sharedFood, int firstHunger, int secondHunger,
+            bool? firstPreviousDayMeal = null, bool? secondPreviousDayMeal = null)
         {
             this.cycle = cycle ?? throw new ArgumentNullException(nameof(cycle));
             if (sharedFood < 0) throw new ArgumentOutOfRangeException(nameof(sharedFood));
@@ -48,8 +55,8 @@ namespace Downfall.Survival
             SharedFood = sharedFood;
             Survivors = Array.AsReadOnly(new[]
             {
-                new Survivor("Survivor A", firstHunger),
-                new Survivor("Survivor B", secondHunger)
+                new Survivor("Survivor A", firstHunger, firstPreviousDayMeal),
+                new Survivor("Survivor B", secondHunger, secondPreviousDayMeal)
             });
             cycle.DayStarted += OnDayStarted;
         }
@@ -59,6 +66,7 @@ namespace Downfall.Survival
             var survivor = Survivors[survivorIndex];
             if (survivor.IsAway) return Outcome.AwayFromHideout;
             if (!IsPhase(DayPhase.Morning)) return Outcome.WrongPhase;
+            if (MealsCompletedToday) return Outcome.MealDistributionClosed;
             if (survivor.HasReceivedMealToday && survivor.Hunger > 0) return Outcome.MealLimitReached;
             if (survivor.Hunger == MaximumHunger) return Outcome.FullHungerOutsideDemoScope;
             if (SharedFood == 0) return Outcome.InsufficientFood;
@@ -66,6 +74,14 @@ namespace Downfall.Survival
             SharedFood--;
             survivor.Hunger = Math.Min(MaximumHunger, survivor.Hunger + 2);
             survivor.HasReceivedMealToday = true;
+            return Outcome.Success;
+        }
+
+        public Outcome CompleteMeals()
+        {
+            if (!IsPhase(DayPhase.Morning)) return Outcome.WrongPhase;
+            if (MealsCompletedToday) return Outcome.MealDistributionAlreadyCompleted;
+            MealsCompletedToday = true;
             return Outcome.Success;
         }
 
@@ -122,9 +138,11 @@ namespace Downfall.Survival
 
         private void OnDayStarted(int day)
         {
+            MealsCompletedToday = false;
             foreach (var survivor in Survivors)
             {
                 survivor.Hunger = Math.Max(MinimumHunger, survivor.Hunger - 1);
+                survivor.ReceivedMealPreviousDay = survivor.HasReceivedMealToday;
                 survivor.HasReceivedMealToday = false;
             }
         }

@@ -1,5 +1,5 @@
 {
   "name": "Downfall.Survival",
   "rootNamespace": "Downfall.Survival",
-  "references": ["Downfall.Time"]
+  "references": ["Downfall.Time", "Downfall.Check"]
 }

@@ -1,4 +1,5 @@
 using Downfall.Time;
+using Downfall.Check;
 using UnityEngine;
 using Outcome = Downfall.Survival.DayOneSurvival.Outcome;
 
@@ -9,13 +10,63 @@ namespace Downfall.Survival
     {
         private DayCycleHost host;
         private DayOneSurvival survival;
+        private MorningTransitionPrototype dawnTransition;
         private int selectedSurvivor;
         private string result = "Select a survivor during Morning to assign food.";
+        private string eventResult;
+        private Font koreanFont;
+        private TextAsset sourceIntro, sourceSuccess, sourceFailure;
+        private bool showSourceText;
+        private bool returnToBeforeMealTest;
+        private bool showPoolDemo;
+        private bool showAfterMealTest;
+        private bool unifiedTestEnabled;
+        private bool unifiedTestRunning;
+        private bool showBeforeMealTest;
+        private readonly EventOutcomeHistoryPrototype unifiedHistory = new EventOutcomeHistoryPrototype();
+        private CanInPocketPrototype unifiedCan = new CanInPocketPrototype();
+        private MorningMealMilestonesPrototype<string> unifiedMilestones;
+        private const string UnifiedCan = "test-can-before-meals";
+        private MorningExitPrototype<string> afterMealTest;
+        private static readonly string[] AfterMealTestPool = { "test-only-after-meal" };
+        private bool? sourceOutcome;
+        private bool poolNarrationAvailable;
+        private CanMorningPoolDemo poolDemo;
+        private string poolResult = "Advance Dawn, then trigger the test event here.";
+        private Vector2 sourceScroll;
+        private CanInPocketPrototype canEvent = new CanInPocketPrototype();
+        private readonly SystemRandomDiceProvider eventDice = new SystemRandomDiceProvider();
+        private sealed class TestDice : IDiceProvider
+        {
+            private readonly int roll;
+            public TestDice(int roll) { this.roll = roll; }
+            public int RollD12() => roll;
+            public int RollD100() => 50;
+        }
+        private sealed class AfterMealTestTiming : System.Random
+        {
+            public override int Next(int maxValue) => 1;
+        }
 
         private void Awake()
         {
             host = GetComponent<DayCycleHost>();
-            survival = new DayOneSurvival(host.Cycle, sharedFood: 5, firstHunger: 2, secondHunger: 0);
+            // Survivor A is only a test stand-in for the pre-campaign meal history.
+            survival = new DayOneSurvival(host.Cycle, sharedFood: 5, firstHunger: 2, secondHunger: 0, firstPreviousDayMeal: true);
+            poolDemo = new CanMorningPoolDemo(survival);
+            dawnTransition = new MorningTransitionPrototype(host.Cycle, PrepareMorningTest, advancePhase: () =>
+            {
+                var day = host.Cycle.CurrentDay;
+                host.CompletePhase();
+                return host.Cycle.CurrentDay == day && host.Cycle.CurrentPhase == DayPhase.Morning;
+            });
+            koreanFont = Font.CreateDynamicFontFromOSFont("Malgun Gothic", 16);
+            // Test-only copies of EVT_A005_CanInPocket narration; the wiki remains the source.
+            sourceIntro = Resources.Load<TextAsset>("CanInPocketTest/Intro");
+            sourceSuccess = Resources.Load<TextAsset>("CanInPocketTest/Success");
+            sourceFailure = Resources.Load<TextAsset>("CanInPocketTest/Failure");
+            if (sourceIntro == null || sourceSuccess == null || sourceFailure == null)
+                Debug.LogError("Can in Pocket test narration is missing from Resources.");
             LogState();
         }
 
@@ -28,10 +79,40 @@ namespace Downfall.Survival
             var position = new Vector3((Screen.width - 720f * scale) / 2f, 0f, 0f);
             GUI.matrix = Matrix4x4.TRS(position, Quaternion.identity, new Vector3(scale, scale, 1f));
 
+            GUI.enabled = !showSourceText && !showPoolDemo && !showAfterMealTest && !showBeforeMealTest;
             GUILayout.BeginArea(new Rect(24, 24, 672, 502), GUI.skin.box);
             var cycle = host.Cycle;
             GUILayout.Label(cycle.IsCampaignTimeEnded ? "Campaign time ended" : $"Day {cycle.CurrentDay} / {cycle.CurrentPhase}");
             GUILayout.Label($"Hideout food: {survival.SharedFood}");
+            var eventStyle = new GUIStyle(GUI.skin.box) { wordWrap = true };
+            GUILayout.Label(
+                "CAN IN POCKET — TEST\nRachel remembers eating a can yesterday. " +
+                "Now she finds the same can sealed inside her pocket.", eventStyle);
+            GUILayout.Label("Test sanity 5 / requirement 11. The anomalous can does not affect inventory.");
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Read Korean source text"))
+            {
+                sourceOutcome = canEvent.Result?.Success;
+                showSourceText = true;
+            }
+            if (GUILayout.Button("Open morning pool test")) showPoolDemo = true;
+            GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Event: random")) ResolveCanEvent(eventDice);
+            if (GUILayout.Button("Test success (6)")) ResolveCanEvent(new TestDice(6));
+            if (GUILayout.Button("Test failure (5)")) ResolveCanEvent(new TestDice(5));
+            if (GUILayout.Button("Reset event test"))
+            {
+                canEvent = new CanInPocketPrototype();
+                eventResult = null;
+                sourceScroll = Vector2.zero;
+                result = "Event test reset.";
+            }
+            GUILayout.EndHorizontal();
+            if (eventResult != null)
+            {
+                GUILayout.Label(eventResult, eventStyle);
+            }
             GUILayout.Space(12);
 
             for (var index = 0; index < survival.Survivors.Count; index++)
@@ -50,11 +131,29 @@ namespace Downfall.Survival
                 GUILayout.Space(12);
                 if (ActionButton("Complete phase"))
                 {
-                    host.CompletePhase();
+                    if (cycle.CurrentPhase == DayPhase.Dawn)
+                    {
+                        if (dawnTransition.CompletePhase() && unifiedTestRunning)
+                            BeginUnifiedMorningTest();
+                    }
+                    else if (cycle.CurrentPhase == DayPhase.Morning && afterMealTest != null)
+                    {
+                        var testOutcome = afterMealTest.RequestMorningEnd(AfterMealTestPool, item => true, items => 0);
+                        if (testOutcome == MorningExitPrototype<string>.Outcome.EventPending)
+                            showAfterMealTest = true;
+                    }
+                    else
+                    {
+                        if (cycle.CurrentPhase == DayPhase.Morning && !survival.MealsCompletedToday)
+                            survival.CompleteMeals();
+                        host.CompletePhase();
+                    }
                     if (cycle.IsCampaignTimeEnded)
                         result = "Campaign time ended.";
                     else if (cycle.CurrentPhase == DayPhase.Dawn)
                         result = "A new day began. Daily hunger decrease applied.";
+                    else if (showAfterMealTest)
+                        result = "Test event pending; Morning remains active.";
                     else
                         result = "Phase completed.";
                     LogState();
@@ -63,7 +162,212 @@ namespace Downfall.Survival
             GUILayout.Space(12);
             GUILayout.Label(result, GUI.skin.box);
             GUILayout.EndArea();
+            GUI.enabled = true;
+            if (showSourceText)
+                GUILayout.Window(121, new Rect(40, 35, 640, 470), DrawSourceWindow, "Can in Pocket — source text");
+            if (showPoolDemo)
+                GUILayout.Window(122, new Rect(40, 35, 640, 290), DrawPoolDemoWindow, "Morning pool — separate test");
+            if (showAfterMealTest)
+                GUILayout.Window(123, new Rect(40, 35, 640, 220), DrawAfterMealTestWindow, "After-meal event — test only");
+            if (showBeforeMealTest)
+                GUILayout.Window(124, new Rect(40, 35, 640, 220), DrawBeforeMealTestWindow, "Before-meal can — test only");
             GUI.matrix = previousMatrix;
+        }
+
+        private void PrepareMorningTest(int day)
+        {
+            afterMealTest = null;
+            unifiedTestRunning = unifiedTestEnabled;
+            if (unifiedTestRunning)
+                unifiedMilestones = new MorningMealMilestonesPrototype<string>("demo-survivor-a", true, new System.Random());
+            poolDemo.Prepare(day);
+            poolNarrationAvailable = false;
+            poolResult = "Test occurrence reserved. Open this window in Morning.";
+        }
+
+        private void DrawPoolDemoWindow(int windowId)
+        {
+            var previousColor = GUI.color;
+            GUI.color = new Color(0.07f, 0.10f, 0.16f, 1f);
+            GUI.DrawTexture(new Rect(0, 0, 640, 290), Texture2D.whiteTexture);
+            GUI.color = previousColor;
+            var style = new GUIStyle(GUI.skin.label) { wordWrap = true };
+            GUILayout.Label("Separate test: survivor A stands in for Rachel. Day 1 previous-day meal is set to received. Occurrence is forced and the timing count is 1; these are test settings.", style);
+            var previousMeal = survival.Survivors[0].ReceivedMealPreviousDay;
+            GUILayout.Label($"Previous-day meal: {(previousMeal.HasValue ? (previousMeal.Value ? "received" : "not received") : "unknown")}", style);
+            GUILayout.Label(unifiedHistory.TryGetOutcome(UnifiedCan, out var unifiedSuccess)
+                ? $"Unified can test history: completed / {(unifiedSuccess ? "success" : "failure")} (session only)"
+                : "Unified can test history: not completed (session only)", style);
+            GUILayout.Label("Use in Morning before serving or completing meals. Restart the demo to compare another branch.", style);
+            if (host.Cycle.CurrentPhase == DayPhase.Dawn)
+                unifiedTestEnabled = GUILayout.Toggle(unifiedTestEnabled, "Enable unified two-timing test for next Morning (occurrence forced)");
+            if (GUILayout.Button("Enable separate after-meal pause test"))
+                EnableAfterMealTest();
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Random")) TriggerPoolDemo(eventDice);
+            if (GUILayout.Button("Test success (6)")) TriggerPoolDemo(new TestDice(6));
+            if (GUILayout.Button("Test failure (5)")) TriggerPoolDemo(new TestDice(5));
+            GUILayout.EndHorizontal();
+            GUILayout.Label(poolResult, style);
+            if (poolNarrationAvailable && GUILayout.Button("Read this result in Korean"))
+            {
+                sourceOutcome = poolDemo.CompletedSuccess;
+                sourceScroll = Vector2.zero;
+                showPoolDemo = false;
+                showSourceText = true;
+            }
+            GUILayout.FlexibleSpace();
+            if (GUILayout.Button("Close")) showPoolDemo = false;
+        }
+
+        private void BeginUnifiedMorningTest()
+        {
+            afterMealTest = new MorningExitPrototype<string>(host.Cycle, survival, unifiedMilestones, () =>
+            {
+                host.CompletePhase();
+                return host.Cycle.CurrentPhase == DayPhase.Noon;
+            });
+            var selection = afterMealTest.ReachBeforeMeals(new[] { UnifiedCan },
+                item => survival.Survivors[0].ReceivedMealPreviousDay == true && !unifiedHistory.HasCompleted(item),
+                items => 0);
+            showBeforeMealTest = selection == MorningRoundPrototype<string>.Resolution.Selected;
+            if (showBeforeMealTest) unifiedCan = new CanInPocketPrototype();
+            result = showBeforeMealTest ? "Before-meal test event pending." : "Unified morning test: no before-meal event.";
+        }
+
+        private void DrawBeforeMealTestWindow(int windowId)
+        {
+            var previousColor = GUI.color;
+            GUI.color = new Color(0.07f, 0.10f, 0.16f, 1f);
+            GUI.DrawTexture(new Rect(0, 0, 640, 220), Texture2D.whiteTexture);
+            GUI.color = previousColor;
+            GUILayout.Label("TEST: Survivor A finds the anomalous can before meal distribution. Inventory and rations are unaffected.");
+            if (GUILayout.Button("Read Korean source text"))
+            {
+                sourceOutcome = unifiedCan.Result?.Success;
+                sourceScroll = Vector2.zero;
+                returnToBeforeMealTest = true;
+                showBeforeMealTest = false;
+                showSourceText = true;
+            }
+            if (unifiedCan.Result == null)
+            {
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Random")) unifiedCan.Resolve(eventDice);
+                if (GUILayout.Button("Test success (6)")) unifiedCan.Resolve(new TestDice(6));
+                if (GUILayout.Button("Test failure (5)")) unifiedCan.Resolve(new TestDice(5));
+                GUILayout.EndHorizontal();
+            }
+            else
+            {
+                GUILayout.Label(unifiedCan.Result.Success ? "Test check: success" : "Test check: failure");
+                GUILayout.Label($"TEST VALUES — Sanity {CanInPocketPrototype.TestSanity} → {unifiedCan.Sanity}; " +
+                    $"Mental {CanInPocketPrototype.TestMental} → {unifiedCan.Mental}.");
+                if (GUILayout.Button("Finish test event"))
+                {
+                    if (!unifiedHistory.TryRecord(UnifiedCan, unifiedCan.Result.Success))
+                        throw new System.InvalidOperationException("Unified test event was already recorded.");
+                    afterMealTest.FinishBeforeMealEvent();
+                    showBeforeMealTest = false;
+                    result = "Before-meal test event finished; meal distribution is available.";
+                }
+            }
+        }
+
+        private void EnableAfterMealTest()
+        {
+            var cycle = host.Cycle;
+            if (cycle.CurrentPhase != DayPhase.Morning || survival.MealsCompletedToday || afterMealTest != null || unifiedTestRunning)
+            {
+                poolResult = "Enable this test once in Morning before finishing meal distribution.";
+                return;
+            }
+            var milestones = new MorningMealMilestonesPrototype<string>("test-after-survivor", true, new AfterMealTestTiming());
+            milestones.ReachBeforeMeals(System.Array.Empty<string>(), item => true, items => 0, out _);
+            afterMealTest = new MorningExitPrototype<string>(cycle, survival, milestones, () =>
+            {
+                host.CompletePhase();
+                return cycle.CurrentPhase == DayPhase.Noon;
+            });
+            poolResult = "After-meal pause test enabled. Finish meals or request phase completion.";
+        }
+
+        private void DrawAfterMealTestWindow(int windowId)
+        {
+            var previousColor = GUI.color;
+            GUI.color = new Color(0.07f, 0.10f, 0.16f, 1f);
+            GUI.DrawTexture(new Rect(0, 0, 640, 220), Texture2D.whiteTexture);
+            GUI.color = previousColor;
+            var style = new GUIStyle(GUI.skin.label) { wordWrap = true };
+            GUILayout.Label("TEST PLACEHOLDER: A separate after-meal event is open. Morning must stay active until this test event is finished. This is not game narrative.", style);
+            GUILayout.Label($"Current phase: {host.Cycle.CurrentPhase}", style);
+            GUILayout.FlexibleSpace();
+            if (GUILayout.Button("Finish test event"))
+            {
+                var outcome = afterMealTest.FinishEvent();
+                showAfterMealTest = false;
+                result = outcome == MorningExitPrototype<string>.Outcome.MorningEnded
+                    ? "Test event finished. Morning ended." : "Test event finished. Morning remains active.";
+                LogState();
+            }
+        }
+
+        private void TriggerPoolDemo(IDiceProvider dice)
+        {
+            try
+            {
+                var outcome = poolDemo.Trigger(host.Cycle.CurrentDay, host.Cycle.CurrentPhase, dice);
+                if (outcome == CanMorningPoolDemo.Outcome.Success || outcome == CanMorningPoolDemo.Outcome.Failure)
+                    poolNarrationAvailable = true;
+                poolResult = $"Pool test result: {outcome}. Anomalous can and ration policy are unchanged.";
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogException(exception, this);
+                poolResult = $"Pool test error: {exception.Message}";
+            }
+        }
+
+        private void DrawSourceWindow(int windowId)
+        {
+            var previousColor = GUI.color;
+            GUI.color = new Color(0.07f, 0.10f, 0.16f, 1f);
+            GUI.DrawTexture(new Rect(0, 0, 640, 470), Texture2D.whiteTexture);
+            GUI.color = previousColor;
+            if (koreanFont == null)
+            {
+                GUILayout.Label("Korean system font unavailable. Read the source in the project wiki.");
+            }
+            else
+            {
+                var style = new GUIStyle(GUI.skin.label)
+                {
+                    font = koreanFont,
+                    fontSize = 16,
+                    wordWrap = true
+                };
+                sourceScroll = GUILayout.BeginScrollView(sourceScroll, GUILayout.Height(385));
+                GUILayout.Label("품속의 통조림 — 원안 / 테스트\n\n" +
+                    (sourceIntro != null ? sourceIntro.text : "[오류: 도입부 원문을 불러올 수 없습니다.]"), style);
+                if (sourceOutcome.HasValue)
+                {
+                    GUILayout.Space(14);
+                    var branch = sourceOutcome.Value ? sourceSuccess : sourceFailure;
+                    GUILayout.Label((sourceOutcome.Value ? "판정 성공" : "판정 실패") +
+                        " — 원안의 배급 서술은 실제 배급 결과와 다를 수 있어 수정 검토가 필요합니다.\n\n" +
+                        (branch != null ? branch.text : "[오류: 분기 원문을 불러올 수 없습니다.]"), style);
+                }
+                GUILayout.EndScrollView();
+            }
+            if (GUILayout.Button("Close"))
+            {
+                showSourceText = false;
+                if (returnToBeforeMealTest)
+                {
+                    returnToBeforeMealTest = false;
+                    showBeforeMealTest = true;
+                }
+            }
         }
 
         private void DrawActions(DayPhase phase)
@@ -71,8 +375,27 @@ namespace Downfall.Survival
             switch (phase)
             {
                 case DayPhase.Morning:
+                    GUILayout.BeginHorizontal();
                     if (ActionButton("Serve 1 meal"))
-                        ShowResult(survival.ServeMeal(selectedSurvivor), "Meal served.");
+                    {
+                        if (unifiedTestRunning && afterMealTest != null)
+                        {
+                            if (afterMealTest.TryServeMeal(selectedSurvivor, out var meal)) ShowResult(meal, "Meal served.");
+                            else result = "Finish the before-meal test event first.";
+                        }
+                        else ShowResult(survival.ServeMeal(selectedSurvivor), "Meal served.");
+                    }
+                    if (ActionButton("Finish meal distribution"))
+                    {
+                        if (afterMealTest != null)
+                        {
+                            var testOutcome = afterMealTest.CompleteMeals(AfterMealTestPool, item => true, items => 0);
+                            showAfterMealTest = testOutcome == MorningExitPrototype<string>.Outcome.EventPending;
+                            result = showAfterMealTest ? "Test event pending; Morning remains active." : "Meal distribution completed.";
+                        }
+                        else ShowResult(survival.CompleteMeals(), "Meal distribution completed.");
+                    }
+                    GUILayout.EndHorizontal();
                     DrawSupplyButton();
                     break;
                 case DayPhase.Noon:
@@ -87,6 +410,21 @@ namespace Downfall.Survival
                         ShowResult(survival.ConfirmReturn(selectedSurvivor), "Return confirmed. Food moved to the hideout.");
                     break;
             }
+        }
+
+        private void ResolveCanEvent(IDiceProvider dice)
+        {
+            if (canEvent.Resolve(dice))
+            {
+                result = "Event test resolved.";
+                var check = canEvent.Result;
+                eventResult = check.Success
+                    ? $"TEST: Rachel confirms the sealed can and puts it aside. Roll {check.Roll}, sanity {canEvent.Sanity}, mental {canEvent.Mental}."
+                    : $"TEST: Rachel hides the can. Rations are unaffected. Roll {check.Roll}, sanity {canEvent.Sanity}, mental {canEvent.Mental}.";
+                Debug.Log($"[Can in Pocket] {eventResult}", this);
+            }
+            else result = "TEST: Event already resolved. Reset to try again.";
+            LogState();
         }
 
         private void DrawSupplyButton()
@@ -107,6 +445,8 @@ namespace Downfall.Survival
                 Outcome.AlreadyAtHideout => "The survivor is already at the hideout.",
                 Outcome.InsufficientFood => "There is insufficient food in the hideout.",
                 Outcome.MealLimitReached => "The survivor has reached today's meal limit.",
+                Outcome.MealDistributionClosed => "Meal distribution is completed for today.",
+                Outcome.MealDistributionAlreadyCompleted => "Meal distribution is already completed.",
                 Outcome.FullHungerOutsideDemoScope => "This survivor cannot receive a meal in this demo.",
                 _ => "The food quantity could not be applied."
             };
