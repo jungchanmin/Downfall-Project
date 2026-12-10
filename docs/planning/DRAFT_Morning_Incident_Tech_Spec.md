@@ -85,7 +85,7 @@ summary: 확정된 아침 돌발 규칙의 정식 구현 경계와 미정 항목
 | 승인된 책임 | 현재 시험의 대응 지점 | 정식 경계 검토에서 남은 일 |
 | --- | --- | --- |
 | 사건 정의 | 화면의 `UnifiedCan` 문자열과 가상 풀은 시험 입력이다. 창작 원문은 읽기 전용 참조다. | 정의의 소유자와 접근 계약을 Event Contract에서 정한다. 시험 문자열을 정식 ID로 바꾸지 않는다. |
-| 아침 예약 | `MorningTimingPrototype`은 호출자가 제공한 발생 확률을 판정하고 `MorningRoundPrototype.TryPlan`은 이미 결정된 발생 여부와 선택 시점을 보관한다. | 실제 Roster의 안정적 식별·순서와 승인된 Day Type별 확률 공급을 연결한다. 전원 발생 판정 후 발생자 시점 판정이라는 전체 순서는 현재 시험 화면에 구현되지 않았다. |
+| 아침 예약 | `MorningTimingPrototype`은 호출자가 제공한 발생 확률을 판정하고 `MorningRoundPrototype.TryPlan`은 이미 결정된 발생 여부와 선택 시점을 보관한다. | `PlanRoster`는 전체 발생 판정 후 발생자의 시점을 판정한다. 세 시점 시험 화면은 이 경로에 두 가상 생존자의 강제 발생을 사용한다. 실제 Roster의 안정적 식별·순서와 승인된 Day Type별 확률 공급은 연결되지 않았다. |
 | 시점별 후보 선택 | `MorningRoundPrototype.OrderedPass`가 대상을 순회하고 각 차례에 후보를 평가한다. | 실제 시점별 정의 풀과 조건 조회 경계, 빈 풀 결과를 승인 계약에 맞게 연결한다. 시험 호출자가 순서를 보장한 결과를 실제 Roster 통합으로 간주하지 않는다. |
 | 사건 실행 | `CanInPocketPrototype`과 `DayOneSurvivalView`가 시험 판정·화면을 제공한다. | 선택과 진행 중 상태, 효과 적용 및 완료를 분리하는 계약을 구체화한다. 기존 시연을 복제하거나 그대로 정식 시스템으로 선언하지 않는다. |
 | 결과 이력 | `EventOutcomeHistoryPrototype`은 완료를 명시적으로 전달받는 메모리 사전이다. | 완료·성공/실패의 소비 경계를 정하고 Save Owner 결정 전에는 메모리 범위임을 유지한다. |
@@ -96,7 +96,7 @@ summary: 확정된 아침 돌발 규칙의 정식 구현 경계와 미정 항목
 
 | 수용 기준 | 기존 시험 근거 | 실제 연결 시 추가 확인 |
 | --- | --- | --- |
-| 무발생 또는 세 시점 중 하나 | `MorningTimingPrototypeTests`는 세 인덱스를 시험한다. `MorningMealMilestonesPrototypeTests`의 기존 시연은 두 시점뿐이다. | Day Type별 30/40/50 발생 판정 및 세 시점과 아침행동 경계의 실제 연결 |
+| 무발생 또는 세 시점 중 하나 | `MorningTimingPrototypeTests`는 세 인덱스를 시험한다. `MorningRoundPrototypeTests`는 발생 전체 판정 후 시점 선택과 세 시점 순서를 검사한다. 기존 `MorningMealMilestonesPrototypeTests` 시연은 두 시점이다. | Day Type별 30/40/50 발생 판정 및 세 시점과 아침행동 경계의 실제 연결 |
 | 선택 시점의 조건 평가, 빈 풀 종료 | `MorningCandidatePrototypeTests`, `MorningSliceIntegrationTests.NoOccurrenceOrIneligibleBeforePoolDoesNotFallBackAfterMeals` | 실제 시점별 정의 풀과 조건 데이터 |
 | 목록 순서와 이전 사건 결과 반영 | `MorningRoundPrototypeTests.OrderedPassWaitsForEarlierEventBeforeEvaluatingNextSurvivor`, `MorningSliceIntegrationTests.OrderedSurvivorsObserveCanResultAndCompletedCanIsExcludedNextDay` | 실제 Roster의 안정적 순서와 화면 실행 연결 |
 | 선택은 완료가 아니며 완료 후 결과를 기억 | `EventOutcomeHistoryPrototypeTests.CompletedOutcomePersistsAcrossMorningsAndPreventsRepeat` | 실행·이력 소유 경계, Save 계약 승인 후 복원 |
