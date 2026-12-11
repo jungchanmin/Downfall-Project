@@ -14,6 +14,35 @@ public sealed class MorningRoundPrototypeTests
     }
 
     [Test]
+    public void OptionalPreludeWaitsForBriefingAndMealSelectionBeforeEvaluatingEvents()
+    {
+        var round = new MorningRoundPrototype<string>();
+        var survivors = new[] { "A" };
+        Assert.That(round.TryPlan("A", true, 3, new FixedRandom(0)), Is.True);
+        var demo = new MorningThreeTimingDemo<string>(round, survivors, includePrelude: true);
+        var poolCalls = 0;
+        string[] Pool(string survivor) { poolCalls++; return new[] { survivor + " event" }; }
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.DawnBriefing));
+        Assert.Throws<InvalidOperationException>(() => demo.StartMeals());
+        Assert.Throws<InvalidOperationException>(() => demo.AdvanceEvents(Pool, (s, e) => true, c => 0));
+        Assert.That(poolCalls, Is.Zero);
+        demo.FinishBriefing();
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.FreeInteraction));
+        Assert.Throws<InvalidOperationException>(() => demo.FinishBriefing());
+        Assert.Throws<InvalidOperationException>(() => demo.CompleteMeals());
+        Assert.Throws<InvalidOperationException>(() => demo.AdvanceEvents(Pool, (s, e) => true, c => 0));
+        Assert.That(poolCalls, Is.Zero);
+        demo.StartMeals();
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.BeforeMealsEvents));
+        Assert.That(demo.AdvanceEvents(Pool, (s, e) => true, c => 0), Is.True);
+        Assert.That(demo.PendingSurvivor, Is.EqualTo("A"));
+        Assert.That(poolCalls, Is.EqualTo(1));
+        demo.FinishEvent();
+        Assert.That(demo.AdvanceEvents(Pool, (s, e) => true, c => 0), Is.False);
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.Meals));
+    }
+
+    [Test]
     public void ThreeTimingDemoRequiresMealsActionAndSettlementInOrder()
     {
         var round = new MorningRoundPrototype<string>();

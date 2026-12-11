@@ -148,7 +148,7 @@ namespace Downfall.Survival
                     {
                         if (dawnTransition.CompletePhase())
                         {
-                            if (threeTimingDemo != null) AdvanceThreeTimingEvents();
+                            if (threeTimingDemo != null) result = "TEST: review the Dawn briefing before exploring the hideout.";
                             else if (unifiedTestRunning) BeginUnifiedMorningTest();
                         }
                     }
@@ -209,7 +209,7 @@ namespace Downfall.Survival
                 var round = MorningRoundPrototype<string>.PlanRoster(ThreeTimingSurvivors,
                     _ => MorningTimingPrototype.ChooseDemoOccurrence(threeTimingOccurrenceMode, occurrenceRandom),
                     3, timingRandom);
-                threeTimingDemo = new MorningThreeTimingDemo<string>(round, ThreeTimingSurvivors);
+                threeTimingDemo = new MorningThreeTimingDemo<string>(round, ThreeTimingSurvivors, includePrelude: true);
             }
             if (unifiedTestRunning)
                 unifiedMilestones = new MorningMealMilestonesPrototype<string>("demo-survivor-a", true, new System.Random());
@@ -294,7 +294,10 @@ namespace Downfall.Survival
 
         private void RequestThreeTimingEnd()
         {
-            if (threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.Meals)
+            if (threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.DawnBriefing ||
+                threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.FreeInteraction)
+                result = "Complete the test briefing and select meals first.";
+            else if (threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.Meals)
             {
                 if (!survival.MealsCompletedToday && survival.CompleteMeals() != Outcome.Success)
                     throw new System.InvalidOperationException("Could not complete test meal distribution.");
@@ -483,6 +486,26 @@ namespace Downfall.Survival
             switch (phase)
             {
                 case DayPhase.Morning:
+                    if (threeTimingDemo != null && threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.DawnBriefing)
+                    {
+                        GUILayout.Label("TEST: Dawn briefing placeholder; actual world messages and map are not connected.");
+                        if (ActionButton("Finish test briefing"))
+                        {
+                            threeTimingDemo.FinishBriefing();
+                            result = "TEST: free interaction placeholder; select meals to continue.";
+                        }
+                        break;
+                    }
+                    if (threeTimingDemo != null && threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.FreeInteraction)
+                    {
+                        GUILayout.Label("TEST: hideout free interaction placeholder; no dialogue or effects.");
+                        if (ActionButton("Start meals (test)"))
+                        {
+                            threeTimingDemo.StartMeals();
+                            AdvanceThreeTimingEvents();
+                        }
+                        break;
+                    }
                     GUILayout.BeginHorizontal();
                     if (ActionButton("Serve 1 meal"))
                     {

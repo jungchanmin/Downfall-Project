@@ -160,7 +160,7 @@ namespace Downfall.Survival
     // Test-only ordering of the three incident windows and effect-free action milestones.
     public sealed class MorningThreeTimingDemo<T>
     {
-        public enum Step { BeforeMealsEvents, Meals, AfterMealsEvents, ActionDecision, AfterActionEvents, ActionSettlement, Complete }
+        public enum Step { BeforeMealsEvents, Meals, AfterMealsEvents, ActionDecision, AfterActionEvents, ActionSettlement, Complete, DawnBriefing, FreeInteraction }
         private readonly MorningRoundPrototype<T> round;
         private readonly IReadOnlyList<string> survivors;
         private MorningRoundPrototype<T>.OrderedPass pass;
@@ -169,12 +169,26 @@ namespace Downfall.Survival
         public string PendingSurvivor => HasPendingEvent ? pass.PendingSurvivor : null;
         public T PendingEvent => HasPendingEvent ? pass.PendingEvent : default;
 
-        public MorningThreeTimingDemo(MorningRoundPrototype<T> round, IReadOnlyList<string> survivors)
+        public MorningThreeTimingDemo(MorningRoundPrototype<T> round, IReadOnlyList<string> survivors, bool includePrelude = false)
         {
             this.round = round ?? throw new ArgumentNullException(nameof(round));
             if (survivors == null) throw new ArgumentNullException(nameof(survivors));
             this.survivors = new List<string>(survivors);
             pass = new MorningRoundPrototype<T>.OrderedPass(round, this.survivors, 0);
+            if (includePrelude) Current = Step.DawnBriefing;
+        }
+
+        // Optional test-only milestones, with no world update or interaction effects.
+        public void FinishBriefing()
+        {
+            if (Current != Step.DawnBriefing) throw new InvalidOperationException("Not at the Dawn briefing.");
+            Current = Step.FreeInteraction;
+        }
+
+        public void StartMeals()
+        {
+            if (Current != Step.FreeInteraction) throw new InvalidOperationException("Not at the free interaction step.");
+            Current = Step.BeforeMealsEvents;
         }
 
         public bool AdvanceEvents(Func<string, IReadOnlyList<T>> poolFor,
