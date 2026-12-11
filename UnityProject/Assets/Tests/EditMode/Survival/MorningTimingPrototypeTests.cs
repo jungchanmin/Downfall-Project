@@ -18,6 +18,52 @@ public sealed class MorningTimingPrototypeTests
         }
     }
 
+    [TestCase(30, 29, true)]
+    [TestCase(30, 30, false)]
+    [TestCase(40, 39, true)]
+    [TestCase(40, 40, false)]
+    [TestCase(50, 49, true)]
+    [TestCase(50, 50, false)]
+    public void OccurrenceUsesSuppliedDayTypeChance(int chance, int roll, bool expected)
+    {
+        var random = new ControlledRandom(roll);
+        Assert.That(MorningTimingPrototype.ChooseOccurrence(chance, random), Is.EqualTo(expected));
+        Assert.That(random.Calls, Is.EqualTo(1));
+        Assert.That(random.Bound, Is.EqualTo(100));
+    }
+
+    [TestCase(1, 29, true)]
+    [TestCase(1, 30, false)]
+    [TestCase(2, 39, true)]
+    [TestCase(2, 40, false)]
+    [TestCase(3, 49, true)]
+    [TestCase(3, 50, false)]
+    public void DemoSelectionUsesChosenChance(int mode, int roll, bool expected)
+    {
+        var random = new ControlledRandom(roll);
+        Assert.That(MorningTimingPrototype.ChooseDemoOccurrence(mode, random), Is.EqualTo(expected));
+        Assert.That(random.Calls, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void ForcedDemoOccurrenceDoesNotConsumeRandomRollAndInvalidModesFail()
+    {
+        var random = new ControlledRandom(99);
+        Assert.That(MorningTimingPrototype.ChooseDemoOccurrence(0, random), Is.True);
+        Assert.That(random.Calls, Is.Zero);
+        Assert.Throws<ArgumentOutOfRangeException>(() => MorningTimingPrototype.ChooseDemoOccurrence(-1, random));
+        Assert.Throws<ArgumentOutOfRangeException>(() => MorningTimingPrototype.ChooseDemoOccurrence(4, random));
+        Assert.That(random.Calls, Is.Zero);
+    }
+
+    [Test]
+    public void InvalidOccurrenceInputsAreRejected()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => MorningTimingPrototype.ChooseOccurrence(-1, new ControlledRandom(0)));
+        Assert.Throws<ArgumentOutOfRangeException>(() => MorningTimingPrototype.ChooseOccurrence(101, new ControlledRandom(0)));
+        Assert.Throws<InvalidOperationException>(() => MorningTimingPrototype.ChooseOccurrence(30, new ControlledRandom(100)));
+    }
+
     [Test]
     public void NoOccurrenceDoesNotSelectATiming()
     {
