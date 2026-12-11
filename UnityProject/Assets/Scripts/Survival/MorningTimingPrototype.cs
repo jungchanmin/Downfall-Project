@@ -15,6 +15,15 @@ namespace Downfall.Survival
             return roll < chancePercent;
         }
 
+        // UI test modes: forced occurrence, then the three Director-provided example chances.
+        public static bool ChooseDemoOccurrence(int mode, Random random)
+        {
+            if (mode < 0 || mode > 3) throw new ArgumentOutOfRangeException(nameof(mode));
+            if (random == null) throw new ArgumentNullException(nameof(random));
+            if (mode == 0) return true;
+            return ChooseOccurrence(20 + mode * 10, random);
+        }
+
         // The caller supplies the already-determined occurrence and timing count.
         // A null result means no event was scheduled; Random.Next selects each index uniformly.
         public static int? ChooseTiming(bool occurs, int timingCount, Random random)

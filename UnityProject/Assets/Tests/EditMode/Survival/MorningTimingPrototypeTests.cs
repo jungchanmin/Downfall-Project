@@ -32,6 +32,30 @@ public sealed class MorningTimingPrototypeTests
         Assert.That(random.Bound, Is.EqualTo(100));
     }
 
+    [TestCase(1, 29, true)]
+    [TestCase(1, 30, false)]
+    [TestCase(2, 39, true)]
+    [TestCase(2, 40, false)]
+    [TestCase(3, 49, true)]
+    [TestCase(3, 50, false)]
+    public void DemoSelectionUsesChosenChance(int mode, int roll, bool expected)
+    {
+        var random = new ControlledRandom(roll);
+        Assert.That(MorningTimingPrototype.ChooseDemoOccurrence(mode, random), Is.EqualTo(expected));
+        Assert.That(random.Calls, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void ForcedDemoOccurrenceDoesNotConsumeRandomRollAndInvalidModesFail()
+    {
+        var random = new ControlledRandom(99);
+        Assert.That(MorningTimingPrototype.ChooseDemoOccurrence(0, random), Is.True);
+        Assert.That(random.Calls, Is.Zero);
+        Assert.Throws<ArgumentOutOfRangeException>(() => MorningTimingPrototype.ChooseDemoOccurrence(-1, random));
+        Assert.Throws<ArgumentOutOfRangeException>(() => MorningTimingPrototype.ChooseDemoOccurrence(4, random));
+        Assert.That(random.Calls, Is.Zero);
+    }
+
     [Test]
     public void InvalidOccurrenceInputsAreRejected()
     {

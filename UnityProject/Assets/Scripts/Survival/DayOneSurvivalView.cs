@@ -206,9 +206,8 @@ namespace Downfall.Survival
             {
                 var occurrenceRandom = new System.Random();
                 System.Random timingRandom = threeTimingOverride == 0 ? occurrenceRandom : new FixedTestTiming(threeTimingOverride - 1);
-                var chances = new[] { 100, 30, 40, 50 };
                 var round = MorningRoundPrototype<string>.PlanRoster(ThreeTimingSurvivors,
-                    _ => threeTimingOccurrenceMode == 0 || MorningTimingPrototype.ChooseOccurrence(chances[threeTimingOccurrenceMode], occurrenceRandom),
+                    _ => MorningTimingPrototype.ChooseDemoOccurrence(threeTimingOccurrenceMode, occurrenceRandom),
                     3, timingRandom);
                 threeTimingDemo = new MorningThreeTimingDemo<string>(round, ThreeTimingSurvivors);
             }
