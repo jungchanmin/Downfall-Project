@@ -43,6 +43,42 @@ public sealed class MorningRoundPrototypeTests
     }
 
     [Test]
+    public void PreludeThroughSettlementPreservesIncidentOrderAndEarlierOutcome()
+    {
+        var round = new MorningRoundPrototype<string>();
+        var survivors = new[] { "A", "B" };
+        round.TryPlan("A", true, 3, new FixedRandom(0));
+        round.TryPlan("B", true, 3, new FixedRandom(2));
+        var demo = new MorningThreeTimingDemo<string>(round, survivors, includePrelude: true);
+        var earlierCompleted = false;
+        var visited = new System.Collections.Generic.List<string>();
+        string[] Pool(string survivor) => new[] { survivor + " event" };
+        bool Eligible(string survivor, string candidate) => survivor == "A" || earlierCompleted;
+        bool Advance() => demo.AdvanceEvents(Pool, Eligible, candidates => 0);
+
+        demo.FinishBriefing();
+        demo.StartMeals();
+        Assert.That(Advance(), Is.True);
+        visited.Add(demo.PendingSurvivor);
+        earlierCompleted = true; // Stand-in for completion; no gameplay effect is specified.
+        demo.FinishEvent();
+        Assert.That(Advance(), Is.False);
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.Meals));
+        demo.CompleteMeals();
+        Assert.That(Advance(), Is.False);
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.ActionDecision));
+        demo.ChooseAction();
+        Assert.That(Advance(), Is.True);
+        visited.Add(demo.PendingSurvivor);
+        demo.FinishEvent();
+        Assert.That(Advance(), Is.False);
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.ActionSettlement));
+        demo.SettleAction();
+        Assert.That(demo.Current, Is.EqualTo(MorningThreeTimingDemo<string>.Step.Complete));
+        Assert.That(visited, Is.EqualTo(new[] { "A", "B" }));
+    }
+
+    [Test]
     public void ThreeTimingDemoRequiresMealsActionAndSettlementInOrder()
     {
         var round = new MorningRoundPrototype<string>();
