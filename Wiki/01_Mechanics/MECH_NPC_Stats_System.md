@@ -4,7 +4,7 @@ title: NPC Survivor Stat System
 type: mechanic
 authority: CURRENT
 status: APPROVED
-version: 2.1.1
+version: 2.2.0
 
 parent:
   - SYS_Design_Pillars
@@ -36,7 +36,7 @@ keywords:
   - 욕구불만
   - 성격
 
-last_updated: 2026-12-06
+last_updated: 2026-12-11
 ---
 
 # NPC Survivor Stat System
@@ -177,6 +177,20 @@ NPC가 장기적으로 유지하고 있는 정신적 안정성과 정신적 내�
 정신력은 단기적인 감정 변화와 구분한다.
 
 정신력 임계에 따른 붕괴, 기벽 획득 등의 구체적 규칙은 관련 시스템이 소유한다.
+
+### 4.2.1 정신력의 Check Source 환산
+
+정신력을 `MECH_Check_System` §10의 State Check Source로 사용할 때는 0~100 값을 직접 넣지 않고 다음 Check Source Value로 환산한다. (Director 결정 2026-12-07)
+
+```text
+Sanity Check Source Value = 2 + Floor(정신력 / 20)
+```
+
+- 결과 범위는 2~7이다(정신력 0~19 → 2, 100 → 7).
+- Modifier(-3 ~ +3)는 이 값과 별개로 상황 보정에만 사용한다. 정신력 구간을 Modifier로 환산하지 않는다.
+- 사건별 Requirement는 승인된 Difficulty(7 / 9 / 11 / 13 / 15 / 17)에서 고른다. 이 문서는 개별 사건의 Requirement를 정하지 않는다.
+- 정신력이 0일 때 사건이나 행동이 가능한지는 이 환산이 결정하지 않는다.
+- 정신력은 원래 0~10 범위였으며 0~100으로 확장되었다. 0~10 시절 수치를 Check Source로 그대로 쓰지 않는다.
 
 ---
 

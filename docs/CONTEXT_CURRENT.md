@@ -1,6 +1,6 @@
 # Downfall — Current Context Recovery
 
-Last reviewed: 2026-12-06
+Last reviewed: 2026-12-11
 
 이 문서는 세션 복구용 현재 상태 요약이다. **Gameplay Rule의 Authoritative Owner가 아니다.** 최신 Director 지시와 `PROJECT_INDEX`가 가리키는 실제 Owner를 확인하고 충돌은 보고한다. 이 요약으로 Candidate를 승인하거나 구현 요구사항을 새로 만들지 않는다.
 
@@ -20,6 +20,8 @@ Combat System Refactor → Core Contract 정리 완료 단계 → Monster Action
 - Difficulty: Very Easy 7, Easy 9, Normal 11, Hard 13, Very Hard 15, Impossible 17. Natural Critical은 없다.
 - 불확실한 Check의 기본 성공 확률이 정확히 100% 또는 0%일 때만 Fate Override `1d100`을 굴린다. 1–2이면 각각 Failure 또는 Success로 반전하고 3–100이면 기본 결과를 유지한다. 그 밖의 확률에는 추가 Roll이 없으며 확정 상황은 Check를 생략할 수 있다.
 - 기본 Composite: `Floor(Average(required Source Values))`, Equal Weight. Opposed Formula, Weighted Composite, Universal Great Success / Failure Threshold 및 Fractional Modifier는 미확정이다.
+- 2026-12-07 Director 결정 D03: 정신력(0~100)을 Check Source로 쓸 때 `Source = 2 + Floor(정신력 / 20)`(2~7)로 환산한다. Modifier는 상황 보정용으로 유지한다. 정본은 `MECH_NPC_Stats_System` §4.2.1이다.
+- 2026-12-07 Director 결정(Event Candidate 단계, 정식 Owner는 Event System Contract 작성 시 확정): 아침 돌발 발생 확률은 생존자별 기본 30%(조정 가능한 임시 값)에 Day Type 가산(예: 고요 +0%, 전조 +20%, 멸망 +40%, 예시 수준)을 더한다. 발동 시점은 배급 전·후 2개를 균등 선택한다. 판정은 Dawn 종료 처리가 끝난 뒤 Morning 시작 전에 한다. 이 항목들은 Candidate 결정이며 Gameplay Owner 승인이 아니다.
 - 최신 Director 지시의 NPC Ability: Combat, Exploration, Dialogue, Care, Craft, Technique, Charm, Intelligence. Legacy `Search`, `Knowledge`를 Current 명칭으로 추정하지 않는다.
 
 ## Positioning / Action Runtime
