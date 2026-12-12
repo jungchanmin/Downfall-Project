@@ -126,9 +126,9 @@ namespace Downfall.Survival
             Verify(host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Noon &&
                 survival.SharedFood == (timing == 2 ? 5 : onlyA ? 4 : 3), "Noon");
             yield return null;
-            host.CompletePhase(); // Evening
-            host.CompletePhase(); // Night
-            host.CompletePhase(); // Day 2 Dawn
+            yield return Click("저녁으로  〉", "noon");
+            yield return Click("밤으로  〉", "evening");
+            yield return Click("하루 마치기  〉", "night");
             Verify(host.Cycle.CurrentDay == 2 && host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Dawn, "Day 2");
             yield return Click("아침 시작  〉");
             var history = RoomReview.PreviousMeals(survival);

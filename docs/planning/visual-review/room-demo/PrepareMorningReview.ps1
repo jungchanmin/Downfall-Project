@@ -14,6 +14,7 @@ $room=Get-Content "$PSScriptRoot/RoomReview.cs" -Raw
 $room=$room.Replace('void OnGUI()', 'public void Draw(System.Action beginMeals)').Replace('if (Button(new Rect(1660,965,210,65),"시연 종료")) Application.Quit();','if (DrawChecklist()) beginMeals();')
 if (!$room.Contains('beginMeals();') -or $room.Contains('void OnGUI()')) {throw 'Room adapter mismatch'}
 $room=$room.Replace('sealed class RoomReview','sealed partial class RoomReview')
+Copy-Item "$PSScriptRoot/RoomSupplies.cs" "$assets/Scripts/Survival/RoomSupplies.cs"
 Copy-Item "$PSScriptRoot/RoomVillage.cs" "$assets/Scripts/Survival/RoomVillage.cs"
 Copy-Item "$PSScriptRoot/RoomMorning.cs" "$assets/Scripts/Survival/RoomMorning.cs"
 Copy-Item "$PSScriptRoot/RoomCan.cs" "$assets/Scripts/Survival/RoomCan.cs"
@@ -27,7 +28,7 @@ $view=Get-Content $path -Raw
 $hook=@'
             var phase = host.Cycle.CurrentPhase;
             if (threeTimingEnabled && !host.Cycle.IsCampaignTimeEnded &&
-                (phase == DayPhase.Dawn || (phase == DayPhase.Morning && threeTimingDemo != null)))
+                (phase != DayPhase.Morning || threeTimingDemo != null))
             {
                 if (roomView == null) roomView = gameObject.AddComponent<RoomReview>();
                 roomView.enabled = false;
@@ -41,6 +42,11 @@ $hook=@'
                 }
                 roomView.DisplayStep = phase == DayPhase.Morning ? threeTimingDemo.Current : (MorningThreeTimingDemo<string>.Step?)null;
                 var day = host.Cycle.CurrentDay;
+                if (phase == DayPhase.Noon || phase == DayPhase.Evening || phase == DayPhase.Night)
+                {
+                    if (roomView.DrawLaterPhase(survival, phase, day)) host.CompletePhase();
+                    return;
+                }
                 if (phase == DayPhase.Dawn)
                 {
                     threeTimingOccurrenceMode = roomView.OccurrenceMode;
@@ -71,7 +77,7 @@ $hook=@'
                             threeTimingDemo.FinishBriefing();
                         return;
                     case MorningThreeTimingDemo<string>.Step.ActionDecision:
-                        if (roomView.MorningCard(day, "아침행동", "식사 배급 완료", "시험 행동은 생존자와 자원에 영향을 주지 않습니다.", "시험 행동 선택  〉"))
+                        if (roomView.MorningCard(day, "아침행동", "식사 배급 완료", "시험 행동은 생존자와 자원에 영향을 주지 않습니다.", "시험 행동 선택  〉", supplies: survival))
                         {
                             threeTimingDemo.ChooseAction();
                             AdvanceThreeTimingEvents();

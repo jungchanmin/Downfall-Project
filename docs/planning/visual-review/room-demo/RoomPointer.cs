@@ -144,12 +144,28 @@ namespace Downfall.Survival
             Check(survival.SharedFood == 4, "serve");
             yield return Click(1320, 860);
             Check(threeTimingDemo.Current == Step.ActionDecision, "closed");
+            yield return Click(280, 355);
+            Check(survival.SharedFood == 2 && survival.Survivors[0].PersonalFood == 2, "pack");
             yield return Click(220, 995);
             Check(threeTimingDemo.Current == Step.ActionSettlement, "action");
             yield return Click(1300, 820);
             Check(threeTimingDemo.Current == Step.Complete, "settled");
             yield return Click(1300, 820);
             Check(host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Noon, "noon");
+            yield return Click(525, 355);
+            Check(survival.Survivors[0].PersonalFood == 2, "no find before departure");
+            yield return Click(200, 355);
+            yield return Click(525, 355);
+            Check(survival.Survivors[0].IsAway && survival.Survivors[0].PersonalFood == 3 && survival.SharedFood == 2, "find");
+            ScreenCapture.CaptureScreenshot(Application.dataPath + "/../away.png");
+            yield return Click(1300, 820);
+            Check(survival.SharedFood == 2 && survival.Survivors[0].IsAway, "pending return");
+            yield return Click(300, 355);
+            yield return Click(300, 355);
+            Check(!survival.Survivors[0].IsAway && survival.Survivors[0].PersonalFood == 0 && survival.SharedFood == 5, "return once");
+            yield return Click(1300, 820);
+            yield return Click(1300, 820);
+            Check(host.Cycle.CurrentDay == 2 && host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Dawn, "next dawn");
             Debug.Log($"POINTER PASS {Screen.width}x{Screen.height} bottom={bottom}");
             Application.Quit();
         }

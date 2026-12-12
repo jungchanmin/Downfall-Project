@@ -54,7 +54,8 @@ public sealed partial class RoomReview
     }
 
     public bool MorningCard(int day, string title, string lead, string detail, string next,
-        bool kitchen = false, System.Action<int> select = null, int timing = 0, bool village = false)
+        bool kitchen = false, System.Action<int> select = null, int timing = 0, bool village = false,
+        Downfall.Survival.DayOneSurvival supplies = null, Downfall.Time.DayPhase supplyPhase = Downfall.Time.DayPhase.Morning)
     {
         var old = GUI.matrix;
         float scale = Mathf.Min(Screen.width / 1920f, Screen.height / 1080f);
@@ -64,6 +65,7 @@ public sealed partial class RoomReview
         {
             GUI.DrawTexture(new Rect(0, 0, 1920, 1080), kitchen ? kitchens[sky] : rooms[sky]);
             Panel(new Rect(0, 0, 1920, 1080), .18f);
+            if (supplies != null) DrawSupplies(supplies, supplyPhase);
             bool checklistClick = !village && DrawChecklist();
             if (village) DrawVillage();
             Panel(new Rect(785, 130, 1030, 820), .91f);
@@ -87,7 +89,7 @@ public sealed partial class RoomReview
                 else
                 {
                     Label(new Rect(835, 542, 930, 84), detail, 30);
-                    Label(new Rect(835, 655, 930, 54), "아지트    ·    " + (kitchen ? "주방" : "거실"), 27);
+                    Label(new Rect(835, 655, 930, 54), supplies != null ? "식량 이동 시연" : "아지트    ·    " + (kitchen ? "주방" : "거실"), 27);
                 }
             }
             if (!Button(new Rect(945, 774, 710, 98), next) && !checklistClick) return false;
