@@ -14,6 +14,7 @@ $room=Get-Content "$PSScriptRoot/RoomReview.cs" -Raw
 $room=$room.Replace('void OnGUI()', 'public void Draw(System.Action beginMeals)').Replace('if (Button(new Rect(1660,965,210,65),"시연 종료")) Application.Quit();','if (Button(new Rect(1660,965,210,65),"식사 시작 〉")) beginMeals();')
 if (!$room.Contains('beginMeals();') -or $room.Contains('void OnGUI()')) {throw 'Room adapter mismatch'}
 $room=$room.Replace('sealed class RoomReview','sealed partial class RoomReview')
+Copy-Item "$PSScriptRoot/RoomVillage.cs" "$assets/Scripts/Survival/RoomVillage.cs"
 Copy-Item "$PSScriptRoot/RoomMorning.cs" "$assets/Scripts/Survival/RoomMorning.cs"
 Copy-Item "$PSScriptRoot/RoomCan.cs" "$assets/Scripts/Survival/RoomCan.cs"
 Copy-Item "$PSScriptRoot/RoomMeals.cs" "$assets/Scripts/Survival/RoomMeals.cs"
@@ -65,7 +66,7 @@ $hook=@'
                 {
                     case MorningThreeTimingDemo<string>.Step.DawnBriefing:
                         if (roomView.MorningCard(day, "새벽 보고", roomView.ReviewDay + "   /   " + stock,
-                            RoomReview.PreviousMeals(survival), "아지트 살펴보기  〉"))
+                            RoomReview.PreviousMeals(survival), "아지트 살펴보기  〉", village: true))
                             threeTimingDemo.FinishBriefing();
                         return;
                     case MorningThreeTimingDemo<string>.Step.ActionDecision:

@@ -21,7 +21,7 @@ public sealed partial class RoomReview
     }
 
     public bool MorningCard(int day, string title, string lead, string detail, string next,
-        bool kitchen = false, System.Action<int> select = null, int timing = 0)
+        bool kitchen = false, System.Action<int> select = null, int timing = 0, bool village = false)
     {
         var old = GUI.matrix;
         float scale = Mathf.Min(Screen.width / 1920f, Screen.height / 1080f);
@@ -31,6 +31,7 @@ public sealed partial class RoomReview
         {
             GUI.DrawTexture(new Rect(0, 0, 1920, 1080), kitchen ? kitchens[sky] : rooms[sky]);
             Panel(new Rect(0, 0, 1920, 1080), .18f);
+            if (village) DrawVillage();
             Panel(new Rect(785, 130, 1030, 820), .91f);
             Label(new Rect(835, 189, 930, 52), $"오벵 마을     /     {day}일차", 30, true);
             Label(new Rect(835, 268, 930, 98), title, 54);
@@ -50,9 +51,11 @@ public sealed partial class RoomReview
             else
             {
                 Label(new Rect(835, 542, 930, 84), detail, 30);
-                Label(new Rect(835, 655, 930, 54), "아지트    ·    " + (kitchen ? "주방" : "거실"), 27);
+                Label(new Rect(835, 655, 930, 54), village ? SiteSummary() : "아지트    ·    " + (kitchen ? "주방" : "거실"), 27);
             }
-            return Button(new Rect(945, 774, 710, 98), next);
+            if (!Button(new Rect(945, 774, 710, 98), next)) return false;
+            selectedSite = -1;
+            return true;
         }
         finally { GUI.matrix = old; }
     }

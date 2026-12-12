@@ -4,6 +4,7 @@ using Step = Downfall.Survival.MorningThreeTimingDemo<string>.Step;
 
 public sealed partial class RoomReview
 {
+    internal string MapSelection => SiteSummary();
     internal float ScrollY => storyScroll.y;
     internal bool Kitchen => inKitchen;
     internal int Selected => selected;
@@ -96,6 +97,12 @@ namespace Downfall.Survival
             Check(threeTimingOverride == 1, "timing");
             yield return Click(1300, 820);
             Check(threeTimingDemo?.Current == Step.DawnBriefing, "briefing");
+            yield return Click(182, 755);
+            Check(roomView.MapSelection.Contains("괴물 표식"), "monster");
+            yield return Click(384, 635);
+            Check(roomView.MapSelection.Contains("교류 표식") && survival.SharedFood == 5 &&
+                threeTimingDemo.Current == Step.DawnBriefing, "contact");
+            ScreenCapture.CaptureScreenshot(Application.dataPath + "/../village.png");
             yield return Click(1300, 820);
             Check(threeTimingDemo.Current == Step.FreeInteraction, "room");
             yield return Click(410, 510);
