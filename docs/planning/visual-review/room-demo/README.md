@@ -75,3 +75,11 @@ Edit the provided single game background to peaceful early morning. Keep EXACT s
 
 Subtle ominous overcast dawn. Keep EXACT composition, framing and all furniture pixel aligned. Only change the sky through the window to darkening gray layered clouds with a thin eerie dusty salmon pink strip along horizon over the same village and trees. Slightly cooler interior shadows but preserve warm lamps. No creature. No people or text. 16:9.
 ~~~
+
+## 아침 단계 연결 시험
+
+기존 독립 시연과 별도로 #60의 386b70e를 사용한다. 해당 커밋이 로컬에 있는 저장소에서 PowerShell로 이 폴더의 PrepareMorningReview.ps1 -Repository <저장소> -Destination <새 폴더> 를 실행한다. 새 폴더의 UnityProject에만 시연용 코드를 적용한다. Unity 6000.3.28f1에서 -batchmode -nographics -quit -projectPath <새 폴더/UnityProject> -executeMethod DownfallDevelopmentBuild.BuildDayOneWindows -downfallBuildOutput <빈 출력 폴더/Downfall.exe> 로 빌드한다. 경로는 절대 경로로 지정한다. 연결부는 특정 소스 문구를 치환하므로 기준 커밋 변경 시 재검토한다.
+
+Day 1 Dawn에서 Open morning pool test로 Forced와 Before meals를 선택하고 창을 닫는다. Complete phase → Finish test briefing → 아지트 탐색 → 식사 시작 → 통조림 판정과 종료 → 배급 가능 여부를 확인한다. 세 시점 시험은 기본으로 켰다. 자유 탐색 중에는 별도 종료 버튼을 제공하지 않는다. 정식 종료 정책은 미결정이다. 화면의 세 인물과 사건 시험의 두 생존자는 연결하지 않았다. 날 유형 버튼은 풍경만 변경한다.
+
+2026-12-12 Windows 개발 빌드 성공과 Day 1 Dawn 표시 확인. 다른 창이 입력을 가려 새벽 이후 조작은 검증하지 못했다.
