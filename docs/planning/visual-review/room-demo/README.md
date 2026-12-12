@@ -26,7 +26,7 @@
 
 PrepareRoomSmoke.ps1이 PrepareRoomPointer.ps1을 호출한다. 새 자동 시험 프로젝트를 준비한 뒤 기존 BuildReview.ps1 AutomatedTest 경로를 사용한다. 일반 Playable에는 두 시험 모듈이 포함되지 않는다.
 
-AutomatedTest/Downfall.exe 실행 시 -pointer -screen-fullscreen 0 -screen-width 960 -screen-height 540 인자를 사용하고 높이 720으로도 반복한다. 회차별 -logFile을 지정해 POINTER PASS와 예외 부재를 함께 확인한다. 960×540과 960×720에서 소파 대화, 미니맵, 원문 스크롤바 끝, 판정 후 스크롤 초기화, 결과 스크롤바, 식량 지급 및 점심 진입을 통과했다. 원문 하단 위치는 두 경우 모두 954였다. 기존 네 자동 시험도 다시 통과했다. 4:3 캡처에서 위아래 파란 여백이 보여 배경색 검토가 필요하다.
+AutomatedTest/Downfall.exe 실행 시 -pointer -screen-fullscreen 0 -screen-width 960 -screen-height 540 인자를 사용하고 높이 720으로도 반복한다. 회차별 -logFile을 지정해 POINTER PASS와 예외 부재를 함께 확인한다. 960×540과 960×720에서 소파 대화, 미니맵, 원문 스크롤바 끝, 판정 후 스크롤 초기화, 결과 스크롤바, 식량 지급 및 점심 진입을 통과했다. 원문 하단 위치는 두 경우 모두 954였다. 기존 네 자동 시험도 다시 통과했다. 이후 새벽과 아침 화면에 한해 16:9 영역 밖의 파란 여백을 검정으로 수정했다. 원본 비율과 입력 좌표는 유지한다. 수정 후 높이 540, 720, 450에서 각각 -pointer로 점심 진입을 재확인했다. 960×720 위아래 19,200개와 960×450 좌우 7,950개 표본이 모두 검정이었다. 일반 Playable에서도 960×720 새벽 화면을 직접 확인했다. 점심 개발 패널은 변경하지 않았다.
 
 이 모드는 Unity 화면 변환 뒤 시험 좌표를 적용하고 GUI.Button 및 스크롤바에 MouseDown과 MouseUp을 보낸다. 화면 배치 이벤트를 복원해 점심 패널까지 검사한다. OS 휠 입력은 위 일반 실행본에서 별도로 확인했다.
 

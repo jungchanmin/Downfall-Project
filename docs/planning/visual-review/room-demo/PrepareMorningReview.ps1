@@ -27,6 +27,14 @@ $hook=@'
             {
                 if (roomView == null) roomView = gameObject.AddComponent<RoomReview>();
                 roomView.enabled = false;
+                // Cover the camera clear color behind the fitted room without changing input coordinates.
+                if (Event.current.type == EventType.Repaint && Screen.width * 9 != Screen.height * 16)
+                {
+                    var tint = GUI.color;
+                    GUI.color = Color.black;
+                    GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+                    GUI.color = tint;
+                }
                 var day = host.Cycle.CurrentDay;
                 if (phase == DayPhase.Dawn)
                 {
