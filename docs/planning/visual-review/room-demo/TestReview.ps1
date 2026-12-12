@@ -24,6 +24,10 @@ foreach ($case in $cases) {
     $log=Join-Path $logs.FullName ($case.Name+'.log')
     $height=$case.Height ?? 540
     $options="-screen-fullscreen 0 -screen-width 960 -screen-height $height -logFile `"$log`" " + $case.Flags
+    $before=@{}
+    foreach ($file in Get-ChildItem -LiteralPath $dir -Filter *.png -File) {
+        $before[$file.Name]=$file.LastWriteTimeUtc.Ticks
+    }
     $player=Start-Process -FilePath $exe -ArgumentList $options -PassThru
     if (!$player.WaitForExit($TimeoutSeconds*1000)) { throw "Still running PID $($player.Id). Inspect $log before retrying." }
     $output=Get-Content -LiteralPath $log -Raw
@@ -32,6 +36,25 @@ foreach ($case in $cases) {
         $output -match 'Exception:|SMOKE FAIL|POINTER FAIL|Assertion failed' -or
         ($case.History -and $output -notmatch ('DAY 2 전날 배급    A  '+$case.History))) {
         throw "Review failed. Inspect $log"
+    }
+    $images=New-Item -ItemType Directory -Path (Join-Path $logs.FullName $case.Name)
+    foreach ($file in Get-ChildItem -LiteralPath $dir -Filter *.png -File) {
+        if ($before[$file.Name] -eq $file.LastWriteTimeUtc.Ticks) { continue }
+        Copy-Item -LiteralPath $file.FullName -Destination $images.FullName
+    }
+    $required=if ($case.Height) { 'omen','village',"bottom-960x$height",'away' }
+        elseif ($case.Name -eq 'campaign') { 'campaign-end' }
+        else {
+            'dawn','briefing','room','action','settlement','summary','noon','evening','night'
+            if ($case.Name -in 'success','failure') { 'intro','result' }
+        }
+    foreach ($name in $required) {
+        $path=Join-Path $images.FullName "$name.png"
+        if (!(Test-Path -LiteralPath $path)) { throw "Missing fresh capture $path" }
+        $image=[System.Drawing.Image]::FromFile($path)
+        try {
+            if ($image.Width -ne 960 -or $image.Height -ne $height) { throw "Wrong size $path" }
+        } finally { $image.Dispose() }
     }
     Write-Output "PASS $($case.Name)"
 }
