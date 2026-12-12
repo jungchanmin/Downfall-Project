@@ -84,6 +84,14 @@ namespace Downfall.Survival
         {
             yield return new WaitForEndOfFrame();
             yield return null;
+            var names = new[] { "고요의 날", "전조의 날", "멸망의 날", "고요의 날" };
+            for (int i = 0; i < names.Length; i++)
+            {
+                yield return Click(1300, 578);
+                Check(roomView.OccurrenceMode == (i + 1) % 4 && roomView.ReviewDay == names[i] &&
+                    threeTimingOccurrenceMode == roomView.OccurrenceMode, "day mode " + i);
+                if (i == 1) ScreenCapture.CaptureScreenshot(Application.dataPath + "/../omen.png");
+            }
             yield return Click(1300, 680);
             Check(threeTimingOverride == 1, "timing");
             yield return Click(1300, 820);

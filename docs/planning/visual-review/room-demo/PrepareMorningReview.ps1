@@ -17,6 +17,9 @@ $room=$room.Replace('sealed class RoomReview','sealed partial class RoomReview')
 Copy-Item "$PSScriptRoot/RoomMorning.cs" "$assets/Scripts/Survival/RoomMorning.cs"
 Copy-Item "$PSScriptRoot/RoomCan.cs" "$assets/Scripts/Survival/RoomCan.cs"
 Copy-Item "$PSScriptRoot/RoomMeals.cs" "$assets/Scripts/Survival/RoomMeals.cs"
+$room=$room.Replace('if (Button(new Rect(305,40,245,66),skies[sky]+"  〉"))','if (OccurrenceMode != 0) Label(new Rect(305,40,245,66),ReviewDay,28,true);
+            else if (Button(new Rect(305,40,245,66),skies[sky]+"  〉"))')
+if (!$room.Contains('OccurrenceMode != 0')) { throw 'Day preview mismatch' }
 $room | Set-Content "$assets/Scripts/Survival/RoomReview.cs" -Encoding utf8
 $path="$assets/Scripts/Survival/DayOneSurvivalView.cs"
 $view=Get-Content $path -Raw
@@ -38,7 +41,8 @@ $hook=@'
                 var day = host.Cycle.CurrentDay;
                 if (phase == DayPhase.Dawn)
                 {
-                    if (roomView.MorningCard(day, "새벽", "아침 시연", "시험용 생존자 두 명의 사건 시점을 조정할 수 있습니다.",
+                    threeTimingOccurrenceMode = roomView.OccurrenceMode;
+                    if (roomView.MorningCard(day, "새벽", "생존자별 아침 사건 설정", "",
                         "아침 시작  〉", false, value => threeTimingOverride = value, threeTimingOverride)
                         && !dawnTransition.CompletePhase())
                         throw new System.InvalidOperationException("Morning transition failed.");
@@ -60,7 +64,7 @@ $hook=@'
                 switch (threeTimingDemo.Current)
                 {
                     case MorningThreeTimingDemo<string>.Step.DawnBriefing:
-                        if (roomView.MorningCard(day, "새벽 보고", stock,
+                        if (roomView.MorningCard(day, "새벽 보고", roomView.ReviewDay + "   /   " + stock,
                             "마을 지도와 밤사이 소식은 아직 연결되지 않았습니다.", "아지트 살펴보기  〉"))
                             threeTimingDemo.FinishBriefing();
                         return;
