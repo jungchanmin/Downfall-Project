@@ -9,6 +9,7 @@ public sealed partial class RoomReview
     internal bool Kitchen => inKitchen;
     internal int Selected => selected;
     internal bool Answered => replied;
+    internal float WalkTime => elapsed;
 }
 
 namespace Downfall.Survival
@@ -119,14 +120,26 @@ namespace Downfall.Survival
             Check(threeTimingDemo.Current == Step.FreeInteraction &&
                 roomView.MapSelection.Contains("선택하세요"), "room and map reset");
             yield return CaptureRoom("lounge");
-            yield return Click(410, 510);
-            Check(roomView.Selected == 0, "portrait");
-            yield return CaptureRoom("portrait");
-            yield return Click(1100, 810);
-            Check(roomView.Answered, "talk");
-            yield return CaptureRoom("reply");
-            yield return Click(1600, 810);
-            Check(roomView.Selected == -1, "return");
+            for (int person = 0; person < 3; ++person)
+            {
+                string suffix = person == 0 ? "" : person == 1 ? "-scarf" : "-fire";
+                float x = person == 0 ? 410 : 1450;
+                if (person == 1)
+                {
+                    // Target the current walking position without freezing the animation.
+                    float t = roomView.WalkTime;
+                    x = Mathf.Lerp(835, 1170, t < 6 ? t / 2.4f : 1 - (t - 6) / 2.4f);
+                }
+                yield return Click(x, person == 0 ? 510 : 570);
+                Check(roomView.Selected == person && !roomView.Answered, "portrait" + suffix);
+                yield return CaptureRoom("portrait" + suffix);
+                yield return Click(1100, 810);
+                Check(roomView.Selected == person && roomView.Answered, "talk" + suffix);
+                yield return CaptureRoom("reply" + suffix);
+                yield return Click(1600, 810);
+                Check(roomView.Selected == -1 && !roomView.Kitchen &&
+                    threeTimingDemo.Current == Step.FreeInteraction, "return" + suffix);
+            }
             yield return Click(1780, 105);
             Check(roomView.Kitchen, "map");
             yield return CaptureRoom("kitchen");
