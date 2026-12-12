@@ -15,7 +15,7 @@ $target=Join-Path $root $Channel
 $archive=Join-Path $root Archive
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $src=Join-Path $Project Assets/Scripts/Survival
-if (!(Test-Path "$src/RoomMorning.cs") -or (Test-Path "$src/RoomPointer.cs") -or
+if (!(Test-Path "$src/RoomMorning.cs") -or ((Test-Path "$src/RoomPointer.cs") -ne ($Channel -eq 'AutomatedTest')) -or
     ((Test-Path "$src/RoomSmoke.cs") -ne ($Channel -eq 'AutomatedTest'))) { throw 'Wrong review project' }
 foreach ($path in $stage,$target,$archive) {
     if ((Test-Path -LiteralPath $path) -and ((Get-Item -LiteralPath $path).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
@@ -35,7 +35,7 @@ if (Select-String -Path "$stage/Downfall_Data/boot.config" -Pattern 'player-conn
     throw 'Player connection or debugging is enabled'
 }
 $assembly=[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$stage/Downfall_Data/Managed/Downfall.Survival.dll"))
-if ($assembly.Contains('successCase') -ne ($Channel -eq 'AutomatedTest') -or $assembly.Contains('pendingInput')) { throw 'Unexpected player assembly' }
+if ($assembly.Contains('successCase') -ne ($Channel -eq 'AutomatedTest') -or ($assembly.Contains('pendingInput') -ne ($Channel -eq 'AutomatedTest'))) { throw 'Unexpected player assembly' }
 [IO.Directory]::CreateDirectory($archive) | Out-Null
 $backup=Join-Path $archive "$Channel-$stamp"
 if (Test-Path -LiteralPath $target) {

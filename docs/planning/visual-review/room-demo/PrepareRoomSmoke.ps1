@@ -9,7 +9,9 @@ $view.Replace('sealed class DayOneSurvivalView','sealed partial class DayOneSurv
 $file="$src/RoomReview.cs"
 $room=Get-Content $file -Raw
 $room.Replace('return GUI.Button(rect,GUIContent.none,GUIStyle.none);', @"
-return (title != "식량 1 지급" || (rect.y > 400) == Downfall.Survival.DayOneSurvivalView.secondRow)
+if (Downfall.Survival.DayOneSurvivalView.PointerMode) return GUI.Button(rect,GUIContent.none,GUIStyle.none);
+        return (title != "식량 1 지급" || (rect.y > 400) == Downfall.Survival.DayOneSurvivalView.secondRow)
             && Downfall.Survival.DayOneSurvivalView.Consume(title);
 "@) | Set-Content $file
 Copy-Item "$PSScriptRoot/RoomSmoke.cs" "$src/RoomSmoke.cs"
+& "$PSScriptRoot/PrepareRoomPointer.ps1" -Project $Project

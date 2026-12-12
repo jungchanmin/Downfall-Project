@@ -46,6 +46,11 @@ namespace Downfall.Survival
         System.Collections.IEnumerator Start()
         {
             yield return null;
+            if (PointerMode)
+            {
+                yield return RunPointer();
+                yield break;
+            }
             var args = System.Environment.GetCommandLineArgs();
             int timing = System.Array.IndexOf(args, "-postAction") >= 0 ? 3 :
                 System.Array.IndexOf(args, "-postMeals") >= 0 ? 2 : 1;
