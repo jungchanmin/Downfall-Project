@@ -13,10 +13,21 @@ foreach ($file in 'avatars','people','walk','interior','kitchen','quiet-room','q
 $room=Get-Content "$PSScriptRoot/RoomReview.cs" -Raw
 $room=$room.Replace('void OnGUI()', 'public void Draw(System.Action beginMeals)').Replace('if (Button(new Rect(1660,965,210,65),"시연 종료")) Application.Quit();','if (Button(new Rect(1660,965,210,65),"식사 시작 〉")) beginMeals();')
 if (!$room.Contains('beginMeals();') -or $room.Contains('void OnGUI()')) {throw 'Room adapter mismatch'}
+$room=$room.Replace('sealed class RoomReview','sealed partial class RoomReview')
+Copy-Item "$PSScriptRoot/RoomMeals.cs" "$assets/Scripts/Survival/RoomMeals.cs"
 $room | Set-Content "$assets/Scripts/Survival/RoomReview.cs" -Encoding utf8
 $path="$assets/Scripts/Survival/DayOneSurvivalView.cs"
 $view=Get-Content $path -Raw
 $hook=@"
+            if (host.Cycle.CurrentPhase == DayPhase.Morning && threeTimingDemo != null &&
+                threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.Meals &&
+                !showSourceText && !showPoolDemo && !showThreeTimingEvent && !showBeforeMealTest && !showAfterMealTest)
+            {
+                if (roomView == null) roomView = gameObject.AddComponent<RoomReview>();
+                roomView.enabled = false;
+                roomView.DrawMeals(survival, RequestThreeTimingEnd);
+                return;
+            }
             if (host.Cycle.CurrentPhase == DayPhase.Morning && threeTimingDemo != null &&
                 threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.FreeInteraction &&
                 !showSourceText && !showPoolDemo && !showThreeTimingEvent)
