@@ -1,9 +1,12 @@
 param([Parameter(Mandatory)][string]$Repository,[Parameter(Mandatory)][string]$Destination)
 $ErrorActionPreference='Stop'
 # Export only the tested survival snapshot to a new folder.
+$revision='386b70ec126587a4bd13438c254471983f673c78'
+git -C $Repository cat-file -e "$revision^{commit}"
+if ($LASTEXITCODE) { throw "Missing #60 snapshot. Fetch $revision from the project repository first." }
 $root=New-Item -ItemType Directory -Path $Destination
-git -C $Repository archive --format=zip "--output=$root/source.zip" 386b70ec126587a4bd13438c254471983f673c78 UnityProject
-if ($LASTEXITCODE) { throw 'Fetch the #60 commit before preparing this review.' }
+git -C $Repository archive --format=zip "--output=$root/source.zip" $revision UnityProject
+if ($LASTEXITCODE) { throw 'Could not export the Unity project.' }
 Expand-Archive "$root/source.zip" $root.FullName
 $assets="$root/UnityProject/Assets"
 $stream=New-Item -ItemType Directory "$assets/StreamingAssets"

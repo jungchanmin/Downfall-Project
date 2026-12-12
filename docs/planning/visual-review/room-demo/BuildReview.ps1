@@ -8,7 +8,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$root=(Resolve-Path -LiteralPath $Builds).Path
+$root=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Builds)
 if ((Split-Path $root -Leaf) -ne 'Builds') { throw 'Expected Builds directory' }
 $stage=Join-Path $root ".stage-$Channel"
 $target=Join-Path $root $Channel
@@ -17,12 +17,13 @@ $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $src=Join-Path $Project Assets/Scripts/Survival
 if (!(Test-Path "$src/RoomMorning.cs") -or ((Test-Path "$src/RoomPointer.cs") -ne ($Channel -eq 'AutomatedTest')) -or
     ((Test-Path "$src/RoomSmoke.cs") -ne ($Channel -eq 'AutomatedTest'))) { throw 'Wrong review project' }
-foreach ($path in $stage,$target,$archive) {
+foreach ($path in $root,$stage,$target,$archive) {
     if ((Test-Path -LiteralPath $path) -and ((Get-Item -LiteralPath $path).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
         throw "Refusing linked folder $path"
     }
 }
 if (!$InstallStaged) {
+    [IO.Directory]::CreateDirectory($root) | Out-Null
     if (Test-Path -LiteralPath $stage) { throw "Inspect existing stage $stage" }
     $log=Join-Path $root "$Channel-$stamp.log"
     & $Unity -batchmode -nographics -quit -projectPath $Project -executeMethod DownfallDevelopmentBuild.BuildDayOneWindows -downfallBuildOutput "$stage/Downfall.exe" -logFile $log | Out-Null

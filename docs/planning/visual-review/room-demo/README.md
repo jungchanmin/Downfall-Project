@@ -4,13 +4,25 @@
 
 일반 시연은 Builds/Playable/Downfall.exe, 자동 시험은 Builds/AutomatedTest/Downfall.exe를 사용한다. 기존 실행본을 종료한 뒤 이 폴더에서 PowerShell 7로 실행한다. 아래 경로 변수는 절대 경로로 지정한다. 최초 준비 시 두 프로젝트에 각각 별개의 새 폴더를 사용한다.
 
+PR #62와 별도로 PR #60의 386b70ec126587a4bd13438c254471983f673c78 커밋이 필요하다. 이 프로젝트의 origin에서 해당 커밋을 확보한다. 준비 스크립트는 로컬에 해당 커밋이 없는 경우 새 폴더를 만들기 전에 중단한다. Unity 버전은 6000.3.28f1이다.
+
 ~~~powershell
+$repo = git rev-parse --show-toplevel
+$play = Join-Path $env:TEMP ("df-play-" + [guid]::NewGuid())
+$test = Join-Path $env:TEMP ("df-test-" + [guid]::NewGuid())
+git -C $repo cat-file -e '386b70ec126587a4bd13438c254471983f673c78^{commit}'
+if ($LASTEXITCODE) { git -C $repo fetch origin refs/pull/60/head }
 ./PrepareMorningReview.ps1 -Repository $repo -Destination $play
 ./PrepareMorningReview.ps1 -Repository $repo -Destination $test
 ./PrepareRoomSmoke.ps1 -Project "$test/UnityProject"
 ./BuildReview.ps1 -Channel Playable -Builds "$repo/Builds" -Project "$play/UnityProject"
 ./BuildReview.ps1 -Channel AutomatedTest -Builds "$repo/Builds" -Project "$test/UnityProject"
+./TestReview.ps1 -Builds "$repo/Builds"
 ~~~
+
+TestReview.ps1은 고정 AutomatedTest를 창 모드로 순차 실행한다. Builds/Review-실행시각에 각 경로의 로그를 따로 기록한다. 성공·실패, 무배급, 행동 후 사건, A만 지급, 25일, 좌표 입력 3개 해상도까지 PASS 9개를 확인한다. 종료 코드와 성공 문구, 예외, 이튿날 배급 이력을 검사한다. 화면 캡처는 실행 폴더에서 덮어쓸 수 있다. 시간 초과 시에는 표시된 PID와 해당 로그를 확인하고 실행 중인 시험을 중복 실행하지 않는다.
+
+2026-12-13 새 복사본 입력 비교에서 일반 71개, 자동 시험 73개 파일의 SHA-256이 기존 프로젝트와 일치했다. 비교 범위는 Assets 아래 cs, png, asmdef, unity, txt다. 캐시가 있는 일반 프로젝트로 새 Builds 폴더 설치를 확인했고 기존 자동 시험본에서 9개 경로를 통과했다. 별도 PC의 Unity 설치와 라이선스까지 검증한 결과는 아니다.
 
 동일한 소스 재빌드는 해당 BuildReview 명령만 반복한다. 시연 소스 변경 시 새 복사본을 준비한다. Playable은 직접 조작용이고 AutomatedTest는 실행 후 자동 종료한다. 두 채널 모두 BuildOptions.None을 사용한다. 기존 자동 시험용 코드는 시연본에 넣지 않는다. 자동 시험을 구분하는 successCase 속성명 변경 시 빌드 검사도 갱신한다.
 
