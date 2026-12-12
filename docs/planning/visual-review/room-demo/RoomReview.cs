@@ -3,12 +3,16 @@ using System.IO;
 
 public sealed class RoomReview : MonoBehaviour
 {
-    Texture2D room, people, emptyRoom;
+    Texture2D room, people, avatars;
     Font font;
     int selected = -1;
     bool replied;
     readonly Rect[] seats = {
-        new Rect(190,350,300,320), new Rect(785,360,260,425), new Rect(1340,420,230,340)
+        new Rect(290,373,236,287), new Rect(775,383,265,396), new Rect(1340,422,230,337)
+    };
+    // Bounds in the top-origin SD sheet, including padding around each pose.
+    readonly Rect[] crops = {
+        new Rect(158,172,440,535), new Rect(852,5,480,717), new Rect(1590,104,417,611)
     };
     readonly string[] names = { "책을 읽는 생존자", "붉은 목도리의 생존자", "벽난로 옆 생존자" };
     readonly string[] hello = { "잠깐 앉을래요? 이쪽 자리가 따뜻해요.", "좋은 아침. 커피 좀 마실래요?", "불이 좀 살아났어요. 이제 살 것 같네." };
@@ -24,8 +28,8 @@ public sealed class RoomReview : MonoBehaviour
 
     void Awake()
     {
-        emptyRoom = Load("living-room-background-study.png");
-        room = Load("room.png");
+        avatars = Load("avatars.png");
+        room = Load("interior.png");
         people = Load("people.png");
         font = Font.CreateDynamicFontFromOSFont("Malgun Gothic",32);
     }
@@ -59,7 +63,7 @@ public sealed class RoomReview : MonoBehaviour
         GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width-1920*scale)/2,(Screen.height-1080*scale)/2,0),
             Quaternion.identity,Vector3.one*scale);
         Rect screen = new Rect(0,0,1920,1080);
-        GUI.DrawTexture(screen,selected < 0 ? room : emptyRoom);
+        GUI.DrawTexture(screen,room);
         if (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
         {
             selected = -1;
@@ -72,6 +76,9 @@ public sealed class RoomReview : MonoBehaviour
             for (int i=0;i<seats.Length;i++)
             {
                 Rect area = seats[i];
+                Rect crop = crops[i];
+                GUI.DrawTextureWithTexCoords(area,avatars,new Rect(crop.x/avatars.width,
+                    1-crop.yMax/avatars.height,crop.width/avatars.width,crop.height/avatars.height));
                 if (area.Contains(Event.current.mousePosition))
                 {
                     ButtonLabel(area,names[i]);
@@ -88,14 +95,14 @@ public sealed class RoomReview : MonoBehaviour
         else
         {
             Panel(screen,.48f);
-            float width=people.width*1020f/(3*people.height);
-            GUI.DrawTextureWithTexCoords(new Rect(430-width/2,60,width,1020),people,
+            float width=people.width*820f/(3*people.height);
+            GUI.DrawTextureWithTexCoords(new Rect(410-width/2,260,width,820),people,
                 new Rect(selected/3f,0,1f/3,1));
-            Panel(new Rect(740,420,1120,530),.94f);
-            Label(new Rect(780,465,1040,70),names[selected],33,true);
-            Label(new Rect(780,575,1040,110),replied ? answer[selected] : hello[selected],34);
-            if (!replied && Button(new Rect(825,770,445,90),"오늘 기분은 어때요?")) replied=true;
-            if (Button(new Rect(1325,770,445,90),"거실로 돌아가기")) selected=-1;
+            Panel(new Rect(835,420,1040,530),.94f);
+            Label(new Rect(855,465,1000,70),names[selected],33,true);
+            Label(new Rect(855,575,1000,110),replied ? answer[selected] : hello[selected],34);
+            if (!replied && Button(new Rect(890,770,415,90),"오늘 기분은 어때요?")) replied=true;
+            if (Button(new Rect(1390,770,415,90),"거실로 돌아가기")) selected=-1;
         }
         GUI.matrix=old;
     }
