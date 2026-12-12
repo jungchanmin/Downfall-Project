@@ -8,11 +8,11 @@
 - 안부를 물으면 답변이 바뀌고 거실로 돌아오거나 Esc를 누르면 다시 세 사람을 선택할 수 있는가? 같은 사람을 다시 만나면 첫 문장부터 시작하는가?
 - 창 크기를 바꿔도 초상화와 글자가 겹치지 않고 인물 위치에 선택 영역이 맞는가?
 
-탐색은 공통 거실에 세 인물을 각각 그린다. 걷기와 가구 상호작용은 정지 포즈다. 대화는 같은 거실에서 SD 인물을 숨기고 배경을 어둡게 하고 투명 초상화의 해당 구역을 표시한다.  대사는 임시이며 진행 상태를 바꾸지 않는다. 미니맵, 방 이동, 실제 아침 단계 연결은 이 시험에 포함되지 않는다.
+탐색은 공통 거실에 세 인물을 각각 그린다. 걷기와 가구 상호작용은 정지 포즈다. 대화는 같은 거실에서 SD 인물을 숨기고 배경을 어둡게 하고 투명 초상화의 해당 구역을 표시한다.  대사는 임시이며 진행 상태를 바꾸지 않는다. 두 방의 연결만 시연하며 실제 아침 단계와는 분리되어 있다.
 
 ## 재현
 
-Unity 6000.3.28f1과 Windows 맑은 고딕을 사용한다. 별도 복사한 UnityProject에서만 실행한다. 빌드 도구가 복사본의 제품명, 화면 설정과 Assets/RoomReview.unity를 변경한다. RoomReview.cs를 Assets에, BuildRoomReview.cs를 Assets/Editor에 복사한다. interior.png, avatars.png, people.png를 원래 파일명으로 Assets/StreamingAssets에 복사한다. Unity의 -batchmode -nographics -quit -projectPath <복사본> -executeMethod BuildRoomReview.Build 로 실행하면 프로젝트 상위 Player 폴더에 빌드된다.
+Unity 6000.3.28f1과 Windows 맑은 고딕을 사용한다. 별도 복사한 UnityProject에서만 실행한다. 빌드 도구가 복사본의 제품명, 화면 설정과 Assets/RoomReview.unity를 변경한다. RoomReview.cs를 Assets에, BuildRoomReview.cs를 Assets/Editor에 복사한다. interior.png, kitchen.png, avatars.png, people.png를 원래 파일명으로 Assets/StreamingAssets에 복사한다. Unity의 -batchmode -nographics -quit -projectPath <복사본> -executeMethod BuildRoomReview.Build 로 실행하면 프로젝트 상위 Player 폴더에 빌드된다.
 
 ## 생성 기록
 
@@ -35,4 +35,15 @@ room.png를 입력으로 사용해 배경과 SD 시트를 각각 생성한 문�
 Remove only the three people, their books held in hands, and their shadows from this exact wide landscape game room. Fill in sofa seat, floor rug and hearth. Preserve all furniture, architecture, red sky, distant silhouette, window, camera, lighting and 16:9 composition unchanged. Empty room, no people, no UI.
 
 Isolate the same three full body SD characters in their EXACT poses, clothing, hair, proportions and lighting onto a transparent wide 3:1 sprite sheet, no environment or furniture, no text. Three equal square columns with generous transparent gutters. Center each within its own column at x 16.7%, 50%, 83.3%, feet near bottom. Left blonde glasses woman sitting crosslegged reading book (keep book, no couch), center teal bob woman red scarf walking right black boots, right brown hair man shearling jacket crouching facing right (no fireplace). Whole bodies visible, equal head sizes, tallest walking figure fills height. Crisp anime ink.
+~~~
+
+
+## 두 방 이동 검증
+
+2026-12-12 Windows 1280×720에서 거실 오른쪽 문 → [주방](kitchen.png) → 냉장고와 식탁 관찰 → 우측 상단 평면도의 거실 선택 → 붉은 목도리 생존자 대화까지 직접 확인했다. 방에 따라 금색 표시와 위치 점이 바뀐다. 주방 왼쪽 문과 평면도의 주방 칸도 이동을 지원하나 해당 방향은 이번에 직접 클릭하지 않았다. 관찰 문구는 임시이며 재고와 배급에 영향이 없다.
+
+주방 생성 입력은 interior.png 한 장과 아래 문구다.
+
+~~~text
+Illustrate the adjoining EMPTY KITCHEN in the same house as this game living room. Full bleed 16:9 single eye level first person interior, matching detailed ink anime illustration, exact same warm honey light and eerie muted red rainy morning sky through a window showing rooftops pines and powerlines. On FAR LEFT EDGE same dark green door with brass handle, fully visible. Fridge with magnets left, kitchen sink beneath central window, wood cabinets, kettle on stove on right, breakfast table with steaming coffee and toast at right foreground, amber pendant light. Clear open tiled floor in center. Inviting modest modern Korean rural home. No people, no lettering, no UI, no horror props, no sofa, no TV.
 ~~~

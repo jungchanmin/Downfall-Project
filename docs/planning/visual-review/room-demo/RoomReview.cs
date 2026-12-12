@@ -30,6 +30,7 @@ public sealed class RoomReview : MonoBehaviour
     {
         avatars = Load("avatars.png");
         room = Load("interior.png");
+        kitchen = Load("kitchen.png");
         people = Load("people.png");
         font = Font.CreateDynamicFontFromOSFont("Malgun Gothic",32);
     }
@@ -56,6 +57,46 @@ public sealed class RoomReview : MonoBehaviour
         return GUI.Button(rect,GUIContent.none,GUIStyle.none);
     }
 
+    Texture2D kitchen;
+    bool inKitchen;
+    string observation;
+
+    void Navigate()
+    {
+        Panel(new Rect(1510,32,370,150),.85f);
+        for (int i=0;i<2;i++)
+        {
+            bool current = (i==1)==inKitchen;
+            var tile = new Rect(1530+i*165,50,165,114);
+            GUI.color = current ? new Color(1,.76f,.37f) : Color.gray;
+            GUI.DrawTexture(tile,Texture2D.whiteTexture);
+            GUI.color=Color.white;
+            Panel(new Rect(tile.x+3,53,159,108),current ? .67f : .96f);
+            Label(tile,i==0 ? "거실" : "주방",26,current);
+            if (current) Label(new Rect(tile.x,121,165,36),"●",17,true);
+            if (GUI.Button(tile,GUIContent.none,GUIStyle.none) && !current)
+                ChangeRoom();
+        }
+        Panel(new Rect(1691,90,8,34),1f);
+        var door=new Rect(inKitchen ? 0 : 1775,200,145,590);
+        var caption=new Rect(door.x,365,145,60);
+        Panel(caption,.82f);
+        Label(caption,inKitchen ? "〈 거실" : "주방 〉",27,true);
+        if (GUI.Button(door,GUIContent.none,GUIStyle.none)) ChangeRoom();
+    }
+
+    void ChangeRoom()
+    {
+        inKitchen=!inKitchen;
+        observation=null;
+    }
+
+    void Inspect(Rect area,string title,string message)
+    {
+        if (area.Contains(Event.current.mousePosition)) ButtonLabel(area,title);
+        if (GUI.Button(area,GUIContent.none,GUIStyle.none)) observation=message;
+    }
+
     void OnGUI()
     {
         var old = GUI.matrix;
@@ -63,16 +104,23 @@ public sealed class RoomReview : MonoBehaviour
         GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width-1920*scale)/2,(Screen.height-1080*scale)/2,0),
             Quaternion.identity,Vector3.one*scale);
         Rect screen = new Rect(0,0,1920,1080);
-        GUI.DrawTexture(screen,room);
+        GUI.DrawTexture(screen,inKitchen ? kitchen : room);
         if (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
         {
             selected = -1;
+            observation=null;
             Event.current.Use();
         }
         if (selected < 0)
         {
             Panel(new Rect(42,40,246,66),.8f);
-            Label(new Rect(42,40,246,66),"아침   /   거실",30,true);
+            Label(new Rect(42,40,246,66),inKitchen ? "아침   /   주방" : "아침   /   거실",30,true);
+            if (inKitchen)
+            {
+                Inspect(new Rect(260,245,170,560),"냉장고","냉장고 문에 작은 풍경 사진이 붙어 있다.");
+                Inspect(new Rect(1400,715,365,230),"식탁","커피잔 위로 아직 김이 피어오른다.");
+            }
+            else
             for (int i=0;i<seats.Length;i++)
             {
                 Rect area = seats[i];
@@ -89,7 +137,9 @@ public sealed class RoomReview : MonoBehaviour
                     replied=false;
                 }
             }
-            Label(new Rect(400,960,1120,70),"생존자를 선택해 말을 걸어 보세요",31);
+            Panel(new Rect(420,957,1080,76),.70f);
+            Label(new Rect(420,957,1080,76), inKitchen ? observation ?? "냉장고나 식탁을 살펴보세요" : "생존자를 선택해 말을 걸어 보세요",31);
+            Navigate();
             if (Button(new Rect(1660,965,210,65),"시연 종료")) Application.Quit();
         }
         else
