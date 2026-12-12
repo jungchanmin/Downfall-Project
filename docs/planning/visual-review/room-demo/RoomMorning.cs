@@ -1,3 +1,4 @@
+using Step = Downfall.Survival.MorningThreeTimingDemo<string>.Step;
 using UnityEngine;
 
 public sealed partial class RoomReview
@@ -10,6 +11,38 @@ public sealed partial class RoomReview
     string OccurrenceTitle => OccurrenceMode == 0
         ? "사건 발생   /   강제 시험   〉"
         : $"사건 발생   /   {ReviewDay}   {20 + OccurrenceMode * 10}%   〉";
+
+    // Snapshot of the host step for this GUI pass. Never advances the simulation.
+    internal Step? DisplayStep { private get; set; }
+
+    bool DrawChecklist()
+    {
+        if (!DisplayStep.HasValue || DisplayStep == Step.DawnBriefing) return false;
+        var step = DisplayStep.Value;
+        string meal = step switch {
+            Step.FreeInteraction => "시작",
+            Step.BeforeMealsEvents => "사건 확인",
+            Step.Meals => "배급 중",
+            _ => "완료"
+        };
+        string action = step switch {
+            Step.ActionDecision => "선택",
+            Step.AfterActionEvents => "사건 확인",
+            Step.ActionSettlement => "결산",
+            Step.Complete => "완료",
+            _ => "대기"
+        };
+        Panel(new Rect(38, 834, 360, 206), .91f);
+        Label(new Rect(53, 842, 330, 44), "아침 할 일", 25, true);
+        var first = new Rect(52, 892, 332, 65);
+        var second = new Rect(52, 963, 332, 65);
+        bool clicked = false;
+        if (step == Step.FreeInteraction) clicked = Button(first, "식사 시작 〉");
+        else Label(first, "식사    ·    " + meal, 29, meal != "완료");
+        if (step == Step.ActionDecision) clicked = Button(second, "아침행동 선택 〉");
+        else Label(second, "아침행동    ·    " + action, 29, action != "대기" && action != "완료");
+        return clicked;
+    }
 
     static string MealStatus(bool? received) =>
         received.HasValue ? (received.Value ? "지급" : "미지급") : "기록 없음";
@@ -31,6 +64,7 @@ public sealed partial class RoomReview
         {
             GUI.DrawTexture(new Rect(0, 0, 1920, 1080), kitchen ? kitchens[sky] : rooms[sky]);
             Panel(new Rect(0, 0, 1920, 1080), .18f);
+            bool checklistClick = !village && DrawChecklist();
             if (village) DrawVillage();
             Panel(new Rect(785, 130, 1030, 820), .91f);
             if (village) DrawBriefing(day, lead, detail);
@@ -56,7 +90,7 @@ public sealed partial class RoomReview
                     Label(new Rect(835, 655, 930, 54), "아지트    ·    " + (kitchen ? "주방" : "거실"), 27);
                 }
             }
-            if (!Button(new Rect(945, 774, 710, 98), next)) return false;
+            if (!Button(new Rect(945, 774, 710, 98), next) && !checklistClick) return false;
             selectedSite = -1;
             return true;
         }

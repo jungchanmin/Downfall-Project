@@ -11,7 +11,7 @@ foreach ($file in 'avatars','people','walk','interior','kitchen','quiet-room','q
     Copy-Item "$PSScriptRoot/$file.png" $stream.FullName
 }
 $room=Get-Content "$PSScriptRoot/RoomReview.cs" -Raw
-$room=$room.Replace('void OnGUI()', 'public void Draw(System.Action beginMeals)').Replace('if (Button(new Rect(1660,965,210,65),"시연 종료")) Application.Quit();','if (Button(new Rect(1660,965,210,65),"식사 시작 〉")) beginMeals();')
+$room=$room.Replace('void OnGUI()', 'public void Draw(System.Action beginMeals)').Replace('if (Button(new Rect(1660,965,210,65),"시연 종료")) Application.Quit();','if (DrawChecklist()) beginMeals();')
 if (!$room.Contains('beginMeals();') -or $room.Contains('void OnGUI()')) {throw 'Room adapter mismatch'}
 $room=$room.Replace('sealed class RoomReview','sealed partial class RoomReview')
 Copy-Item "$PSScriptRoot/RoomVillage.cs" "$assets/Scripts/Survival/RoomVillage.cs"
@@ -39,6 +39,7 @@ $hook=@'
                     GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
                     GUI.color = tint;
                 }
+                roomView.DisplayStep = phase == DayPhase.Morning ? threeTimingDemo.Current : (MorningThreeTimingDemo<string>.Step?)null;
                 var day = host.Cycle.CurrentDay;
                 if (phase == DayPhase.Dawn)
                 {

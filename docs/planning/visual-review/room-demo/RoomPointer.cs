@@ -119,7 +119,9 @@ namespace Downfall.Survival
             Check(roomView.Selected == -1, "return");
             yield return Click(1780, 105);
             Check(roomView.Kitchen, "map");
-            yield return Click(1760, 995);
+            yield return Click(220, 995);
+            Check(threeTimingDemo.Current == Step.FreeInteraction && roomView.Kitchen, "action locked");
+            yield return Click(220, 925);
             Check(showThreeTimingEvent && unifiedCan.Result == null, "intro");
             yield return Click(250, 500);
             Check(roomView.ScrollY == 0, "outside");
@@ -142,7 +144,7 @@ namespace Downfall.Survival
             Check(survival.SharedFood == 4, "serve");
             yield return Click(1320, 860);
             Check(threeTimingDemo.Current == Step.ActionDecision, "closed");
-            yield return Click(1300, 820);
+            yield return Click(220, 995);
             Check(threeTimingDemo.Current == Step.ActionSettlement, "action");
             yield return Click(1300, 820);
             Check(threeTimingDemo.Current == Step.Complete, "settled");

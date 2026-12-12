@@ -15,6 +15,7 @@ public sealed partial class RoomReview
         try
         {
             GUI.DrawTexture(new Rect(0, 0, 1920, 1080), kitchens[sky]);
+            DrawChecklist();
             Panel(new Rect(820, 110, 1000, 860), .91f);
             Label(new Rect(880, 160, 330, 70), "아침  /  식사 배급", 38, true);
             Label(new Rect(1380, 160, 370, 70), $"보유 식량   {game.SharedFood}", 34);

@@ -13,6 +13,7 @@ public sealed partial class RoomReview
         try
         {
             GUI.DrawTexture(new Rect(0, 0, 1920, 1080), kitchens[sky]);
+            DrawChecklist();
             Panel(new Rect(555, 52, 1270, 975), .94f);
             Label(new Rect(615, 84, 1150, 70), "품속의 통조림", 45, true);
             Label(new Rect(615, 160, 1150, 60), outcome ?? "레이첼   /   배급 전", 30);
