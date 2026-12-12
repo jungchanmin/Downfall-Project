@@ -1,6 +1,24 @@
 # 거실에서 대화하기 · 2026-12-12 REVIEW
 
-## 최신 통합 시연 RoomFlow-1212
+## Windows 고정 실행 경로 · 2026-12-12
+
+일반 시연은 Builds/Playable/Downfall.exe, 자동 시험은 Builds/AutomatedTest/Downfall.exe를 사용한다. 기존 실행본을 종료한 뒤 이 폴더에서 PowerShell 7로 실행한다. 아래 경로 변수는 절대 경로로 지정한다. 최초 준비 시 두 프로젝트에 각각 별개의 새 폴더를 사용한다.
+
+~~~powershell
+./PrepareMorningReview.ps1 -Repository $repo -Destination $play
+./PrepareMorningReview.ps1 -Repository $repo -Destination $test
+./PrepareRoomSmoke.ps1 -Project "$test/UnityProject"
+./BuildReview.ps1 -Channel Playable -Builds "$repo/Builds" -Project "$play/UnityProject"
+./BuildReview.ps1 -Channel AutomatedTest -Builds "$repo/Builds" -Project "$test/UnityProject"
+~~~
+
+동일한 소스 재빌드는 해당 BuildReview 명령만 반복한다. 시연 소스 변경 시 새 복사본을 준비한다. Playable은 직접 조작용이고 AutomatedTest는 실행 후 자동 종료한다. 두 채널 모두 BuildOptions.None을 사용한다. 기존 자동 시험용 코드는 시연본에 넣지 않는다. 자동 시험을 구분하는 successCase 속성명 변경 시 빌드 검사도 갱신한다.
+
+빌드에 실패하면 .stage-채널 폴더와 로그를 먼저 확인한다. 성공한 준비 폴더를 수동 설치할 때만 -InstallStaged를 사용한다. 기존 버전은 Archive에 ZIP과 복구용 폴더로 보관하므로 장기 사용 시 디스크 점검이 필요하다. 방화벽 예외는 추가하지 않는다.
+
+최초 실행 및 동일 경로 재빌드 뒤 실행에서 방화벽 창이 관찰되지 않았다. 두 번 모두 실행 약 5초 후 해당 프로세스의 TCP 및 UDP 항목이 없었다. 재실행 후 아침 시작 클릭으로 새벽 보고까지 확인했다. 네트워크를 물리적으로 끊는 시험은 하지 않았다. 자동 시험도 네 경로 모두 통과했다.
+
+## 통합 시연 RoomFlow-1212 진행 방법
 
 아래의 PrepareMorningReview.ps1로 새 Unity 프로젝트를 만들고 일반 빌드를 먼저 생성한다. 이전 RoomCan과 RoomMeals의 진입 방법은 당시 빌드에만 적용된다. 현재 새벽 시작 화면의 사건 시점을 누르면 무작위 → 배급 전 → 배급 후 → 아침행동 후 순으로 바뀐다. 시점은 시험용이며 발생 여부는 강제 설정이다. 배급 전을 선택하면 첫날 통조림을 확인할 수 있다.
 

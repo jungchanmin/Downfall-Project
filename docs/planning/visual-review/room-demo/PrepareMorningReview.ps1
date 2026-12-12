@@ -122,3 +122,9 @@ $hook=@'
 $view=$view.Replace('private bool threeTimingEnabled;', "private RoomReview roomView;`n        private bool threeTimingEnabled = true;").Replace('            var previousMatrix = GUI.matrix;', $hook)
 if (!$view.Contains('roomView.Draw(') -or !$view.Contains('private RoomReview roomView;')) { throw 'Survival adapter mismatch' }
 $view | Set-Content $path -Encoding utf8
+
+# Only modify the exported project. No development player, remote profiler or debugger.
+$builder="$assets/Editor/DownfallDevelopmentBuild.cs"
+$code=Get-Content $builder -Raw
+if (!$code.Contains('options = BuildOptions.Development')) { throw 'Review build options changed' }
+$code.Replace('options = BuildOptions.Development','options = BuildOptions.None').Replace('Windows development build succeeded','Windows review build succeeded') | Set-Content $builder
