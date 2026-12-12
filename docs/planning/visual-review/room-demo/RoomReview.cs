@@ -30,6 +30,7 @@ public sealed class RoomReview : MonoBehaviour
     {
         avatars = Load("avatars.png");
         room = Load("interior.png");
+        walk = Load("walk.png");
         kitchen = Load("kitchen.png");
         people = Load("people.png");
         font = Font.CreateDynamicFontFromOSFont("Malgun Gothic",32);
@@ -61,6 +62,29 @@ public sealed class RoomReview : MonoBehaviour
     bool inKitchen;
     string observation;
 
+    Texture2D walk;
+    float elapsed;
+    bool hovering;
+
+    void Update()
+    {
+        if (!inKitchen && selected < 0 && !hovering)
+            elapsed = (elapsed + UnityEngine.Time.deltaTime) % 12f;
+    }
+
+    Rect Walker()
+    {
+        bool left = elapsed >= 6;
+        float phase = elapsed % 6f;
+        float progress = Mathf.Clamp01(phase / 2.4f);
+        float center = Mathf.Lerp(835,1170,left ? 1-progress : progress);
+        int frame = phase < 2.4f ? (int)(phase * 5) % 4 : (phase > 3.3f && phase < 4.7f ? 5 : 4);
+        float u = (frame % 3 + (left ? 1 : 0)) / 3f;
+        GUI.DrawTextureWithTexCoords(new Rect(center-220,389,440,440),walk,
+            new Rect(u,frame < 3 ? .5f : 0,left ? -1f/3 : 1f/3,.5f));
+        return new Rect(center-124,393,248,385);
+    }
+
     void Navigate()
     {
         Panel(new Rect(1510,32,370,150),.85f);
@@ -87,6 +111,7 @@ public sealed class RoomReview : MonoBehaviour
 
     void ChangeRoom()
     {
+        hovering=false;
         inKitchen=!inKitchen;
         observation=null;
     }
@@ -121,20 +146,30 @@ public sealed class RoomReview : MonoBehaviour
                 Inspect(new Rect(1400,715,365,230),"식탁","커피잔 위로 아직 김이 피어오른다.");
             }
             else
-            for (int i=0;i<seats.Length;i++)
             {
-                Rect area = seats[i];
-                Rect crop = crops[i];
-                GUI.DrawTextureWithTexCoords(area,avatars,new Rect(crop.x/avatars.width,
-                    1-crop.yMax/avatars.height,crop.width/avatars.width,crop.height/avatars.height));
-                if (area.Contains(Event.current.mousePosition))
+                for (int i=0;i<seats.Length;i++)
                 {
-                    ButtonLabel(area,names[i]);
-                }
-                if (GUI.Button(area,GUIContent.none,GUIStyle.none))
-                {
-                    selected=i;
-                    replied=false;
+                    Rect area = seats[i];
+                    if (i==1)
+                    {
+                        area=Walker();
+                        hovering=area.Contains(Event.current.mousePosition);
+                    }
+                    else
+                    {
+                        Rect crop = crops[i];
+                        GUI.DrawTextureWithTexCoords(area,avatars,new Rect(crop.x/avatars.width,
+                            1-crop.yMax/avatars.height,crop.width/avatars.width,crop.height/avatars.height));
+                    }
+                    if (area.Contains(Event.current.mousePosition))
+                    {
+                        ButtonLabel(area,names[i]);
+                    }
+                    if (GUI.Button(area,GUIContent.none,GUIStyle.none))
+                    {
+                        selected=i;
+                        replied=false;
+                    }
                 }
             }
             Panel(new Rect(420,957,1080,76),.70f);

@@ -8,11 +8,11 @@
 - 안부를 물으면 답변이 바뀌고 거실로 돌아오거나 Esc를 누르면 다시 세 사람을 선택할 수 있는가? 같은 사람을 다시 만나면 첫 문장부터 시작하는가?
 - 창 크기를 바꿔도 초상화와 글자가 겹치지 않고 인물 위치에 선택 영역이 맞는가?
 
-탐색은 공통 거실에 세 인물을 각각 그린다. 걷기와 가구 상호작용은 정지 포즈다. 대화는 같은 거실에서 SD 인물을 숨기고 배경을 어둡게 하고 투명 초상화의 해당 구역을 표시한다.  대사는 임시이며 진행 상태를 바꾸지 않는다. 두 방의 연결만 시연하며 실제 아침 단계와는 분리되어 있다.
+탐색은 공통 거실에 세 인물을 각각 그린다. 붉은 목도리 인물만 이동하며 소파와 벽난로 인물은 정지 포즈다. 대화는 같은 거실에서 SD 인물을 숨기고 배경을 어둡게 하고 투명 초상화의 해당 구역을 표시한다.  대사는 임시이며 진행 상태를 바꾸지 않는다. 두 방의 연결만 시연하며 실제 아침 단계와는 분리되어 있다.
 
 ## 재현
 
-Unity 6000.3.28f1과 Windows 맑은 고딕을 사용한다. 별도 복사한 UnityProject에서만 실행한다. 빌드 도구가 복사본의 제품명, 화면 설정과 Assets/RoomReview.unity를 변경한다. RoomReview.cs를 Assets에, BuildRoomReview.cs를 Assets/Editor에 복사한다. interior.png, kitchen.png, avatars.png, people.png를 원래 파일명으로 Assets/StreamingAssets에 복사한다. Unity의 -batchmode -nographics -quit -projectPath <복사본> -executeMethod BuildRoomReview.Build 로 실행하면 프로젝트 상위 Player 폴더에 빌드된다.
+Unity 6000.3.28f1과 Windows 맑은 고딕을 사용한다. 별도 복사한 UnityProject에서만 실행한다. 빌드 도구가 복사본의 제품명, 화면 설정과 Assets/RoomReview.unity를 변경한다. RoomReview.cs를 Assets에, BuildRoomReview.cs를 Assets/Editor에 복사한다. interior.png, kitchen.png, avatars.png, people.png, walk.png를 원래 파일명으로 Assets/StreamingAssets에 복사한다. Unity의 -batchmode -nographics -quit -projectPath <복사본> -executeMethod BuildRoomReview.Build 로 실행하면 프로젝트 상위 Player 폴더에 빌드된다.
 
 ## 생성 기록
 
@@ -46,4 +46,17 @@ Isolate the same three full body SD characters in their EXACT poses, clothing, h
 
 ~~~text
 Illustrate the adjoining EMPTY KITCHEN in the same house as this game living room. Full bleed 16:9 single eye level first person interior, matching detailed ink anime illustration, exact same warm honey light and eerie muted red rainy morning sky through a window showing rooftops pines and powerlines. On FAR LEFT EDGE same dark green door with brass handle, fully visible. Fridge with magnets left, kitchen sink beneath central window, wood cabinets, kettle on stove on right, breakfast table with steaming coffee and toast at right foreground, amber pendant light. Clear open tiled floor in center. Inviting modest modern Korean rural home. No people, no lettering, no UI, no horror props, no sofa, no TV.
+~~~
+
+
+## 거실 이동 시험
+
+붉은 목도리 인물은 러그 위를 왕복하고 양쪽 끝에서 컵을 든다. [동작 시트](walk.png)는 걷기 네 컷과 휴식 두 컷이다. 왼쪽 이동은 좌우 반전이라 머리핀 방향도 바뀐다. 마우스를 올리거나 대화 또는 주방 진입 시 재생을 멈추는 시험 연출이다. 실제 행동 일정과 시간 소모는 없다.
+
+Windows 1280×720에서 오른쪽 끝의 음용 동작, 왼쪽으로 걷는 모습, 왼쪽에서 인물을 눌러 해당 초상화로 전환되는 것을 확인했다. 발 미끄러짐, 컵의 등장과 소멸, 포즈 사이의 연결은 추가 검토가 필요하다.
+
+avatars.png를 참고한 생성 입력
+
+~~~text
+Generate transparent landscape sprite sheet 3:2 EXACT 3 columns 2 rows of SIX full body images, no text, no shadows or floor. Only the CENTER character in reference, adult teal bob gold hairclip red scarf black jacket brown cargo trousers black boots chibi woman. Identical size each, ample clear borders, center each in its square, ankles aligned to same baseline within row. Every pose facing RIGHT profile. Top row 1 walking wide stride left leg forward, 2 passing pose legs together right knee bent lifting, 3 opposite wide stride right leg forward. Bottom row 4 passing pose legs together left knee bent lifting, 5 standing holding warm mug at waist, 6 standing sipping mug to lips. Exact reference polished chibi anime. No other people.
 ~~~
