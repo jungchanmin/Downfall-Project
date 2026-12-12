@@ -12,7 +12,7 @@
 
 ## 재현
 
-Unity 6000.3.28f1과 Windows 맑은 고딕을 사용한다. 별도 복사한 UnityProject에서만 실행한다. 빌드 도구가 복사본의 제품명, 화면 설정과 Assets/RoomReview.unity를 변경한다. RoomReview.cs를 Assets에, BuildRoomReview.cs를 Assets/Editor에 복사한다. interior.png, kitchen.png, avatars.png, people.png, walk.png를 원래 파일명으로 Assets/StreamingAssets에 복사한다. Unity의 -batchmode -nographics -quit -projectPath <복사본> -executeMethod BuildRoomReview.Build 로 실행하면 프로젝트 상위 Player 폴더에 빌드된다.
+Unity 6000.3.28f1과 Windows 맑은 고딕을 사용한다. 별도 복사한 UnityProject에서만 실행한다. 빌드 도구가 복사본의 제품명, 화면 설정과 Assets/RoomReview.unity를 변경한다. RoomReview.cs를 Assets에, BuildRoomReview.cs를 Assets/Editor에 복사한다. interior.png, kitchen.png, avatars.png, people.png, walk.png, quiet-room.png, quiet-kitchen.png, omen-room.png, omen-kitchen.png를 원래 파일명으로 Assets/StreamingAssets에 복사한다. Unity의 -batchmode -nographics -quit -projectPath <복사본> -executeMethod BuildRoomReview.Build 로 실행하면 프로젝트 상위 Player 폴더에 빌드된다.
 
 ## 생성 기록
 
@@ -59,4 +59,19 @@ avatars.png를 참고한 생성 입력
 
 ~~~text
 Generate transparent landscape sprite sheet 3:2 EXACT 3 columns 2 rows of SIX full body images, no text, no shadows or floor. Only the CENTER character in reference, adult teal bob gold hairclip red scarf black jacket brown cargo trousers black boots chibi woman. Identical size each, ample clear borders, center each in its square, ankles aligned to same baseline within row. Every pose facing RIGHT profile. Top row 1 walking wide stride left leg forward, 2 passing pose legs together right knee bent lifting, 3 opposite wide stride right leg forward. Bottom row 4 passing pose legs together left knee bent lifting, 5 standing holding warm mug at waist, 6 standing sipping mug to lips. Exact reference polished chibi anime. No other people.
+~~~
+
+
+## 날 유형별 풍경 비교
+
+왼쪽 위 날짜 유형을 클릭하면 고요 → 전조 → 멸망 → 고요 순으로 풍경이 바뀐다. 검토 전용 버튼이며 실제 날짜, 배급, 사건 확률과 무관하다. 고요가 초기 화면이다. 두 방에 각각 전체 그림 세 장을 사용하므로 소품이나 창밖 지형이 조금씩 달라진다.
+
+Windows 1280×720에서 고요 거실 → 전조 거실 → 미니맵으로 전조 주방 → 멸망 주방 → 왼쪽 문으로 멸망 거실 → 고요 거실 → 오른쪽 문으로 고요 주방 → 시연 종료를 확인했다.
+
+멸망 배경인 interior.png와 kitchen.png에서 각각 고요 배경을 생성하고, 각 고요 배경에서 전조 배경을 생성했다. 순서대로 입력한 문구는 아래와 같다.
+
+~~~text
+Edit the provided single game background to peaceful early morning. Keep EXACT same wide 16:9 composition, camera, geometry, ALL furniture, textures, walls, interior colors, lamps and object positions pixel aligned as closely as possible. Change only the view through the windows to a peaceful soft pale blue sky with wispy white clouds over the same green pine trees and same village, no monster, no silhouette, no rain, no red, with subtle soft morning light. Empty room. No text or UI.
+
+Subtle ominous overcast dawn. Keep EXACT composition, framing and all furniture pixel aligned. Only change the sky through the window to darkening gray layered clouds with a thin eerie dusty salmon pink strip along horizon over the same village and trees. Slightly cooler interior shadows but preserve warm lamps. No creature. No people or text. 16:9.
 ~~~

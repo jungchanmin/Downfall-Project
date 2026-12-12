@@ -3,7 +3,10 @@ using System.IO;
 
 public sealed class RoomReview : MonoBehaviour
 {
-    Texture2D room, people, avatars;
+    Texture2D people, avatars;
+    Texture2D[] rooms, kitchens;
+    readonly string[] skies = { "고요의 날", "전조의 날", "멸망의 날" };
+    int sky;
     Font font;
     int selected = -1;
     bool replied;
@@ -29,9 +32,9 @@ public sealed class RoomReview : MonoBehaviour
     void Awake()
     {
         avatars = Load("avatars.png");
-        room = Load("interior.png");
+        rooms = new[] { Load("quiet-room.png"), Load("omen-room.png"), Load("interior.png") };
         walk = Load("walk.png");
-        kitchen = Load("kitchen.png");
+        kitchens = new[] { Load("quiet-kitchen.png"), Load("omen-kitchen.png"), Load("kitchen.png") };
         people = Load("people.png");
         font = Font.CreateDynamicFontFromOSFont("Malgun Gothic",32);
     }
@@ -58,7 +61,6 @@ public sealed class RoomReview : MonoBehaviour
         return GUI.Button(rect,GUIContent.none,GUIStyle.none);
     }
 
-    Texture2D kitchen;
     bool inKitchen;
     string observation;
 
@@ -129,7 +131,7 @@ public sealed class RoomReview : MonoBehaviour
         GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width-1920*scale)/2,(Screen.height-1080*scale)/2,0),
             Quaternion.identity,Vector3.one*scale);
         Rect screen = new Rect(0,0,1920,1080);
-        GUI.DrawTexture(screen,inKitchen ? kitchen : room);
+        GUI.DrawTexture(screen,inKitchen ? kitchens[sky] : rooms[sky]);
         if (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
         {
             selected = -1;
@@ -175,6 +177,8 @@ public sealed class RoomReview : MonoBehaviour
             Panel(new Rect(420,957,1080,76),.70f);
             Label(new Rect(420,957,1080,76), inKitchen ? observation ?? "냉장고나 식탁을 살펴보세요" : "생존자를 선택해 말을 걸어 보세요",31);
             Navigate();
+            if (Button(new Rect(305,40,245,66),skies[sky]+"  〉"))
+                sky=(sky+1)%skies.Length;
             if (Button(new Rect(1660,965,210,65),"시연 종료")) Application.Quit();
         }
         else
