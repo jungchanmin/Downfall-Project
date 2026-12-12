@@ -14,12 +14,65 @@ $room=Get-Content "$PSScriptRoot/RoomReview.cs" -Raw
 $room=$room.Replace('void OnGUI()', 'public void Draw(System.Action beginMeals)').Replace('if (Button(new Rect(1660,965,210,65),"시연 종료")) Application.Quit();','if (Button(new Rect(1660,965,210,65),"식사 시작 〉")) beginMeals();')
 if (!$room.Contains('beginMeals();') -or $room.Contains('void OnGUI()')) {throw 'Room adapter mismatch'}
 $room=$room.Replace('sealed class RoomReview','sealed partial class RoomReview')
+Copy-Item "$PSScriptRoot/RoomMorning.cs" "$assets/Scripts/Survival/RoomMorning.cs"
 Copy-Item "$PSScriptRoot/RoomCan.cs" "$assets/Scripts/Survival/RoomCan.cs"
 Copy-Item "$PSScriptRoot/RoomMeals.cs" "$assets/Scripts/Survival/RoomMeals.cs"
 $room | Set-Content "$assets/Scripts/Survival/RoomReview.cs" -Encoding utf8
 $path="$assets/Scripts/Survival/DayOneSurvivalView.cs"
 $view=Get-Content $path -Raw
 $hook=@'
+            var phase = host.Cycle.CurrentPhase;
+            if (threeTimingEnabled && !host.Cycle.IsCampaignTimeEnded &&
+                (phase == DayPhase.Dawn || (phase == DayPhase.Morning && threeTimingDemo != null)))
+            {
+                if (roomView == null) roomView = gameObject.AddComponent<RoomReview>();
+                roomView.enabled = false;
+                var day = host.Cycle.CurrentDay;
+                if (phase == DayPhase.Dawn)
+                {
+                    if (roomView.MorningCard(day, "새벽", "아침 시연", "시험용 생존자 두 명의 사건 시점을 조정할 수 있습니다.",
+                        "아침 시작  〉", false, value => threeTimingOverride = value, threeTimingOverride)
+                        && !dawnTransition.CompletePhase())
+                        throw new System.InvalidOperationException("Morning transition failed.");
+                    return;
+                }
+                if (showThreeTimingEvent && threeTimingDemo.PendingEvent != UnifiedCan)
+                {
+                    var person = threeTimingDemo.PendingSurvivor == ThreeTimingSurvivors[0] ? "생존자 A" : "생존자 B";
+                    bool meal = threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.AfterMealsEvents;
+                    if (roomView.MorningCard(day, meal ? "배급 후 사건" : "아침행동 후 사건", person,
+                        "발생 순서를 확인하는 시험 사건입니다.", "사건 마치기  〉", meal))
+                    {
+                        threeTimingDemo.FinishEvent();
+                        AdvanceThreeTimingEvents();
+                    }
+                    return;
+                }
+                var stock = $"아지트 식량   {survival.SharedFood}개";
+                switch (threeTimingDemo.Current)
+                {
+                    case MorningThreeTimingDemo<string>.Step.DawnBriefing:
+                        if (roomView.MorningCard(day, "새벽 보고", stock,
+                            "마을 지도와 밤사이 소식은 아직 연결되지 않았습니다.", "아지트 살펴보기  〉"))
+                            threeTimingDemo.FinishBriefing();
+                        return;
+                    case MorningThreeTimingDemo<string>.Step.ActionDecision:
+                        if (roomView.MorningCard(day, "아침행동", "식사 배급 완료", "시험 행동은 생존자와 자원에 영향을 주지 않습니다.", "시험 행동 선택  〉"))
+                        {
+                            threeTimingDemo.ChooseAction();
+                            AdvanceThreeTimingEvents();
+                        }
+                        return;
+                    case MorningThreeTimingDemo<string>.Step.ActionSettlement:
+                        if (roomView.MorningCard(day, "아침행동 결산", stock, "시험 행동의 추가 효과가 없습니다.", "결산 확인  〉"))
+                            threeTimingDemo.SettleAction();
+                        return;
+                    case MorningThreeTimingDemo<string>.Step.Complete:
+                        if (roomView.MorningCard(day, "아침 종료", stock, "식사와 아침행동을 모두 마쳤습니다.", "점심으로  〉"))
+                            RequestThreeTimingEnd();
+                        return;
+                }
+            }
             if (host.Cycle.CurrentPhase == DayPhase.Morning && showThreeTimingEvent &&
                 threeTimingDemo != null && threeTimingDemo.PendingEvent == UnifiedCan &&
                 !showSourceText && !showPoolDemo)

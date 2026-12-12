@@ -23,32 +23,69 @@ namespace Downfall.Survival
             throw new System.InvalidOperationException(stage);
         }
 
+        System.Collections.IEnumerator Click(string label, string image = null, bool rowB = false)
+        {
+            yield return new WaitForEndOfFrame();
+            if (image != null) ScreenCapture.CaptureScreenshot(Application.dataPath + "/../" + image + ".png");
+            yield return null;
+            secondRow = rowB;
+            press = label;
+            yield return new WaitForEndOfFrame();
+            Verify(press == null, label);
+        }
+
+        System.Collections.IEnumerator Incidents()
+        {
+            foreach (var person in ThreeTimingSurvivors)
+            {
+                Verify(showThreeTimingEvent && threeTimingDemo.PendingSurvivor == person, "roster " + person);
+                yield return Click("사건 마치기  〉", person);
+            }
+        }
+
         System.Collections.IEnumerator Start()
         {
             yield return null;
-            threeTimingOverride = 1;
-            Verify(dawnTransition.CompletePhase(), "Dawn");
-            threeTimingDemo.FinishBriefing();
-            string[] buttons = { "식사 시작 〉", "정신 판정", "배급으로  〉", "식량 1 지급",
-                "식량 1 지급", "식량 1 지급", "배급 완료  〉" };
-            int[] stock = { 5, 5, 5, 4, 4, 3, 3 };
-            for (int i = 0; i < buttons.Length; i++)
+            var args = System.Environment.GetCommandLineArgs();
+            int timing = System.Array.IndexOf(args, "-postAction") >= 0 ? 3 :
+                System.Array.IndexOf(args, "-postMeals") >= 0 ? 2 : 1;
+            var labels = new[] { "무작위", "배급 전", "배급 후" };
+            for (int i = 0; i < timing; ++i)
+                yield return Click("사건 시점   /   " + labels[i] + "   〉");
+            Verify(threeTimingOverride == timing, "timing");
+            yield return Click("아침 시작  〉", "dawn");
+            yield return Click("아지트 살펴보기  〉", "briefing");
+            yield return Click("식사 시작 〉", "room");
+            if (timing == 1)
             {
-                yield return new WaitForEndOfFrame();
-                if (i >= 1 && i <= 5)
-                    ScreenCapture.CaptureScreenshot(Application.dataPath + "/../step" + i + ".png");
-                yield return null;
-                secondRow = i == 5;
-                press = buttons[i];
-                yield return new WaitForEndOfFrame();
-                Verify(press == null && survival.SharedFood == stock[i], buttons[i] + " step " + i);
-                if (i == 1) Verify(unifiedCan.Result?.Success == successCase, "check");
-                if (i == 2) Verify(unifiedHistory.TryGetOutcome(UnifiedCan, out var value) && value == successCase, "history");
+                yield return Click("정신 판정", "intro");
+                Verify(unifiedCan.Result?.Success == successCase, "check");
+                yield return Click("배급으로  〉", "result");
+                Verify(unifiedHistory.TryGetOutcome(UnifiedCan, out var value) && value == successCase, "history");
             }
+            Verify(survival.SharedFood == 5, "initial");
+            if (timing != 2)
+            {
+                yield return Click("식량 1 지급", "meals");
+                Verify(survival.SharedFood == 4, "A");
+                yield return Click("식량 1 지급");
+                Verify(survival.SharedFood == 4, "duplicate");
+                yield return Click("식량 1 지급", "limit", true);
+                Verify(survival.SharedFood == 3 && survival.Survivors[0].Hunger == 4 &&
+                    survival.Survivors[1].Hunger == 2, "B");
+            }
+            yield return Click("배급 완료  〉");
+            if (timing == 2) yield return Incidents();
             Verify(threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.ActionDecision &&
-                survival.MealsCompletedToday && survival.Survivors[0].Hunger == 4 &&
-                survival.Survivors[1].Hunger == 2, "settlement");
-            Debug.Log("SMOKE PASS success=" + successCase + " food=" + survival.SharedFood);
+                survival.MealsCompletedToday, "meals closed");
+            yield return Click("시험 행동 선택  〉", "action");
+            if (timing == 3) yield return Incidents();
+            yield return Click("결산 확인  〉", "settlement");
+            Verify(host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Morning, "still Morning");
+            yield return Click("점심으로  〉", "summary");
+            Verify(host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Noon &&
+                survival.SharedFood == (timing == 2 ? 5 : 3), "Noon");
+            Debug.Log("SMOKE PASS timing=" + timing + " successCase=" + successCase + " food=" + survival.SharedFood);
             Application.Quit();
         }
         internal static bool secondRow;
