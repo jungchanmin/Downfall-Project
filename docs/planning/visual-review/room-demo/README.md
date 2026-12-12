@@ -55,7 +55,16 @@ AutomatedTest/Downfall.exe 실행 시 -pointer -screen-fullscreen 0 -screen-widt
 
 자동 시험 실행 시 RoomSmoke.VerifyOccurrenceModes가 네 모드별 0~99 판정을 전수 검사한다. 강제 모드에서 난수 호출 0회, 확률 모드에서 판정당 1회도 검사한다. 네 경로에서 OCCURRENCE PASS 400 cases 및 SMOKE PASS를 확인했다. 실제 캠페인의 날 배정과 사건 후보 수는 이 검사 범위에 포함되지 않는다.
 
-각 경로에서 결산 직후까지 Morning 유지 및 명시적 점심 전환을 검사했다. 직접 입력 검증은 위 기록을 참조한다. 다음 작업은 새벽 보고에 연결할 지도 및 밤사이 사건 데이터의 출처와 구현 여부 확인이다.
+각 경로에서 결산 직후까지 Morning 유지 및 명시적 점심 전환을 검사했다. 직접 입력 검증은 위 기록을 참조한다. ### 2026-12-13 새벽 보고 · REVIEW
+
+날 유형과 재고 아래에 두 시험 생존자의 ReceivedMealPreviousDay를 표시한다. 첫날 A는 시작 전 지급, B는 기록 없음이다. DayOneSurvival.OnDayStarted가 갱신하는 값만 읽는다. 이 표시는 시연용이며 정식 보고의 공개 범위는 확정하지 않았다.
+
+자동 시험은 점심에서 저녁·밤을 코드로 진행하고 둘째 날 새벽 보고까지 확인한다. 기존 네 경로와 -postAction -onlyA 경로가 모두 통과했다. 두 명 지급 시 재고 3, 무배급 시 5, A만 지급 시 4와 B 미지급을 확인했다. 캡처는 briefing-day2-onlyA.png다. 자동 시험 전용으로 백그라운드 실행을 켰다. 일반 실행본에서는 점심 이후 Complete phase를 세 번 선택하고 다음 새벽에 아침 시작을 누른다.
+
+지도 연결 전 확인 사항
+- Wiki/01_Mechanics/Time_System.md §6은 새벽 전환을 제공한다. 괴물 출현과 지역 상태 갱신은 다른 시스템의 책임이다.
+- Wiki/02_World/Obeng_Village_Lore.md와 Locations/LOCATION_INDEX.md는 WIP다. 15개 구역의 중심성 분류와 [Drive 지역 자료](https://drive.google.com/file/d/1Wn_Z90fUDzqt0c4fopOlic-GGYfw5gvX/view)의 위험도만으로 좌표를 추정하지 않는다.
+- 기준 386b70e의 시연에서는 실제 괴물 이동 보고 및 마커 좌표 공급원을 확인하지 못했다. 다음 작업은 지도 원본, 구역별 좌표와 플레이어가 볼 수 있는 새벽 사건 기록의 공급원 확인이다. 미연결 상태를 사건 없음으로 표시하지 않는다.
 
 ## 독립 거실 시연과 이전 빌드 기록
 

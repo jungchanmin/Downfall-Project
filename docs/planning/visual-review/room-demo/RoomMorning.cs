@@ -11,6 +11,15 @@ public sealed partial class RoomReview
         ? "사건 발생   /   강제 시험   〉"
         : $"사건 발생   /   {ReviewDay}   {20 + OccurrenceMode * 10}%   〉";
 
+    static string MealStatus(bool? received) =>
+        received.HasValue ? (received.Value ? "지급" : "미지급") : "기록 없음";
+
+    internal static string PreviousMeals(Downfall.Survival.DayOneSurvival game)
+    {
+        var roster = game.Survivors;
+        return $"전날 배급    A  {MealStatus(roster[0].ReceivedMealPreviousDay)}     ·     B  {MealStatus(roster[1].ReceivedMealPreviousDay)}";
+    }
+
     public bool MorningCard(int day, string title, string lead, string detail, string next,
         bool kitchen = false, System.Action<int> select = null, int timing = 0)
     {

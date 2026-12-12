@@ -75,8 +75,11 @@ namespace Downfall.Survival
 
         System.Collections.IEnumerator Start()
         {
+            Application.runInBackground = true;
             yield return null;
             VerifyOccurrenceModes();
+            Verify(RoomReview.PreviousMeals(survival).Contains("A  지급") &&
+                RoomReview.PreviousMeals(survival).Contains("B  기록 없음"), "initial meal history");
             if (PointerMode)
             {
                 yield return RunPointer();
@@ -85,6 +88,7 @@ namespace Downfall.Survival
             var args = System.Environment.GetCommandLineArgs();
             int timing = System.Array.IndexOf(args, "-postAction") >= 0 ? 3 :
                 System.Array.IndexOf(args, "-postMeals") >= 0 ? 2 : 1;
+            bool onlyA = timing == 3 && System.Array.IndexOf(args, "-onlyA") >= 0;
             var labels = new[] { "무작위", "배급 전", "배급 후" };
             for (int i = 0; i < timing; ++i)
                 yield return Click("사건 시점   /   " + labels[i] + "   〉");
@@ -106,9 +110,9 @@ namespace Downfall.Survival
                 Verify(survival.SharedFood == 4, "A");
                 yield return Click("식량 1 지급");
                 Verify(survival.SharedFood == 4, "duplicate");
-                yield return Click("식량 1 지급", "limit", true);
-                Verify(survival.SharedFood == 3 && survival.Survivors[0].Hunger == 4 &&
-                    survival.Survivors[1].Hunger == 2, "B");
+                if (!onlyA) yield return Click("식량 1 지급", "limit", true);
+                Verify(survival.SharedFood == (onlyA ? 4 : 3) && survival.Survivors[0].Hunger == 4 &&
+                    survival.Survivors[1].Hunger == (onlyA ? 0 : 2), "B");
             }
             yield return Click("배급 완료  〉");
             if (timing == 2) yield return Incidents();
@@ -120,7 +124,19 @@ namespace Downfall.Survival
             Verify(host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Morning, "still Morning");
             yield return Click("점심으로  〉", "summary");
             Verify(host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Noon &&
-                survival.SharedFood == (timing == 2 ? 5 : 3), "Noon");
+                survival.SharedFood == (timing == 2 ? 5 : onlyA ? 4 : 3), "Noon");
+            yield return null;
+            host.CompletePhase(); // Evening
+            host.CompletePhase(); // Night
+            host.CompletePhase(); // Day 2 Dawn
+            Verify(host.Cycle.CurrentDay == 2 && host.Cycle.CurrentPhase == Downfall.Time.DayPhase.Dawn, "Day 2");
+            yield return Click("아침 시작  〉");
+            var history = RoomReview.PreviousMeals(survival);
+            string expected = timing == 2 ? "미지급" : "지급";
+            Verify(threeTimingDemo.Current == MorningThreeTimingDemo<string>.Step.DawnBriefing &&
+                history.Contains("A  " + expected) && history.Contains("B  " + (onlyA ? "미지급" : expected)), "Day 2 meals");
+            Debug.Log("DAY 2 " + history);
+            yield return Click("아지트 살펴보기  〉", "briefing-day2-" + (onlyA ? "onlyA" : timing.ToString()));
             Debug.Log("SMOKE PASS timing=" + timing + " successCase=" + successCase + " food=" + survival.SharedFood);
             Application.Quit();
         }

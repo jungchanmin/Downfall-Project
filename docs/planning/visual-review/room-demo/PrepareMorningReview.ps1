@@ -65,7 +65,7 @@ $hook=@'
                 {
                     case MorningThreeTimingDemo<string>.Step.DawnBriefing:
                         if (roomView.MorningCard(day, "새벽 보고", roomView.ReviewDay + "   /   " + stock,
-                            "마을 지도와 밤사이 소식은 아직 연결되지 않았습니다.", "아지트 살펴보기  〉"))
+                            RoomReview.PreviousMeals(survival), "아지트 살펴보기  〉"))
                             threeTimingDemo.FinishBriefing();
                         return;
                     case MorningThreeTimingDemo<string>.Step.ActionDecision:
