@@ -73,6 +73,37 @@ public sealed partial class RoomReview
         Label(new Rect(62,861,686,70), "괴물과 교류 위치는 시험용입니다", 27, true);
     }
 
+    void DrawBriefing(int day, string lead, string detail)
+    {
+        Label(new Rect(835, 157, 930, 74), $"{day}일차   /   새벽 보고", 44);
+        Label(new Rect(835, 236, 930, 58), lead, 33, true);
+        Label(new Rect(835, 306, 930, 54), detail, 29);
+        Label(new Rect(835, 378, 930, 54), "밤사이 소식   ·   시험용", 28, true);
+        DrawNotice(Symbol.Monster, 448);
+        DrawNotice(Symbol.Contact, 550);
+        Label(new Rect(835, 665, 930, 65), SiteSummary(), 28, true);
+    }
+
+    void DrawNotice(Symbol kind, int y)
+    {
+        // Each example reads the same site that supplies its map marker.
+        int index = System.Array.FindIndex(sites, item => item.Mark == kind);
+        if (index < 0) return;
+        string place = sites[index].Name;
+        string message = kind == Symbol.Monster
+            ? $"{place}에서 괴물이 목격됐습니다."
+            : $"오늘의 교류 장소는 {place}입니다.";
+        var row = new Rect(866, y, 868, 86);
+        bool active = selectedSite == index;
+        bool hover = row.Contains(Event.current.mousePosition);
+        Panel(row, active || hover ? .98f : .70f);
+        Ink(new Rect(row.x, row.y, active ? 12 : 5, row.height),
+            kind == Symbol.Monster ? new Color(1,.39f,.31f) : new Color(.34f,.86f,.80f));
+        Label(new Rect(887, y, 648, 86), message, 30, active || hover);
+        Label(new Rect(1538, y, 180, 86), active ? "선택됨" : "지도 보기 〉", 25, active || hover);
+        if (GUI.Button(row, GUIContent.none, GUIStyle.none)) selectedSite = index;
+    }
+
     string SiteSummary()
     {
         if (selectedSite < 0) return "지도에서 구역을 선택하세요";

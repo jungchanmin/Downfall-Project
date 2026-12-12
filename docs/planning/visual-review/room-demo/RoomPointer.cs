@@ -102,9 +102,15 @@ namespace Downfall.Survival
             yield return Click(384, 635);
             Check(roomView.MapSelection.Contains("교류 표식") && survival.SharedFood == 5 &&
                 threeTimingDemo.Current == Step.DawnBriefing, "contact");
+            yield return Click(1200, 490);
+            Check(roomView.MapSelection.Contains("공장"), "monster notice");
+            yield return Click(1200, 590);
+            Check(roomView.MapSelection.Contains("상점가") && survival.SharedFood == 5 &&
+                threeTimingDemo.Current == Step.DawnBriefing, "contact notice");
             ScreenCapture.CaptureScreenshot(Application.dataPath + "/../village.png");
             yield return Click(1300, 820);
-            Check(threeTimingDemo.Current == Step.FreeInteraction, "room");
+            Check(threeTimingDemo.Current == Step.FreeInteraction &&
+                roomView.MapSelection.Contains("선택하세요"), "room and map reset");
             yield return Click(410, 510);
             Check(roomView.Selected == 0, "portrait");
             yield return Click(1100, 810);
