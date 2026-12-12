@@ -53,7 +53,9 @@ AutomatedTest/Downfall.exe 실행 시 -pointer -screen-fullscreen 0 -screen-widt
 | -postMeals | 무배급 마감, 배급 후 A → B | 5 | 통과 |
 | -postAction | 두 명 지급, 행동 후 A → B | 3 | 통과 |
 
-각 경로에서 결산 직후까지 Morning 유지 및 명시적 점심 전환을 검사했다. 다음 검토는 실제 입력과 새벽 보고 자료 연결이다.
+자동 시험 실행 시 RoomSmoke.VerifyOccurrenceModes가 네 모드별 0~99 판정을 전수 검사한다. 강제 모드에서 난수 호출 0회, 확률 모드에서 판정당 1회도 검사한다. 네 경로에서 OCCURRENCE PASS 400 cases 및 SMOKE PASS를 확인했다. 실제 캠페인의 날 배정과 사건 후보 수는 이 검사 범위에 포함되지 않는다.
+
+각 경로에서 결산 직후까지 Morning 유지 및 명시적 점심 전환을 검사했다. 직접 입력 검증은 위 기록을 참조한다. 다음 작업은 새벽 보고에 연결할 지도 및 밤사이 사건 데이터의 출처와 구현 여부 확인이다.
 
 ## 독립 거실 시연과 이전 빌드 기록
 

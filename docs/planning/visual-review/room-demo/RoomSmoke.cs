@@ -43,9 +43,40 @@ namespace Downfall.Survival
             }
         }
 
+        sealed class BoundaryRoll : System.Random
+        {
+            public int Value;
+            public int Draws;
+            public override int Next(int maxValue)
+            {
+                Verify(maxValue == 100, "occurrence range");
+                Draws++;
+                return Value;
+            }
+        }
+
+        static void VerifyOccurrenceModes()
+        {
+            int[] thresholds = { 100, 30, 40, 50 };
+            var random = new BoundaryRoll();
+            for (int mode = 0; mode < thresholds.Length; mode++)
+            {
+                for (int roll = 0; roll < 100; roll++)
+                {
+                    random.Value = roll;
+                    random.Draws = 0;
+                    bool occurs = MorningTimingPrototype.ChooseDemoOccurrence(mode, random);
+                    Verify(occurs == (roll < thresholds[mode]), $"mode {mode} roll {roll}");
+                    Verify(random.Draws == (mode == 0 ? 0 : 1), "occurrence draw count");
+                }
+            }
+            Debug.Log("OCCURRENCE PASS 400 cases");
+        }
+
         System.Collections.IEnumerator Start()
         {
             yield return null;
+            VerifyOccurrenceModes();
             if (PointerMode)
             {
                 yield return RunPointer();
