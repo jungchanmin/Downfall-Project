@@ -81,6 +81,13 @@ namespace Downfall.Survival
             yield return Send(EventType.MouseUp, x, y);
         }
 
+        IEnumerator CaptureRoom(string name)
+        {
+            ScreenCapture.CaptureScreenshot(Application.dataPath + "/../" + name + ".png");
+            yield return new WaitForEndOfFrame();
+            yield return null;
+        }
+
         IEnumerator RunPointer()
         {
             yield return new WaitForEndOfFrame();
@@ -111,14 +118,18 @@ namespace Downfall.Survival
             yield return Click(1300, 820);
             Check(threeTimingDemo.Current == Step.FreeInteraction &&
                 roomView.MapSelection.Contains("선택하세요"), "room and map reset");
+            yield return CaptureRoom("lounge");
             yield return Click(410, 510);
             Check(roomView.Selected == 0, "portrait");
+            yield return CaptureRoom("portrait");
             yield return Click(1100, 810);
             Check(roomView.Answered, "talk");
+            yield return CaptureRoom("reply");
             yield return Click(1600, 810);
             Check(roomView.Selected == -1, "return");
             yield return Click(1780, 105);
             Check(roomView.Kitchen, "map");
+            yield return CaptureRoom("kitchen");
             yield return Click(220, 995);
             Check(threeTimingDemo.Current == Step.FreeInteraction && roomView.Kitchen, "action locked");
             yield return Click(220, 925);

@@ -42,7 +42,7 @@ foreach ($case in $cases) {
         if ($before[$file.Name] -eq $file.LastWriteTimeUtc.Ticks) { continue }
         Copy-Item -LiteralPath $file.FullName -Destination $images.FullName
     }
-    $required=if ($case.Height) { 'omen','village',"bottom-960x$height",'away' }
+    $required=if ($case.Height) { 'omen','village','lounge','portrait','reply','kitchen',"bottom-960x$height",'away' }
         elseif ($case.Name -eq 'campaign') { 'campaign-end' }
         else {
             'dawn','briefing','room','action','settlement','summary','noon','evening','night'
