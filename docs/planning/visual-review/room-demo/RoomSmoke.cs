@@ -73,6 +73,48 @@ namespace Downfall.Survival
             Debug.Log("OCCURRENCE PASS 400 cases");
         }
 
+        System.Collections.IEnumerator RunCampaign()
+        {
+            var cycle = host.Cycle;
+            int endings = 0, starts = 0, nights = 0;
+            cycle.CampaignTimeEnded += () => endings++;
+            cycle.DayStarted += _ => starts++;
+            cycle.DayEnded += _ => nights++;
+            yield return Click("사건 시점   /   무작위   〉");
+            yield return Click("사건 시점   /   배급 전   〉");
+            for (int day = 1; day <= 25; day++)
+            {
+                Verify(cycle.CurrentDay == day && cycle.CurrentPhase == Downfall.Time.DayPhase.Dawn &&
+                    !cycle.IsCampaignTimeEnded && !survival.MealsCompletedToday, $"Dawn {day}");
+                yield return Click("아침 시작  〉");
+                yield return Click("아지트 살펴보기  〉");
+                yield return Click("식사 시작 〉");
+                yield return Click("배급 완료  〉");
+                foreach (var person in ThreeTimingSurvivors)
+                {
+                    Verify(showThreeTimingEvent && threeTimingDemo.PendingSurvivor == person, "incident order");
+                    yield return Click("사건 마치기  〉");
+                }
+                yield return Click("시험 행동 선택  〉");
+                yield return Click("결산 확인  〉");
+                yield return Click("점심으로  〉");
+                yield return Click("저녁으로  〉");
+                yield return Click("밤으로  〉");
+                Verify(cycle.CurrentPhase == Downfall.Time.DayPhase.Night && endings == 0, $"Night {day}");
+                yield return Click("하루 마치기  〉");
+                Verify(nights == day && survival.SharedFood == 5, $"end of day {day}");
+            }
+            host.CompletePhase();
+            Verify(cycle.IsCampaignTimeEnded && cycle.CurrentDay == 25 && starts == 24 &&
+                nights == 25 && endings == 1, "campaign boundary");
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(Application.dataPath + "/../campaign-end.png");
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            Debug.Log("CAMPAIGN PASS days=25 endings=1 incidents=50");
+            Application.Quit();
+        }
+
         System.Collections.IEnumerator Start()
         {
             Application.runInBackground = true;
@@ -86,6 +128,11 @@ namespace Downfall.Survival
                 yield break;
             }
             var args = System.Environment.GetCommandLineArgs();
+            if (System.Array.IndexOf(args, "-campaign") >= 0)
+            {
+                yield return RunCampaign();
+                yield break;
+            }
             int timing = System.Array.IndexOf(args, "-postAction") >= 0 ? 3 :
                 System.Array.IndexOf(args, "-postMeals") >= 0 ? 2 : 1;
             bool onlyA = timing == 3 && System.Array.IndexOf(args, "-onlyA") >= 0;

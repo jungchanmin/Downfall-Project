@@ -27,7 +27,7 @@ $path="$assets/Scripts/Survival/DayOneSurvivalView.cs"
 $view=Get-Content $path -Raw
 $hook=@'
             var phase = host.Cycle.CurrentPhase;
-            if (threeTimingEnabled && !host.Cycle.IsCampaignTimeEnded &&
+            if (threeTimingEnabled &&
                 (phase != DayPhase.Morning || threeTimingDemo != null))
             {
                 if (roomView == null) roomView = gameObject.AddComponent<RoomReview>();
@@ -42,6 +42,13 @@ $hook=@'
                 }
                 roomView.DisplayStep = phase == DayPhase.Morning ? threeTimingDemo.Current : (MorningThreeTimingDemo<string>.Step?)null;
                 var day = host.Cycle.CurrentDay;
+                if (host.Cycle.IsCampaignTimeEnded)
+                {
+                    if (roomView.MorningCard(day, "시연 종료", $"{day}일차 밤까지 진행했습니다.",
+                        "이번 시연에서는 승패와 엔딩을 판정하지 않습니다.", "게임 닫기"))
+                        Application.Quit();
+                    return;
+                }
                 if (phase == DayPhase.Noon || phase == DayPhase.Evening || phase == DayPhase.Night)
                 {
                     if (roomView.DrawLaterPhase(survival, phase, day)) host.CompletePhase();

@@ -32,6 +32,12 @@ AutomatedTest/Downfall.exe 실행 시 -pointer -screen-fullscreen 0 -screen-widt
 
 종료 로그에서 ComputeBuffer 자동 회수 및 D3D12 미해제 자원 4096바이트 경고를 관찰했다. 발생 주체와 반복 실행 시 누적 여부는 미확인이다. 점심은 개발용 패널이다.
 
+## 2026-12-13 캠페인 시간 경계 시험
+
+AutomatedTest/Downfall.exe -campaign -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile <절대 로그 경로> 로 재현한다. 새벽에서 배급 후 강제 발생을 선택하고 매일 무배급, 두 명의 사건 처리, 효과 없는 행동, 외출 생략으로 25일을 진행한다. 이 경로는 생존 가능성이나 밸런스를 검증하지 않는다.
+
+기존 Time_System.md와 DayCycle의 종료 상태를 읽어서 25일차 밤 이후에 한글 시연 종료 화면을 표시한다. 25회 일 종료, 추가 일 시작 24회, 사건 50건과 추가 시간 전환 요청 후에도 캠페인 종료 1회를 확인했다. CAMPAIGN PASS 및 campaign-end.png 확인. 자동 시험은 캡처 후 종료하므로 일반판 게임 닫기 버튼 클릭은 검증 범위에서 제외한다. D3D12 info queue 조회 실패 로그는 별도 진단 대상이다. 정식 승패와 엔딩을 부여하지 않는다.
+
 ## 2026-12-13 하루 진행 시연 · REVIEW
 
 RoomSupplies.cs에서 기존 DayOneSurvival의 식량 이동을 표시한다. 아침행동 선택 화면 왼쪽에서 외출용 식량 2개 지급 → 점심에 외출하기 → 식량 1개 발견 → 저녁으로 → 복귀 확인 → 밤으로 → 하루 마치기 → 다음 날 아침 시작 순서다. 외출용 지급은 식사와 별개다.
