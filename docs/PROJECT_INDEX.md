@@ -4,7 +4,7 @@ title: Downfall Project Documentation Index
 type: governance
 authority: CURRENT
 status: APPROVED
-version: 0.3.4
+version: 0.3.5
 
 parent:
   - GOV_Project_Charter
@@ -17,7 +17,7 @@ summary: >
   각 도메인의 Primary Owner, 경로, Authority, Status와 관련 문서를 기록하여
   AI와 개발자가 올바른 Source를 찾도록 한다.
 
-last_updated: 2026-11-13
+last_updated: 2026-12-13
 ---
 
 # Downfall Project Documentation Index
@@ -133,11 +133,32 @@ Use for:
 
 ---
 
+## AI Coordination / Handoff
+
+- [역할 분담표](governance/PROJECT_CHARTER.md#54-역할-분담-매트릭스)와 [Director 권한](governance/PROJECT_CHARTER.md#4-director-authority)을 확인한다.
+- Codex는 [조직](../AGENTS.md#2-development-team-structure), [창작 원본 보호](../AGENTS.md#5-google-drive-policy), [인계](../AGENTS.md#7-ai-handoff-protocol), [병행 개발](../AGENTS.md#29-development-philosophy)을 따른다.
+- [현재 팀 운영](CONTEXT_CURRENT.md#current-team-structure--ai-coordination)과 [다음 작업](CONTEXT_CURRENT.md#current-next-task)은 복구용이다. 게임 규칙은 도메인별 Owner를 확인한다.
+- Google Drive `Downfall_Project/Creative_Workspace/` 아래 `00_Management/REVIEW_BOARD.md`에서 호출을, `00_Management/DECISION_LOG.md`에서 결정을, `08_Handoff/`에서 인계 자료를 확인한다. 인계 자체는 승인 근거가 아니다.
+
+## Antigravity Instructions
+
+Path: `/GEMINI.md` (Antigravity 전용 작업 트리 루트, main 통합 예정)
+
+Authority: CURRENT
+
+Status: APPROVED
+
+Purpose: Antigravity 창작 관리, 상세 설계 검토, 독립 QA 및 편집 권한 지침.
+
+---
+
 ## Project Charter
 
 ID:
 
 `GOV_Project_Charter`
+
+Version: 0.2.0
 
 Path:
 

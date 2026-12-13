@@ -72,49 +72,23 @@ Codex must never assume final decision authority.
 
 ---
 
-## Argon — Creative Lead
+## Gemini Desktop — Team Neon / Creative Lead
 
-Argon is primarily responsible for:
-
-- Worldbuilding
-- Scenario writing
-- Narrative
-- Characters
-- NPC concepts
-- Monster concepts
-- Dialogue
-- Events
-- Lore
-- Creative content development
-
-Argon primarily works through Google Drive and the project's creative documents.
-
-Argon defines creative intent.
-
-Argon does NOT define technical architecture.
+Neon develops worldbuilding, scenarios, character relationships, NPC and monster concepts, dialogue, event ideas and scripts, and ending proposals. Neon communicates creative intent to Anti. Neon consults Google Drive / Downfall_Project and the collaboration instructions in `Creative_Workspace/00_Management/`, including START_HERE_HARNESS.md and REVIEW_BOARD.md. The Director approves canon and gameplay decisions.
 
 ---
 
-## Sol — Design / Review / Coordination
+## Antigravity — Team Anti / Content Management, System Design and Independent Review
 
-Sol acts as the cross-domain design and review layer.
+Anti manages creative production, content planning, classification and handoffs. Anti leads detailed event branching, trigger conditions, proposed effects and probabilities, and gameplay mechanics documentation.
 
-Sol is primarily responsible for:
-
-- System consistency review
-- Design review
-- Converting creative intent into technical requirements
-- Detecting contradictions between documents
-- Architecture review
-- Data-contract design
-- Reviewing Codex implementation results
-- Mediating conflicts between creative and technical requirements
-
-When a creative requirement requires technical clarification, it may be converted into a TECH_SPEC before Codex implementation.
+Anti reviews architecture, balance, rule and data contracts, cross-system consistency, implementation and code, and conducts independent QA. New gameplay rules and values require Director approval. This role does not grant permission to edit shared code or approved contracts.
 
 ---
 
-## Codex — Technical Lead / Implementation Agent
+## GPT/Codex — Development Planning and Technical Implementation Lead
+
+Codex leads overall development planning, recommends implementation priorities, identifies missing requirements and dependencies, and integrates approved content. The Director decides priorities and scope.
 
 Codex is primarily responsible for:
 
@@ -128,7 +102,7 @@ Codex is primarily responsible for:
 - Performance investigation
 - Tooling
 - Editor utilities
-- Data structures
+- Data structures, including character data
 - Implementation planning
 - Technical documentation
 - Code review
@@ -165,6 +139,8 @@ Downfall separates creative truth from technical truth.
 Primary location:
 
 Google Drive / Downfall_Project
+
+Anti manages Creative_Workspace/ under this root. Codex may read relevant accessible handoffs. Location alone does not establish authority or approval.
 
 Examples include:
 
@@ -210,6 +186,8 @@ Google Drive contains important project source material.
 Codex may read relevant Google Drive documents when they are available through the local Google Drive mount or when explicitly provided.
 
 Codex must treat original creative documents as read-only unless the Director explicitly requests modification.
+
+Do not edit or reorganize Creative_Workspace/ without explicit Director authorization.
 
 Do not:
 
@@ -273,7 +251,7 @@ The collaboration pipeline may use the following document types.
 
 ## CREATIVE_SPEC
 
-Usually produced by Argon.
+Neon and the Director supply creative intent. Anti prepares the handoff and uses the established 13-section CREATIVE_SPEC template for events.
 
 Purpose:
 
@@ -285,7 +263,7 @@ CREATIVE_SPEC does not dictate internal code architecture.
 
 ## TECH_SPEC
 
-Usually produced or reviewed by Sol.
+Anti prepares or reviews gameplay requirements, contracts and acceptance criteria. Codex prepares technical specifications covering runtime architecture, data structures, integration and verification. Report unresolved dependencies before implementing affected behavior.
 
 Purpose:
 
@@ -324,7 +302,7 @@ It should describe:
 
 ## REVIEW_REPORT
 
-Used to review implementation against design and specifications.
+Anti leads independent review and QA against an identified build, commit or isolated snapshot. Distinguish verified results, observations, assumptions and open issues. Codex remains responsible for implementation verification and regression tests.
 
 Codex may provide technical review information but should not impersonate Director approval.
 
@@ -912,6 +890,10 @@ The first goal is to create a reliable development foundation and then build pla
 ---
 
 # 29. Development Philosophy
+
+For each milestone, record the player outcome, verified progress, dependencies, missing requirements, pending Director decisions, parallel work, acceptance evidence and recommended next task. Recommendations do not grant approval.
+
+Before parallel work, agree on owners and allowed files. Avoid concurrent edits to shared documents, contracts and code. Hand off requested changes to the active editor. Anti uses a dedicated branch and worktree for separately authorized repository work. Preserve other contributors' changes and follow section 19.
 
 Downfall uses AI development to increase implementation speed.
 

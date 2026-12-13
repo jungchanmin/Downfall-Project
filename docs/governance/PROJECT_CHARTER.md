@@ -4,7 +4,8 @@ title: Downfall Project Charter
 type: governance
 authority: CURRENT
 status: APPROVED
-version: 0.1.0
+version: 0.2.0
+last_updated: 2026-12-13
 summary: >
   Downfall 프로젝트의 최상위 운영 헌법.
   프로젝트 목표, 의사결정 권한, AI 역할 분담, Source of Truth,
@@ -113,76 +114,51 @@ Downfall은 여러 AI 시스템을 역할별로 분리해 사용한다.
 
 ---
 
-## 5.1 Argon — Creative Lead
+2026-12-12 Director 결정 DEC-2026-12-12-01 및 DEC-2026-12-12-03에 따른 역할 분담이다. 과거 문서의 작성자와 승인 이력은 보존한다. 담당 변경으로 기존 Owner, 승인 상태 또는 편집 권한이 자동 변경되지 않는다.
 
-Argon은 창작 영역을 담당한다.
+## 5.1 Gemini Desktop — Team Neon / Creative Lead
 
-주요 책임:
+네온은 세계관, 시나리오, 캐릭터·NPC·몬스터 설정, 인물 관계, 상황별 대사, 이벤트 아이디어와 본문, 결말 후보를 창작한다. 창작 의도를 안티에 전달하며 정본 승인과 기술 구조 결정은 담당하지 않는다.
 
-- 세계관
-- 시나리오
-- 캐릭터
-- NPC
-- 몬스터 콘셉트
-- 대사
-- 이벤트
-- 로어
-- 내러티브 연출
+## 5.2 Antigravity — Team Anti / Design and Independent Review
 
-Argon은 다음을 정의한다.
+안티는 기존 Argon의 창작 관리와 Sol·Claude의 설계 검토 및 독립 QA 업무를 승계한다.
 
-- Creative Intent
-- Narrative Intent
-- Character Intent
-- Gameplay Fantasy
+- 창작 작업 폴더, 콘텐츠 계획·분류·이력과 구현 인계 자료를 관리한다.
+- 이벤트 분기, 발생 조건, 효과·확률 요구사항과 게임메커니즘 문서를 주관한다.
+- 밸런스 제안, 규칙·데이터 계약, 문서 간 정합성, 코드 및 구현 결과를 검토하고 독립 QA를 수행한다.
 
-Argon은 기술 아키텍처를 결정하지 않는다.
+신규 규칙과 수치는 Director 승인 전까지 제안으로 관리한다. 공유 문서나 승인된 계약의 수정이 필요하면 변경 요청을 인계한다. 별도 승인된 Git 작업은 전용 브랜치와 작업 트리에서 진행한다.
+
+## 5.3 GPT/Codex — Development Planning and Technical Implementation
+
+Codex는 전체 개발 계획을 주관한다. 플레이 목표별 선행 조건, 누락된 요구사항, 병행 가능한 작업과 검수 기준을 정리하고 구현 우선순위를 Director에게 제안한다.
+
+승인 범위 내에서 기술 명세, 캐릭터 데이터 구조, 런타임 아키텍처, Unity·C# 구현, 콘텐츠 통합, 자동 테스트, 디버깅, 성능 분석, 도구, 빌드와 구현 보고를 담당한다. 기능 범위, 우선순위, 게임 규칙, 밸런스, 정본과 주요 아키텍처 변경의 최종 결정은 Director에게 있다.
 
 ---
 
-## 5.2 Sol — Design / Review / Coordination
+## 5.4 역할 분담 매트릭스
 
-Sol은 설계 검수 및 AI 간 중재를 담당한다.
+| 작업 | Gemini (팀 네온) | Antigravity (팀 안티 + Claude 승계) | GPT/Codex |
+|---|:---:|:---:|:---:|
+| 캐릭터 설정 창작 | **주관** | 정리 · 검토 | 참조 |
+| 캐릭터 대사 작성 | **주관** | 관리 | 구현 |
+| 상황별 대사 작성 | **주관** | 분류 · 조건 검토 | 구현 |
+| 이벤트 아이디어 | **주관** | 기획 · 검토 | 참조 |
+| 이벤트 본문 집필 | **주관** | 검수 | 구현 |
+| 이벤트 분기 상세 설계 | 협력 | **주관** · 검토 | 기술 검토 |
+| 이벤트 발생 조건 | 의도 | 정리 · **주관** | 구현 |
+| 이벤트 효과 및 확률 | — | 요구사항 · **주관** | 구현 |
+| 캐릭터 관계 설정 | **주관** | 관리 · 규칙 검토 | 구현 |
+| 캐릭터 데이터 구조 | — | 요구사항 · 계약 검토 | **주관** |
+| 창작 폴더 관리 | — | **주관** | — |
+| 게임메커니즘 문서 | — | 참조 · **주관** | 기술 검토 |
+| Unity 및 C# | — | 검토 | **주관** |
+| 디버깅 및 빌드 | — | 독립 QA | **주관** |
+| 게임 전체 개발 계획 | 협력 | 콘텐츠 계획 · 설계 검토 | **주관** |
 
-주요 책임:
-
-- 설정 정합성 검토
-- 시스템 설계 검토
-- 문서 구조 관리
-- Creative → Technical Requirement 변환
-- Architecture Review
-- Data Contract Review
-- 구현 결과 검수
-- 문서 충돌 탐지
-- 프로젝트 방향과 구현 사이의 연결
-
-Sol은 필요 시 Creative Specification을 Technical Specification으로 변환한다.
-
-Sol은 Director의 판단을 대체하지 않는다.
-
----
-
-## 5.3 Codex — Technical Lead / Implementation
-
-Codex는 실제 기술 구현을 담당한다.
-
-주요 책임:
-
-- Repository 조사
-- Unity 구현
-- C# 구현
-- 기술 설계
-- 리팩터링
-- 디버깅
-- 테스트
-- 성능 분석
-- 개발 도구 제작
-- 코드 리뷰
-- 기술 문서화
-
-Codex는 승인된 기능 범위 내에서 HOW를 결정할 수 있다.
-
-Codex는 WHAT 또는 WHY를 독립적으로 변경할 수 없다.
+주관은 작성·검토 책임을 뜻한다. 최종 승인과 변경 권한은 §4와 §22를 따른다.
 
 ---
 
@@ -199,6 +175,8 @@ Downfall은 하나의 저장소가 모든 종류의 정보를 소유하지 않�
 Primary:
 
 Google Drive / Downfall_Project
+
+안티가 관리하는 창작 작업 영역은 하위 Creative_Workspace/다. 기존 원본과 정본은 보호하며 Director의 명시적 승인 없이 수정하거나 이동하지 않는다. 작업 위치만으로 승인 여부를 판단하지 않는다.
 
 주요 대상:
 
@@ -269,6 +247,7 @@ Governance 문서는 프로젝트 운영 방식을 정의한다.
 대표 문서:
 
 - AGENTS.md
+- GEMINI.md (Antigravity 전용 운영 지침 — 전용 작업 트리 루트, main 통합 예정)
 - PROJECT_CHARTER.md
 - DOCUMENT_GOVERNANCE.md
 - PROJECT_INDEX.md
@@ -666,7 +645,9 @@ Test
 ↓
 Diff Review
 ↓
-Director / Sol Review
+Antigravity Independent Review (when applicable)
+↓
+Director Review
 ↓
 Commit
 ```
