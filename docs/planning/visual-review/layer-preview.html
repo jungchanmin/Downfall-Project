@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아지트 대화 레이어 검토</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161c22;color:#edf0f1;font:16px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:1.35rem;margin:0 0 8px}p{margin:0 0 16px;color:#c4cdd1}.stage{position:relative;aspect-ratio:1672/941;overflow:hidden;background:#252a2d;border:1px solid #72808a;border-radius:5px}.background{position:absolute;width:100%;height:100%;object-fit:contain}.portrait{position:absolute;bottom:0;left:var(--position,3%);height:var(--size,82%);width:auto;object-fit:contain}.dialogue{position:absolute;left:32%;right:3%;bottom:4%;padding:1rem 1.2rem;background:rgba(17,22,26,.92);border:1px solid #c7ad83;border-radius:4px;color:#fff}.dialogue strong{display:block;color:#e6c797;margin-bottom:.25rem}.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:18px}.controls label{display:flex;gap:8px;align-items:center}.controls input[type=range]{width:180px}.note{margin-top:16px;color:#c4cdd1;font-size:.9rem}button,input{font:inherit}button{padding:.45rem .8rem;background:#e8ecee;color:#202b32;border:0;border-radius:4px;cursor:pointer}@media(max-width:650px){main{padding:14px}.dialogue{left:26%;font-size:.78rem;padding:.45rem}.controls{gap:12px}.controls label{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<main>
+<h1>아지트 대화 화면 · 레이어 검토</h1>
+<p>검토용 임시 인물과 배경입니다. 크기와 위치를 바꾸며 가림과 연결감을 살펴볼 수 있습니다.</p>
+<div class="stage" id="stage">
+<img class="background" src="living-room-background-study.png" alt="비 오는 창문과 파란 소파가 있는 임시 거실 배경">
+<img class="portrait" id="portrait" src="portrait-cutout-study.png" alt="검토용 임시 생존자 초상화">
+<div class="dialogue"><strong>임시 생존자</strong><span>대화 문구가 표시될 영역입니다.</span></div>
+</div>
+<div class="controls">
+<label>초상화 크기 <input id="size" type="range" min="55" max="110" value="82"><output id="sizeValue">82%</output></label>
+<label>가로 위치 <input id="position" type="range" min="-15" max="35" value="3"><output id="positionValue">3%</output></label>
+<label><input id="showPortrait" type="checkbox" checked> 초상화 표시</label>
+<button id="reset" type="button">초기 위치</button>
+</div>
+<p class="note">이 화면은 실제 게임과 연결되지 않은 비정본 시안입니다. 그림은 생성된 이미지이며 공간·캐릭터 디자인은 확정되지 않았습니다.</p>
+</main>
+<script>
+const stage=document.getElementById('stage');
+const size=document.getElementById('size');
+const position=document.getElementById('position');
+const visible=document.getElementById('showPortrait');
+const portrait=document.getElementById('portrait');
+function update(){stage.style.setProperty('--size',size.value+'%');stage.style.setProperty('--position',position.value+'%');document.getElementById('sizeValue').textContent=size.value+'%';document.getElementById('positionValue').textContent=position.value+'%';portrait.hidden=!visible.checked;}
+size.addEventListener('input',update);position.addEventListener('input',update);visible.addEventListener('change',update);
+document.getElementById('reset').addEventListener('click',()=>{size.value=82;position.value=3;visible.checked=true;update();});
+update();
+</script>
+</body>
+</html>

@@ -133,6 +133,14 @@ Director 결정(2026-12-06 ~ 12-07)은 후보 Owner 문서에 기록되어 있�
 - 미결: 장비 소지 한도, 억류자 처리, 전유물화(차후), 호감도 효과 수치, 성격 궁합 표 값, 불만/반항 임계값, 대표 장면 선정, 원정 최소 범위의 Owner.
 - 구현 참고: Day One 시연(PR #53)의 Evening 복귀 버튼은 시연용이며 정식 구현은 자동 확정이다.
 
+## 아침 플레이 화면 인수인계 · 2026-12-13 REVIEW
+
+PR #62의 [실행·검증 안내](planning/visual-review/room-demo/README.md)와 [화면 결정 기록](planning/REVIEW_Visual_Asset_Discovery.md)을 먼저 확인한다. 시연은 #60의 고정 커밋 386b70e를 별도 폴더에 추출한 뒤 화면을 연결한다. 저장소 UnityProject를 그대로 실행하면 이 구성이 재현되지 않는다. 일반 실행은 Builds/Playable/Downfall.exe, 자동 시험은 Builds/AutomatedTest/Downfall.exe다.
+
+- ab68541 기준 새벽 보고와 15구역 임시 지도, SD 거실에서 세 인물 초상화 대화, 주방, 통조림과 배급, 시험 행동, 결산과 다음 날까지 검토할 수 있다. 자동 시험 9경로와 캡처 104장을 확인했다. 25일 진행은 시험 조건에서의 시간 전환 검사다.
+- 대화 시안 3명과 배급 시험 A·B 2명은 아직 연결되지 않았다. 지도 배치와 표식, 아침행동 효과, 자산과 수치는 정식 사양으로 확정되지 않았다. [중단 복구 실험](planning/visual-review/room-demo/recovery/README.md)은 별도 시험이며 일반 실행본은 재시작하면 1일차부터 시작한다.
+- 다음 검토 제안은 실제 마우스로 보행 중 선택과 방 이동을 확인하고, 인물 매핑과 정식 행동 범위를 Director와 확인한 뒤 UnityProject 통합 범위를 정하는 것이다. #60과 #62의 병합 여부는 별도로 확인한다.
+
 ## Governance / CI Status
 
 2026-12-02 Director 승인: Project Governance CI 차단 요인(`MECH_NPC_Stats_System` Frontmatter `----` 오류, Lifecycle Status 미허용, `data` Type 미지원)을 `DF-OPS-P0-GOVERNANCE-REPAIR-01` / PR #45로 해결해 main에 병합했다. `tools/wiki/build_index.py`는 DOCUMENT_GOVERNANCE §5 Lifecycle Status와 §6 Legacy 상태를 함께 허용하며 `complete`는 `APPROVED`와 구분된다. Authority 필수화는 범위 밖이다. 남은 운영 과제는 `Build Wiki Index`와 `Project Governance` 워크플로가 main에 동시에 자동 커밋을 push할 때 발생하는 경쟁 실패다.
