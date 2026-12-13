@@ -497,7 +497,7 @@ Wiki/01_Mechanics/MECH_Check_System.md
 
 Authority: CURRENT
 Status: APPROVED
-Version: 1.0.0
+Version: 1.1.0
 Audit Result: NEW SYSTEM / CONSOLIDATE COMPLETE
 
 Purpose:
@@ -506,6 +506,9 @@ Requirement 비교, 성공/실패 및 Margin 반환 계약을 정의한다.
 
 Open Items:
 Opposed Check Formula remains UNDEFINED.
+
+Boundary (v1.1.0, 2026-12-10):
+체력·정신력 0 사망, 특수 사망, 사망 전 개입, 새벽 멘탈 회복, 친밀도·호감도 변화량은 Check가 아닌 확정 규칙이다. Owner는 아래 Candidate 문서이며 Check §30.1이 경계를 기록한다. 멘탈의 판정 Source 사용 여부와 호감도 Modifier 값은 UNDEFINED다.
 
 Approved Balance Baseline:
 Difficulty Requirement = 7 / 9 / 11 / 13 / 15 / 17
@@ -672,9 +675,9 @@ ID: `MECH_Inventory_Storage_System`
 Path: `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md`
 Authority: CURRENT
 Status: APPROVED
-Version: 1.1.0
+Version: 1.2.0
 
-식량, 부품, 금화, 장비의 위치별 수량과 보관·배분 경계를 소유한다.
+식량, 부품, 금화, 장비의 위치별 수량과 보관·배분 경계를 소유한다. 1.2.0은 탐험 복귀 자동 확정과 귀환 정산(식량·금화·부품 공용, 장비 보관소, 유물 유지)을 포함한다.
 
 ## Survival / Meal System
 
@@ -687,6 +690,16 @@ Version: 1.0.0
 식사 배분과 허기 변화의 승인된 Gameplay 규칙을 소유한다. 허기 상태는 NPC Stats, 시간 전환은 Time, 위치별 수량은 Inventory / Storage를 따른다.
 
 Work record: `Wiki/01_Mechanics/LOG_Resource_Survival_Ownership_2026-12-03.md` (REFERENCE).
+
+## Candidate Owners — Survival / Relationship (CURRENT_CANDIDATE / REVIEW)
+
+2026-12-06 ~ 12-07 Director 결정을 기록한 후보 Owner 문서다. 승인(APPROVED)이 아니며 Director 승격 전에는 구현 요구사항으로 확정하지 않는다. 승인된 방향은 각 문서에 기록되어 있고 세부 수치는 UNDEFINED다.
+
+- `MECH_Life_State_System` — `Wiki/01_Mechanics/MECH_Life_State_System.md` (0.2.0): 체력·정신력 0과 특수 사망, 개입 창, 사망 위치별 소지품 처리, 회수자 순서.
+- `MECH_Mental_State_System` — `Wiki/01_Mechanics/MECH_Mental_State_System.md` (0.1.0): 새벽 멘탈 회복(정신력 1:1, 최대 3), 정신력 0 사망 연계.
+- `MECH_Relationship_System` — `Wiki/01_Mechanics/MECH_Relationship_System.md` (0.1.0): 친밀도 0–10, 호감도 −2..+3, 경계·보통·우호, 불만/반항 파생.
+- 계약 후보: `docs/planning/SPEC_DRAFT_Dawn_Mental_And_Affinity.md`, `docs/planning/SPEC_DRAFT_Expedition_Return_Settlement.md` (탐험 복귀·정산).
+- 검토 자료: `docs/planning/REVIEW_Event_Term_Mapping.md`, `docs/planning/REVIEW_Representative_Scene_Candidates.md`.
 
 ---
 

@@ -112,6 +112,19 @@ PR #44 DayCycle은 2026-12-03 main에 병합됐다. 식량 이동 시연은 `cod
 
 Unity PR #44는 별도 검증과 조건부 병합을 기다린다. 이 브랜치는 main 기준 문서 작업이며 로컬 Combat 변경과 개발 트랙의 최신 미커밋 Context를 포함하지 않는다. 통합 시 양쪽 내용과 최신 main을 보존해 정합화한다.
 
+## Survival / Relationship Rules Handoff (2026-12-10)
+
+Director 결정(2026-12-06 ~ 12-07)은 후보 Owner 문서에 기록되어 있다(`CURRENT_CANDIDATE / REVIEW`, 경로는 Index의 Candidate Owners). 이 요약은 복구용이며 승인된 Owner가 아니다.
+
+- 멘탈: 최대 10, 하한 없음, NPC별 시작값. 새벽에 음수 멘탈을 정신력 1:1로 회복하며 새벽당 최대 3, 나머지는 이월한다. 정신력이 정확히 0이 되면 부분 회복 없이 사망 판정이다.
+- 사망: 체력 또는 정신력 0은 Check가 아닌 확정 규칙이다. 아이템·생존자 효과의 개입이 항상 먼저다. 특수 사망은 스탯과 무관하며 사망 방지는 여전히 발동할 수 있다. 개입 횟수·순서·비용은 미정이다.
+- 소지품: 아지트 사망은 아지트로, 외출 중 사망은 동행자가 자동 회수하고 없으면 소실, 유물은 항상 소실이다.
+- 관계: 친밀도 0–10(방향 있는 쌍)이 넘치거나 음수가 되면 호감도(−2..+3, 한계 초과 없음)가 이월 변화한다. 표시는 경계·보통·우호이며 경계와 높은 불만도가 불만/반항을 파생한다. 리더와 동료만 대상이며 지역 NPC는 보류다. 효과 수치는 UNDEFINED다.
+- 탐험 복귀: Noon 출발, Evening 전환에 자동 확정. 식량·금화·부품은 공용 보관소로, 장비는 아지트 보관소로 돌아가고 유물은 유지한다. 회수품은 편성 순서 첫 회수자의 개인 소지품이다. 첫 구현은 당일 복귀만이다. `MECH_Inventory_Storage_System` 1.2.0(PR #57)에 반영됐다.
+- Check: `MECH_Check_System` 1.1.0 §30.1에 위 규칙이 Check 대상이 아님을 기록했다. 멘탈의 판정 Source 사용과 호감도 Modifier 값은 미정이다.
+- 미결: 장비 소지 한도, 억류자 처리, 전유물화(차후), 호감도 효과 수치, 성격 궁합 표 값, 불만/반항 임계값, 대표 장면 선정, 원정 최소 범위의 Owner.
+- 구현 참고: Day One 시연(PR #53)의 Evening 복귀 버튼은 시연용이며 정식 구현은 자동 확정이다.
+
 ## Governance / CI Status
 
 2026-12-02 Director 승인: Project Governance CI 차단 요인(`MECH_NPC_Stats_System` Frontmatter `----` 오류, Lifecycle Status 미허용, `data` Type 미지원)을 `DF-OPS-P0-GOVERNANCE-REPAIR-01` / PR #45로 해결해 main에 병합했고, PR #44에도 main을 반영해 CI가 통과한다. `tools/wiki/build_index.py`는 DOCUMENT_GOVERNANCE §5 Lifecycle Status와 §6 Legacy 상태를 함께 허용하며 `complete`는 `APPROVED`와 구분된다. Authority 필수화는 범위 밖이다. 남은 운영 과제: `Build Wiki Index`와 `Project Governance` 워크플로가 main에 동시에 자동 커밋을 push할 때 발생하는 경쟁 실패.

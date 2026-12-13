@@ -12,6 +12,7 @@ parent:
 references:
   - MECH_NPC_Stats_System
   - MECH_Time_System
+  - MECH_Check_System
   - MECH_Life_State_System
 
 summary: >
