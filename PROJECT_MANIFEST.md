@@ -4,17 +4,17 @@
 
 ## Repository summary
 
-- Total tracked candidates: 279
-- Text/config candidates: 184
-- Binary/other candidates: 95
+- Total tracked candidates: 398
+- Text/config candidates: 240
+- Binary/other candidates: 158
 
 ## Category summary
 
 | Category | Files |
 |---|---:|
-| Documentation | 34 |
+| Documentation | 82 |
 | GitHub automation | 2 |
-| Other | 150 |
+| Other | 221 |
 | Runtime code | 3 |
 | Tools | 6 |
 | Wiki | 84 |
@@ -23,19 +23,22 @@
 
 | Extension | Files |
 |---|---:|
-| `.md` | 141 |
-| `.meta` | 48 |
+| `.md` | 155 |
+| `.meta` | 86 |
+| `.cs` | 59 |
 | `.asset` | 27 |
-| `.cs` | 23 |
+| `.png` | 17 |
 | `(none)` | 16 |
-| `.asmdef` | 6 |
+| `.asmdef` | 9 |
+| `.ps1` | 6 |
 | `.py` | 6 |
-| `.unity` | 4 |
+| `.unity` | 5 |
+| `.txt` | 4 |
 | `.json` | 3 |
 | `.yml` | 2 |
+| `.html` | 1 |
 | `.inputactions` | 1 |
 | `.scenetemplate` | 1 |
-| `.txt` | 1 |
 
 ## File inventory
 
@@ -43,9 +46,9 @@
 
 | Path | Size | Kind | SHA-256 |
 |---|---:|---|---|
-| `docs/CONTEXT_CURRENT.md` | 21208 | text/config | `73308224006f` |
+| `docs/CONTEXT_CURRENT.md` | 52703 | text/config | `812d3fc13201` |
 | `docs/GITHUB_WORKFLOW.md` | 4804 | text/config | `347e6438da5e` |
-| `docs/PROJECT_INDEX.md` | 20734 | text/config | `6ac578c8c077` |
+| `docs/PROJECT_INDEX.md` | 23540 | text/config | `89ff9189bee9` |
 | `docs/WIKI_MIGRATION_BACKLOG.md` | 3457 | text/config | `bc05ffab6f4f` |
 | `docs/ai/SOLO_DEV_AI_TOOLS_TUTORIAL.md` | 18126 | text/config | `6aca143c1b34` |
 | `docs/ai/UNITY_EDITOR_WORKFLOW.md` | 1251 | text/config | `a3674051d489` |
@@ -63,20 +66,68 @@
 | `docs/governance/CONFIGUREBOOK_IMPORT_POLICY.md` | 1880 | text/config | `63fcc354f8be` |
 | `docs/governance/DOCUMENTATION_MIGRATION_PLAN.md` | 3742 | text/config | `4ff569cfac75` |
 | `docs/governance/DOCUMENT_GOVERNANCE.md` | 19694 | text/config | `7461e4e84482` |
-| `docs/governance/PROJECT_CHARTER.md` | 14991 | text/config | `e32ac915b3e5` |
+| `docs/governance/PROJECT_CHARTER.md` | 17385 | text/config | `671a5e0a8b3a` |
 | `docs/planning/CONFIGUREBOOK_IMPORT_TRACKER.md` | 4480 | text/config | `065d03f77b30` |
 | `docs/planning/DIRECTOR_INVENTORY_DECISIONS_2026-12-03.md` | 3789 | text/config | `3827afcb02bf` |
-| `docs/planning/IMPLEMENTATION_ROADMAP.md` | 5719 | text/config | `32924263d0f3` |
+| `docs/planning/DRAFT_Morning_Incident_Tech_Spec.md` | 30988 | text/config | `23c220575ad8` |
+| `docs/planning/GUIDE_Morning_Incident_Review.md` | 6572 | text/config | `2e8e8d77e517` |
+| `docs/planning/HANDOFF_Morning_Incident_Review.md` | 13368 | text/config | `221f0f224788` |
+| `docs/planning/IMPLEMENTATION_ROADMAP.md` | 25808 | text/config | `59f294722c70` |
 | `docs/planning/LOCATION_RESOURCE_MONSTER_CROSSCHECK.md` | 6360 | text/config | `b6d594558734` |
 | `docs/planning/PROJECT_STATE.md` | 2659 | text/config | `1be38f3c99ff` |
+| `docs/planning/REPORT_Day_One_Survival.md` | 6020 | text/config | `1f578ad9d14c` |
 | `docs/planning/REPORT_Food_Transfer_Prototype.md` | 2195 | text/config | `752eaea1b7a5` |
+| `docs/planning/REPORT_Morning_Incident_Prototype.md` | 37327 | text/config | `224d80f35008` |
+| `docs/planning/REVIEW_CanInPocket_Ration_Narration.md` | 3717 | text/config | `9bd8454712d5` |
+| `docs/planning/REVIEW_Event_Contract_Boundaries.md` | 22764 | text/config | `02a7d0e9080a` |
 | `docs/planning/REVIEW_Event_Term_Mapping.md` | 26096 | text/config | `bb6080eb5f45` |
+| `docs/planning/REVIEW_Food_Prototype_Integration.md` | 5790 | text/config | `c4eeba72f153` |
 | `docs/planning/REVIEW_Representative_Scene_Candidates.md` | 15942 | text/config | `d7b606c50519` |
+| `docs/planning/REVIEW_Sanity_Check_Calibration.md` | 5024 | text/config | `8cd828bea8f2` |
+| `docs/planning/REVIEW_Visual_Asset_Discovery.md` | 16903 | text/config | `38df2072c856` |
 | `docs/planning/SPEC_DRAFT_Dawn_Mental_And_Affinity.md` | 24497 | text/config | `2834a55ab5d8` |
 | `docs/planning/SPEC_DRAFT_Expedition_Return_Settlement.md` | 6786 | text/config | `6625eee9e172` |
 | `docs/planning/TECH_SPEC_ClawLunge_Recent_Action_Context.md` | 8339 | text/config | `29331a84e47f` |
 | `docs/planning/TECH_SPEC_DayCycle_Prototype.md` | 3324 | text/config | `de88e5e32d70` |
 | `docs/planning/TECH_SPEC_Food_Transfer_Prototype.md` | 2675 | text/config | `abfc08c7a985` |
+| `docs/planning/visual-review/GENERATION_NOTES.md` | 10498 | text/config | `9a51a03255a2` |
+| `docs/planning/visual-review/LAYER_STUDY.md` | 3691 | text/config | `d1d4b7afc684` |
+| `docs/planning/visual-review/character-style-exploration.png` | 2340201 | binary/other | `9519006317e7` |
+| `docs/planning/visual-review/hideout-five-survivors-chibi-comparison.png` | 2605733 | binary/other | `3b2ee107badf` |
+| `docs/planning/visual-review/hideout-five-survivors-exploration.png` | 2208885 | binary/other | `1af4845f6458` |
+| `docs/planning/visual-review/hideout-five-survivors-large-proportions.png` | 2764052 | binary/other | `6d59b89e972d` |
+| `docs/planning/visual-review/layer-preview.html` | 3567 | binary/other | `a46546ab2229` |
+| `docs/planning/visual-review/living-room-background-study.png` | 2004942 | binary/other | `830c05c03a78` |
+| `docs/planning/visual-review/portrait-cutout-study.png` | 1762698 | binary/other | `3f9f34e4c591` |
+| `docs/planning/visual-review/room-abc.png` | 3033808 | binary/other | `dafead7825a6` |
+| `docs/planning/visual-review/room-demo/BuildReview.ps1` | 3162 | binary/other | `f5075fce33e3` |
+| `docs/planning/visual-review/room-demo/BuildRoomReview.cs` | 1099 | text/config | `aa28a756d59b` |
+| `docs/planning/visual-review/room-demo/PrepareMorningReview.ps1` | 10376 | binary/other | `d62d5c992d27` |
+| `docs/planning/visual-review/room-demo/PrepareRoomPointer.ps1` | 1144 | binary/other | `cb4f48c7392a` |
+| `docs/planning/visual-review/room-demo/PrepareRoomSmoke.ps1` | 1188 | binary/other | `0aa1c5f57d2c` |
+| `docs/planning/visual-review/room-demo/README.md` | 32704 | text/config | `b83bfd6a7d4e` |
+| `docs/planning/visual-review/room-demo/RoomCan.cs` | 1876 | text/config | `05c323224de1` |
+| `docs/planning/visual-review/room-demo/RoomMeals.cs` | 2574 | text/config | `b11ec28f83d8` |
+| `docs/planning/visual-review/room-demo/RoomMorning.cs` | 4739 | text/config | `33c2f64885c9` |
+| `docs/planning/visual-review/room-demo/RoomPointer.cs` | 9499 | text/config | `dc3f30bdd0f1` |
+| `docs/planning/visual-review/room-demo/RoomReview.cs` | 8297 | text/config | `9b9cb05a5281` |
+| `docs/planning/visual-review/room-demo/RoomSmoke.cs` | 9319 | text/config | `4ebfb8cc0fb9` |
+| `docs/planning/visual-review/room-demo/RoomSupplies.cs` | 3520 | text/config | `74fff2e6b438` |
+| `docs/planning/visual-review/room-demo/RoomVillage.cs` | 5315 | text/config | `2bf51f37748f` |
+| `docs/planning/visual-review/room-demo/TestReview.ps1` | 3938 | binary/other | `cd0dfcdc1327` |
+| `docs/planning/visual-review/room-demo/avatars.png` | 1298246 | binary/other | `731beef4504e` |
+| `docs/planning/visual-review/room-demo/interior.png` | 2409703 | binary/other | `c6930f3cae6e` |
+| `docs/planning/visual-review/room-demo/kitchen.png` | 2445693 | binary/other | `5b854c6b476c` |
+| `docs/planning/visual-review/room-demo/omen-kitchen.png` | 2293603 | binary/other | `8d900d8cca84` |
+| `docs/planning/visual-review/room-demo/omen-room.png` | 2370412 | binary/other | `3afc9a4cfb09` |
+| `docs/planning/visual-review/room-demo/people.png` | 2140754 | binary/other | `1cb744d7bd6b` |
+| `docs/planning/visual-review/room-demo/quiet-kitchen.png` | 2364827 | binary/other | `bbe561d3e763` |
+| `docs/planning/visual-review/room-demo/quiet-room.png` | 2443707 | binary/other | `9255b6b1ba84` |
+| `docs/planning/visual-review/room-demo/recovery/README.md` | 2515 | text/config | `3003860440f0` |
+| `docs/planning/visual-review/room-demo/recovery/RecoveryTrial.cs` | 6871 | text/config | `6baf6620c52d` |
+| `docs/planning/visual-review/room-demo/recovery/TestRecovery.ps1` | 1287 | binary/other | `bd76d8061674` |
+| `docs/planning/visual-review/room-demo/room.png` | 2551830 | binary/other | `8e5d905c08f7` |
+| `docs/planning/visual-review/room-demo/walk.png` | 2018990 | binary/other | `89fe131746cd` |
 
 ### GitHub automation
 
@@ -91,7 +142,7 @@
 |---|---:|---|---|
 | `.cursorrules` | 2387 | text/config | `e76bdf134f90` |
 | `.gitignore` | 2615 | text/config | `2272b2ba8492` |
-| `AGENTS.md` | 23099 | text/config | `d6499bb3bd45` |
+| `AGENTS.md` | 24782 | text/config | `af65a72cea9f` |
 | `ConfigureBook/Events/N18/Morning/RandomEncount/NMR001_Rachel_Azit.md` | 5047 | text/config | `d43c192b26c5` |
 | `ConfigureBook/Events/N18/Morning/RandomEncount/NMR002_Rachel_Azit.md` | 4813 | text/config | `e22531f93803` |
 | `ConfigureBook/Events/N18/Morning/RandomEncount/NMR003_Rachel_Azit.md` | 4109 | text/config | `15f867f856b1` |
@@ -130,11 +181,23 @@
 | `README.md` | 3833 | text/config | `498874e5cdae` |
 | `UnityProject/Assets/Editor/CreateFoodTransferScene.cs` | 904 | text/config | `7fa097928898` |
 | `UnityProject/Assets/Editor/CreateFoodTransferScene.cs.meta` | 59 | binary/other | `d8b727c719b5` |
+| `UnityProject/Assets/Editor/DownfallDevelopmentBuild.cs` | 2033 | text/config | `e184610366b9` |
+| `UnityProject/Assets/Editor/DownfallDevelopmentBuild.cs.meta` | 60 | binary/other | `cccfd81ece91` |
 | `UnityProject/Assets/Editor/DownfallExternalRefresh.cs` | 1393 | text/config | `0de13c31e508` |
 | `UnityProject/Assets/Editor/DownfallExternalRefresh.cs.meta` | 59 | binary/other | `775e54b05a17` |
 | `UnityProject/Assets/Editor.meta` | 172 | binary/other | `9c8eb51ae36b` |
+| `UnityProject/Assets/Resources/CanInPocketTest/Failure.txt` | 1389 | text/config | `d74ab92f7867` |
+| `UnityProject/Assets/Resources/CanInPocketTest/Failure.txt.meta` | 60 | binary/other | `771ee34c7030` |
+| `UnityProject/Assets/Resources/CanInPocketTest/Intro.txt` | 2090 | text/config | `eeaef337a1a3` |
+| `UnityProject/Assets/Resources/CanInPocketTest/Intro.txt.meta` | 60 | binary/other | `3347ae4b6f17` |
+| `UnityProject/Assets/Resources/CanInPocketTest/Success.txt` | 1621 | text/config | `ac3969dda3cb` |
+| `UnityProject/Assets/Resources/CanInPocketTest/Success.txt.meta` | 60 | binary/other | `0dda2ea3fb77` |
+| `UnityProject/Assets/Resources/CanInPocketTest.meta` | 77 | binary/other | `54d1bbfa5f2a` |
+| `UnityProject/Assets/Resources.meta` | 77 | binary/other | `2f025b2d869f` |
 | `UnityProject/Assets/Scenes/DayCyclePrototype.unity` | 73774 | binary/other | `75e77fd26378` |
 | `UnityProject/Assets/Scenes/DayCyclePrototype.unity.meta` | 155 | binary/other | `46c4cfe18261` |
+| `UnityProject/Assets/Scenes/DayOneSurvivalPrototype.unity` | 7286 | binary/other | `6cb7dd79d0da` |
+| `UnityProject/Assets/Scenes/DayOneSurvivalPrototype.unity.meta` | 99 | binary/other | `7007ea76e468` |
 | `UnityProject/Assets/Scenes/FoodTransferPrototype.unity` | 6854 | binary/other | `513b523314c3` |
 | `UnityProject/Assets/Scenes/FoodTransferPrototype.unity.meta` | 152 | binary/other | `5cf76b73c0ef` |
 | `UnityProject/Assets/Scenes/SampleScene.unity` | 9947 | binary/other | `387d8216a517` |
@@ -168,6 +231,31 @@
 | `UnityProject/Assets/Scripts/FoodTransfer/FoodTransferPrototype.cs` | 1898 | text/config | `e033a378cced` |
 | `UnityProject/Assets/Scripts/FoodTransfer/FoodTransferPrototype.cs.meta` | 59 | binary/other | `8c235d9689ce` |
 | `UnityProject/Assets/Scripts/FoodTransfer.meta` | 169 | binary/other | `89018f0b2dc1` |
+| `UnityProject/Assets/Scripts/Survival/CanInPocketPrototype.cs` | 875 | text/config | `71fd024f4d09` |
+| `UnityProject/Assets/Scripts/Survival/CanInPocketPrototype.cs.meta` | 60 | binary/other | `a6dae5545e8c` |
+| `UnityProject/Assets/Scripts/Survival/CanMorningPoolDemo.cs` | 3427 | text/config | `1095a41095cf` |
+| `UnityProject/Assets/Scripts/Survival/CanMorningPoolDemo.cs.meta` | 60 | binary/other | `230d7e10dbb8` |
+| `UnityProject/Assets/Scripts/Survival/DayOneSurvival.cs` | 5836 | text/config | `934aa3309873` |
+| `UnityProject/Assets/Scripts/Survival/DayOneSurvival.cs.meta` | 96 | binary/other | `20f80a5d7dab` |
+| `UnityProject/Assets/Scripts/Survival/DayOneSurvivalView.cs` | 33912 | text/config | `bc4bc349801b` |
+| `UnityProject/Assets/Scripts/Survival/DayOneSurvivalView.cs.meta` | 96 | binary/other | `0c9de5c71dd7` |
+| `UnityProject/Assets/Scripts/Survival/Downfall.Survival.asmdef` | 127 | text/config | `d09be59194f4` |
+| `UnityProject/Assets/Scripts/Survival/Downfall.Survival.asmdef.meta` | 110 | binary/other | `faf52393e6e0` |
+| `UnityProject/Assets/Scripts/Survival/EventOutcomeHistoryPrototype.cs` | 1227 | text/config | `df131dc75b6f` |
+| `UnityProject/Assets/Scripts/Survival/EventOutcomeHistoryPrototype.cs.meta` | 60 | binary/other | `12d3adf958a9` |
+| `UnityProject/Assets/Scripts/Survival/MorningCandidatePrototype.cs` | 1907 | text/config | `ff591b863ad1` |
+| `UnityProject/Assets/Scripts/Survival/MorningCandidatePrototype.cs.meta` | 60 | binary/other | `25c88ae1218f` |
+| `UnityProject/Assets/Scripts/Survival/MorningExitPrototype.cs` | 5218 | text/config | `78923525efc5` |
+| `UnityProject/Assets/Scripts/Survival/MorningExitPrototype.cs.meta` | 60 | binary/other | `f35d04cdc0d8` |
+| `UnityProject/Assets/Scripts/Survival/MorningMealMilestonesPrototype.cs` | 2578 | text/config | `c5fc649841c7` |
+| `UnityProject/Assets/Scripts/Survival/MorningMealMilestonesPrototype.cs.meta` | 60 | binary/other | `8ffe1a73142e` |
+| `UnityProject/Assets/Scripts/Survival/MorningRoundPrototype.cs` | 11789 | text/config | `5386e2b40d87` |
+| `UnityProject/Assets/Scripts/Survival/MorningRoundPrototype.cs.meta` | 60 | binary/other | `127eb638a5d3` |
+| `UnityProject/Assets/Scripts/Survival/MorningTimingPrototype.cs` | 1995 | text/config | `6ccd7d463bc4` |
+| `UnityProject/Assets/Scripts/Survival/MorningTimingPrototype.cs.meta` | 60 | binary/other | `5d4268489a13` |
+| `UnityProject/Assets/Scripts/Survival/MorningTransitionPrototype.cs` | 1825 | text/config | `a49b592c36a0` |
+| `UnityProject/Assets/Scripts/Survival/MorningTransitionPrototype.cs.meta` | 60 | binary/other | `046cc9963666` |
+| `UnityProject/Assets/Scripts/Survival.meta` | 116 | binary/other | `735800816d5a` |
 | `UnityProject/Assets/Scripts/Time/DayCycle.cs` | 3451 | text/config | `9659a37b2655` |
 | `UnityProject/Assets/Scripts/Time/DayCycle.cs.meta` | 59 | binary/other | `d5369b0a03cd` |
 | `UnityProject/Assets/Scripts/Time/DayCycleHost.cs` | 842 | text/config | `a69d9fbf7cf8` |
@@ -205,12 +293,46 @@
 | `UnityProject/Assets/Tests/EditMode/DayCycleTests.cs.meta` | 59 | binary/other | `d3c337bc173c` |
 | `UnityProject/Assets/Tests/EditMode/Downfall.Time.EditModeTests.asmdef` | 204 | text/config | `77c9150ad69e` |
 | `UnityProject/Assets/Tests/EditMode/Downfall.Time.EditModeTests.asmdef.meta` | 166 | binary/other | `f4989821b2fc` |
+| `UnityProject/Assets/Tests/EditMode/Survival/CanInPocketNarrationTests.cs` | 398 | text/config | `db92ed71c789` |
+| `UnityProject/Assets/Tests/EditMode/Survival/CanInPocketNarrationTests.cs.meta` | 60 | binary/other | `49450125e06b` |
+| `UnityProject/Assets/Tests/EditMode/Survival/CanInPocketPrototypeTests.cs` | 3255 | text/config | `bcea3fc91fc7` |
+| `UnityProject/Assets/Tests/EditMode/Survival/CanInPocketPrototypeTests.cs.meta` | 60 | binary/other | `0052f13aa231` |
+| `UnityProject/Assets/Tests/EditMode/Survival/CanMorningPoolDemoTests.cs` | 4183 | text/config | `0473a7a3b072` |
+| `UnityProject/Assets/Tests/EditMode/Survival/CanMorningPoolDemoTests.cs.meta` | 60 | binary/other | `ae8aa29843ae` |
+| `UnityProject/Assets/Tests/EditMode/Survival/DayOneSurvivalTests.cs` | 9740 | text/config | `927de50b3ec8` |
+| `UnityProject/Assets/Tests/EditMode/Survival/DayOneSurvivalTests.cs.meta` | 96 | binary/other | `0504559abe6b` |
+| `UnityProject/Assets/Tests/EditMode/Survival/Downfall.Survival.EditModeTests.asmdef` | 205 | text/config | `210c6e63dd13` |
+| `UnityProject/Assets/Tests/EditMode/Survival/Downfall.Survival.EditModeTests.asmdef.meta` | 110 | binary/other | `ed6deeb948f8` |
+| `UnityProject/Assets/Tests/EditMode/Survival/EventOutcomeHistoryPrototypeTests.cs` | 2548 | text/config | `722473f0d6ec` |
+| `UnityProject/Assets/Tests/EditMode/Survival/EventOutcomeHistoryPrototypeTests.cs.meta` | 60 | binary/other | `067566ea6007` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningCandidatePrototypeTests.cs` | 3417 | text/config | `0e8a56d84e4f` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningCandidatePrototypeTests.cs.meta` | 60 | binary/other | `aedf17aa6c3e` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningExitPrototypeTests.cs` | 6827 | text/config | `696530cbf0bd` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningExitPrototypeTests.cs.meta` | 60 | binary/other | `8b9f7544432f` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningMealHistoryIntegrationTests.cs` | 2653 | text/config | `6ee78fdc0d11` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningMealHistoryIntegrationTests.cs.meta` | 60 | binary/other | `a99c2deb7136` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningMealMilestonesPrototypeTests.cs` | 3031 | text/config | `2d37334a458b` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningMealMilestonesPrototypeTests.cs.meta` | 60 | binary/other | `20e7e0c48754` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningRoundPrototypeTests.cs` | 18937 | text/config | `78b15853e85f` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningRoundPrototypeTests.cs.meta` | 60 | binary/other | `12da63adaeae` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningSliceIntegrationTests.cs` | 10429 | text/config | `582b4350d73b` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningSliceIntegrationTests.cs.meta` | 60 | binary/other | `5999b2cf6d13` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningTimingPrototypeTests.cs` | 3510 | text/config | `30ce6caba08f` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningTimingPrototypeTests.cs.meta` | 60 | binary/other | `670e312b4301` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningTransitionPrototypeTests.cs` | 4731 | text/config | `b77cc542a742` |
+| `UnityProject/Assets/Tests/EditMode/Survival/MorningTransitionPrototypeTests.cs.meta` | 60 | binary/other | `06b55af3ae4b` |
+| `UnityProject/Assets/Tests/EditMode/Survival.meta` | 116 | binary/other | `4d6cb846f40b` |
 | `UnityProject/Assets/Tests/EditMode.meta` | 172 | binary/other | `3b356b4373d1` |
 | `UnityProject/Assets/Tests/FoodTransfer/Downfall.FoodTransfer.EditModeTests.asmdef` | 195 | text/config | `5c3bf9df75c8` |
 | `UnityProject/Assets/Tests/FoodTransfer/Downfall.FoodTransfer.EditModeTests.asmdef.meta` | 163 | binary/other | `e5543a84b79e` |
 | `UnityProject/Assets/Tests/FoodTransfer/FoodTransferTests.cs` | 1846 | text/config | `3fa4ce557c33` |
 | `UnityProject/Assets/Tests/FoodTransfer/FoodTransferTests.cs.meta` | 59 | binary/other | `6848e08f232a` |
 | `UnityProject/Assets/Tests/FoodTransfer.meta` | 169 | binary/other | `566dbc5fec99` |
+| `UnityProject/Assets/Tests/PlayMode/DayOneScenePlayModeTests.cs` | 1687 | text/config | `2a53509b13db` |
+| `UnityProject/Assets/Tests/PlayMode/DayOneScenePlayModeTests.cs.meta` | 60 | binary/other | `0a63c3f3b4d1` |
+| `UnityProject/Assets/Tests/PlayMode/Downfall.Survival.PlayModeTests.asmdef` | 153 | text/config | `30f6b893b8ad` |
+| `UnityProject/Assets/Tests/PlayMode/Downfall.Survival.PlayModeTests.asmdef.meta` | 60 | binary/other | `2b84792981b3` |
+| `UnityProject/Assets/Tests/PlayMode.meta` | 77 | binary/other | `bdd32dfe418c` |
 | `UnityProject/Assets/Tests.meta` | 172 | binary/other | `7f775bc21532` |
 | `UnityProject/Packages/manifest.json` | 2295 | text/config | `d957d7b19b0a` |
 | `UnityProject/Packages/packages-lock.json` | 15186 | text/config | `726872497e73` |
@@ -266,7 +388,7 @@
 | `Wiki/00_System/DESIGN_PILLARS.md` | 8784 | text/config | `d09e09e583cf` |
 | `Wiki/00_System/DOCUMENT_RULES.md` | 2706 | text/config | `d1087cbac9a9` |
 | `Wiki/00_System/PROJECT_CANON.md` | 6441 | text/config | `1875eab247bc` |
-| `Wiki/00_System/Wiki_Index.md` | 41074 | text/config | `e6dc5733b11d` |
+| `Wiki/00_System/Wiki_Index.md` | 41074 | text/config | `040fb3eceb6c` |
 | `Wiki/00_Templates/EVT_Conveyor_Belt_Master_Prompt.md` | 10003 | text/config | `28c8d951b3c8` |
 | `Wiki/00_Templates/EVT_Interactive.md` | 12053 | text/config | `326da972ccfb` |
 | `Wiki/00_Templates/EVT_Notification.md` | 15413 | text/config | `0fe965526be4` |
@@ -275,7 +397,7 @@
 | `Wiki/00_Templates/QA_Refactoring_Anchor_Protocol.md` | 5046 | text/config | `2aef4a4f3fde` |
 | `Wiki/00_Templates/Survivor_Lore_Bible_Template.md` | 19288 | text/config | `39469294a693` |
 | `Wiki/01_Mechanics/LOG_Resource_Survival_Ownership_2026-12-03.md` | 1879 | text/config | `c7840bf6fb3a` |
-| `Wiki/01_Mechanics/MECH_Check_System.md` | 19570 | text/config | `8352dfb6a722` |
+| `Wiki/01_Mechanics/MECH_Check_System.md` | 22774 | text/config | `2d99d401c4c0` |
 | `Wiki/01_Mechanics/MECH_Combat_Action_Runtime_System.md` | 26203 | text/config | `914eed79cab8` |
 | `Wiki/01_Mechanics/MECH_Combat_Action_System.md` | 20082 | text/config | `c2a74a062290` |
 | `Wiki/01_Mechanics/MECH_Combat_Positioning_System.md` | 16868 | text/config | `870c80230af1` |
@@ -284,8 +406,8 @@
 | `Wiki/01_Mechanics/MECH_Encounter_Resolution_System.md` | 17725 | text/config | `16059f716e80` |
 | `Wiki/01_Mechanics/MECH_Event_Reward_Appraisal.md` | 15529 | text/config | `9f667b4551c2` |
 | `Wiki/01_Mechanics/MECH_Inventory_Storage_System.md` | 3692 | text/config | `2d469694dfd0` |
-| `Wiki/01_Mechanics/MECH_Life_State_System.md` | 5718 | text/config | `29619409da2d` |
-| `Wiki/01_Mechanics/MECH_Mental_State_System.md` | 3536 | text/config | `b3410cc130de` |
+| `Wiki/01_Mechanics/MECH_Life_State_System.md` | 5740 | text/config | `7b7aeec3b6c8` |
+| `Wiki/01_Mechanics/MECH_Mental_State_System.md` | 3558 | text/config | `d5092b513164` |
 | `Wiki/01_Mechanics/MECH_Monster_AI.md` | 20890 | text/config | `e039338bc042` |
 | `Wiki/01_Mechanics/MECH_NPC_Stats_System.md` | 15141 | text/config | `c28ec687a7f8` |
 | `Wiki/01_Mechanics/MECH_Quirk_Mental_DB.md` | 13473 | text/config | `c61d31f1c196` |
@@ -298,7 +420,7 @@
 | `Wiki/01_Mechanics/MECH_Resource_System.md` | 18976 | text/config | `0e9bbf151ad4` |
 | `Wiki/01_Mechanics/MECH_Skill_Catalog.md` | 14640 | text/config | `5c41173d0542` |
 | `Wiki/01_Mechanics/MECH_Status_Effect_DB.md` | 8113 | text/config | `83fff9caf51f` |
-| `Wiki/01_Mechanics/MECH_Survival_Meal_System.md` | 2693 | text/config | `90314de29d31` |
+| `Wiki/01_Mechanics/MECH_Survival_Meal_System.md` | 3211 | text/config | `38ec70610fc1` |
 | `Wiki/01_Mechanics/Time_System.md` | 14375 | text/config | `6d2b0b606904` |
 | `Wiki/02_World/Locations/Abandoned_Cabins.md` | 4703 | text/config | `53474f737f8a` |
 | `Wiki/02_World/Locations/Cathedral.md` | 6397 | text/config | `b4aa23fbecd9` |
