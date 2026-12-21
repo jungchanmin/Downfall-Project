@@ -18,6 +18,8 @@ public static class HideoutBuild
                 !view.isActiveAndEnabled || !view.HasRooms ||
                 roots[0].GetComponentInChildren<DayCycleHost>(true) != null)
                 throw new BuildFailedException("Expected one active HideoutView with two backgrounds and no legacy phase host.");
+            using var session = new Downfall.Survival.HideoutSession();
+            view.ValidateCast(session);
         }
         finally { EditorSceneManager.ClosePreviewScene(preview); }
     }

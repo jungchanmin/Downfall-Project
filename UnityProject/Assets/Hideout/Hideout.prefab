@@ -116,3 +116,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Downfall.Hideout::HideoutView
   livingRoom: {fileID: 2800000, guid: 47fd7b8fc5522da48b50d973bfdbe851, type: 3}
   kitchen: {fileID: 2800000, guid: 4496f64384ffa824aa0347ee015c1fe9, type: 3}
+  dialogue: {fileID: 4900000, guid: 5fe84326de133c213e238928be1ca826, type: 3}
+  cast:
+  - id: SURV_AUSTIN_WOOD
+    figure: {fileID: 2800000, guid: 685ea994e2d34f28bcaa738227bba0ba, type: 3}
+    portrait: {fileID: 2800000, guid: 685ea994e2d34f28bcaa738227bba0ba, type: 3}
+    figureUv: {serializedVersion: 2, x: 0.175, y: 0, width: 0.58, height: 1}
+    portraitUv: {serializedVersion: 2, x: 0, y: 0, width: 1, height: 1}
+    seat: {x: -555, y: 20}
+    height: 327
+  - id: SURV_RACHEL_LOPEZ
+    figure: {fileID: 2800000, guid: 88805247d6d2ec9c724ae311183b3bae, type: 3}
+    portrait: {fileID: 2800000, guid: 899d4ecb92606d8e0dd365da6aa0a5be, type: 3}
+    figureUv: {serializedVersion: 2, x: 0.39226519337016574, y: 0.0027624309392265192, width: 0.22099447513812154, height: 0.9903314917127072}
+    portraitUv: {serializedVersion: 2, x: 0.3333333333333333, y: 0, width: 0.3333333333333333, height: 1}
+    seat: {x: 0, y: -93}
+    height: 400
+  - id: SURV_GAVIN_JACKSON
+    figure: {fileID: 2800000, guid: 88805247d6d2ec9c724ae311183b3bae, type: 3}
+    portrait: {fileID: 2800000, guid: 899d4ecb92606d8e0dd365da6aa0a5be, type: 3}
+    figureUv: {serializedVersion: 2, x: 0.7320441988950276, y: 0.012430939226519336, width: 0.1919889502762431, height: 0.8439226519337016}
+    portraitUv: {serializedVersion: 2, x: 0.6666666666666666, y: 0, width: 0.3333333333333333, height: 1}
+    seat: {x: 548, y: -61}
+    height: 359

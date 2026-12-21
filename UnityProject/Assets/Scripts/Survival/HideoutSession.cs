@@ -8,7 +8,7 @@ namespace Downfall.Survival
     public enum HideoutCommand
     {
         ReadReport, OpenMap, CloseMap, LivingRoom, Kitchen, BeginMeals, Serve, CloseMeals,
-        Rest, Guard, Talk, FinishEvent, Settle, Advance
+        Rest, Guard, Talk, FinishEvent, Settle, Advance, Speak, LeaveConversation
     }
 
     // The cycle never escapes this session. UI callbacks carry their originating revision.
@@ -25,6 +25,7 @@ namespace Downfall.Survival
         bool busy, disposed;
 
         public int Revision { get; private set; }
+        public DayOneSurvival.Survivor Speaker { get; private set; }
         public bool MapOpen { get; private set; }
         public bool InKitchen { get; private set; }
         public HideoutCommand? Action { get; private set; }
@@ -103,6 +104,12 @@ namespace Downfall.Survival
                 morning.FinishEvent();
                 return Scan();
             }
+            if (Speaker != null)
+            {
+                if (command != HideoutCommand.LeaveConversation) return false;
+                Speaker = null;
+                return true;
+            }
             if (MapOpen)
             {
                 if (command == HideoutCommand.Kitchen) InKitchen = true;
@@ -114,6 +121,12 @@ namespace Downfall.Survival
             switch (Stage)
             {
                 case Step.FreeInteraction:
+                    if (command == HideoutCommand.Speak)
+                    {
+                        if (!survival.TryGetSurvivor(recipient, out var person) || person.IsAway) return false;
+                        Speaker = person;
+                        return true;
+                    }
                     if (command == HideoutCommand.OpenMap) { MapOpen = true; return true; }
                     if (!InKitchen || command != HideoutCommand.BeginMeals) return false;
                     morning.StartMeals();

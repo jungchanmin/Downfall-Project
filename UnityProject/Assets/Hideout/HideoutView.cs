@@ -8,7 +8,7 @@ using Cmd = Downfall.Survival.HideoutCommand;
 using Step = Downfall.Survival.MorningThreeTimingDemo<string>.Step;
 
 [RequireComponent(typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster))]
-public sealed class HideoutView : MonoBehaviour
+public sealed partial class HideoutView : MonoBehaviour
 {
     [SerializeField] Texture2D livingRoom;
     [SerializeField] Texture2D kitchen;
@@ -24,6 +24,7 @@ public sealed class HideoutView : MonoBehaviour
         if (!HasRooms) throw new System.InvalidOperationException("Missing hideout background.");
         font = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "맑은 고딕", "Arial" }, 32);
         session = new HideoutSession();
+        ValidateCast(session);
         var events = new GameObject("Input", typeof(EventSystem), typeof(InputSystemUIInputModule));
         events.transform.SetParent(transform, false);
         Render();
@@ -56,6 +57,7 @@ public sealed class HideoutView : MonoBehaviour
     void Label(string title, float x, float y, int size, Color color, float width = 1150)
     {
         var label = Box(title,x,y,width,80).gameObject.AddComponent<Text>();
+        label.supportRichText = false;
         label.font = font;
         label.fontSize = size;
         label.alignment = TextAnchor.MiddleCenter;
@@ -131,6 +133,7 @@ public sealed class HideoutView : MonoBehaviour
             Card("아침 사건",session.Incident);
             Button(Cmd.FinishEvent,"확인");
         }
+        else if (session.Speaker != null) DrawConversation();
         else if (session.MapOpen)
         {
             Card("거점 지도","현재 위치   /   " + room);
@@ -140,8 +143,9 @@ public sealed class HideoutView : MonoBehaviour
         }
         else if (session.Stage == Step.FreeInteraction)
         {
+            DrawCast();
             Panel("Dock",0,-450,1800,130,Ink);
-            Label(session.InKitchen ? "주방에서 배급을 시작할 수 있습니다." : "지도에서 주방으로 이동하세요.",-470,-450,27,Color.white,810);
+            Label(session.InKitchen ? "주방에서 배급을 시작할 수 있습니다." : "생존자를 선택해 말을 걸어 보세요.",-470,-450,27,Color.white,810);
             Button(Cmd.OpenMap,"거점 지도",300,-450);
             if (session.InKitchen) Button(Cmd.BeginMeals,"배급 시작",700,-450);
         }
