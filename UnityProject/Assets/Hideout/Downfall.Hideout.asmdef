@@ -1,0 +1,4 @@
+{
+    "name": "Downfall.Hideout",
+    "references": ["Downfall.Time", "Downfall.Survival", "UnityEngine.UI", "Unity.InputSystem"]
+}

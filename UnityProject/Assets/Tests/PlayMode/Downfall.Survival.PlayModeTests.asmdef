@@ -1,5 +1,5 @@
 {
   "name": "Downfall.Survival.PlayModeTests",
-  "references": ["Downfall.Survival", "Downfall.Time"],
+  "references": ["Downfall.Survival", "Downfall.Time", "UnityEngine.UI"],
   "optionalUnityReferences": ["TestAssemblies"]
 }
