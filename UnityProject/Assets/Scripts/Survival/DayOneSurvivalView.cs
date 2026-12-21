@@ -28,7 +28,9 @@ namespace Downfall.Survival
         private int threeTimingOccurrenceMode;
         private bool showThreeTimingEvent;
         private MorningThreeTimingDemo<string> threeTimingDemo;
-        private static readonly string[] ThreeTimingSurvivors = { "demo-survivor-a", "demo-survivor-b" };
+        private static readonly SurvivorId DemoParticipant = new SurvivorId("demo-survivor-a");
+        private DayOneSurvival.Survivor canParticipant;
+        private string[] ThreeTimingSurvivors;
         private readonly EventOutcomeHistoryPrototype unifiedHistory = new EventOutcomeHistoryPrototype();
         private CanInPocketPrototype unifiedCan = new CanInPocketPrototype();
         private MorningMealMilestonesPrototype<string> unifiedMilestones;
@@ -66,7 +68,12 @@ namespace Downfall.Survival
             host = GetComponent<DayCycleHost>();
             // Survivor A is only a test stand-in for the pre-campaign meal history.
             survival = new DayOneSurvival(host.Cycle, sharedFood: 5, firstHunger: 2, secondHunger: 0, firstPreviousDayMeal: true);
-            poolDemo = new CanMorningPoolDemo(survival);
+            if (!survival.TryGetSurvivor(DemoParticipant, out canParticipant))
+                throw new System.InvalidOperationException("Missing can demo participant.");
+            ThreeTimingSurvivors = new string[survival.Survivors.Count];
+            for (int i = 0; i < ThreeTimingSurvivors.Length; i++)
+                ThreeTimingSurvivors[i] = survival.Survivors[i].Id.Value;
+            poolDemo = new CanMorningPoolDemo(survival, DemoParticipant);
             dawnTransition = new MorningTransitionPrototype(host.Cycle, PrepareMorningTest, advancePhase: () =>
             {
                 var day = host.Cycle.CurrentDay;
@@ -212,7 +219,7 @@ namespace Downfall.Survival
                 threeTimingDemo = new MorningThreeTimingDemo<string>(round, ThreeTimingSurvivors, includePrelude: true);
             }
             if (unifiedTestRunning)
-                unifiedMilestones = new MorningMealMilestonesPrototype<string>("demo-survivor-a", true, new System.Random());
+                unifiedMilestones = new MorningMealMilestonesPrototype<string>(DemoParticipant.Value, true, new System.Random());
             poolDemo.Prepare(day);
             poolNarrationAvailable = false;
             poolResult = "Test occurrence reserved. Open this window in Morning.";
@@ -226,7 +233,7 @@ namespace Downfall.Survival
             GUI.color = previousColor;
             var style = new GUIStyle(GUI.skin.label) { wordWrap = true };
             GUILayout.Label("Separate pool test: survivor A stands in for Rachel. Day 1 previous-day meal is received; that separate test forces occurrence and uses one timing.", style);
-            var previousMeal = survival.Survivors[0].ReceivedMealPreviousDay;
+            var previousMeal = canParticipant.ReceivedMealPreviousDay;
             GUILayout.Label($"Previous-day meal: {(previousMeal.HasValue ? (previousMeal.Value ? "received" : "not received") : "unknown")}", style);
             GUILayout.Label(unifiedHistory.TryGetOutcome(UnifiedCan, out var unifiedSuccess)
                 ? $"Unified can test history: completed / {(unifiedSuccess ? "success" : "failure")} (session only)"
@@ -271,7 +278,7 @@ namespace Downfall.Survival
                 return host.Cycle.CurrentPhase == DayPhase.Noon;
             });
             var selection = afterMealTest.ReachBeforeMeals(new[] { UnifiedCan },
-                item => survival.Survivors[0].ReceivedMealPreviousDay == true && !unifiedHistory.HasCompleted(item),
+                item => canParticipant.ReceivedMealPreviousDay == true && !unifiedHistory.HasCompleted(item),
                 ChooseTestCandidate);
             showBeforeMealTest = selection == MorningRoundPrototype<string>.Resolution.Selected;
             if (showBeforeMealTest) unifiedCan = new CanInPocketPrototype();
@@ -284,10 +291,10 @@ namespace Downfall.Survival
             showThreeTimingEvent = threeTimingDemo.AdvanceEvents(survivor =>
             {
                 if (step == MorningThreeTimingDemo<string>.Step.BeforeMealsEvents)
-                    return survivor == ThreeTimingSurvivors[0] ? new[] { UnifiedCan } : System.Array.Empty<string>();
+                    return survivor == DemoParticipant.Value ? new[] { UnifiedCan } : System.Array.Empty<string>();
                 return new[] { step == MorningThreeTimingDemo<string>.Step.AfterMealsEvents ? "test-after-meal" : "test-after-action" };
             }, (survivor, item) => item != UnifiedCan ||
-                (survival.Survivors[0].ReceivedMealPreviousDay == true && !unifiedHistory.HasCompleted(item)), ChooseTestCandidate);
+                (canParticipant.ReceivedMealPreviousDay == true && !unifiedHistory.HasCompleted(item)), ChooseTestCandidate);
             if (showThreeTimingEvent && threeTimingDemo.PendingEvent == UnifiedCan) unifiedCan = new CanInPocketPrototype();
             result = showThreeTimingEvent ? "Test incident pending; Morning remains active." : $"Test step: {threeTimingDemo.Current}.";
         }

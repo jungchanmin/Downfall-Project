@@ -8,7 +8,7 @@ namespace Downfall.Survival
     public sealed class CanMorningPoolDemo
     {
         public enum Outcome { WrongPhase, NotPrepared, NoOccurrence, NoCandidate, AlreadyResolved, Success, Failure, TimingPassed }
-        private const string TestSurvivor = "demo-survivor-a";
+        private readonly DayOneSurvival.Survivor participant;
         private const string EventId = "EVT_A005_CanInPocket";
         private readonly DayOneSurvival survival;
         private readonly EventOutcomeHistoryPrototype history = new EventOutcomeHistoryPrototype();
@@ -18,8 +18,13 @@ namespace Downfall.Survival
         public bool? CompletedSuccess => can.Result?.Success;
 
         public CanMorningPoolDemo(DayOneSurvival survival)
+            : this(survival, new SurvivorId("demo-survivor-a")) { }
+
+        public CanMorningPoolDemo(DayOneSurvival survival, SurvivorId participantId)
         {
             this.survival = survival ?? throw new ArgumentNullException(nameof(survival));
+            if (!survival.TryGetSurvivor(participantId, out participant))
+                throw new ArgumentException("Event participant is missing from the roster.", nameof(participantId));
         }
 
         // Called by the demo view immediately before it asks the existing host to end Dawn.
@@ -28,7 +33,7 @@ namespace Downfall.Survival
         {
             if (day <= preparedDay) throw new InvalidOperationException("Morning already prepared or day is invalid.");
             var next = new MorningRoundPrototype<string>();
-            next.TryPlan(TestSurvivor, true, 1, new Random());
+            next.TryPlan(participant.Id.Value, true, 1, new Random());
             morning = next;
             preparedDay = day;
         }
@@ -41,8 +46,8 @@ namespace Downfall.Survival
             if (survival.MealsCompletedToday) return Outcome.TimingPassed;
             foreach (var survivor in survival.Survivors)
                 if (survivor.HasReceivedMealToday) return Outcome.TimingPassed;
-            var result = morning.Resolve(TestSurvivor, 0, new[] { EventId },
-                id => survival.Survivors[0].ReceivedMealPreviousDay == true && !history.HasCompleted(id),
+            var result = morning.Resolve(participant.Id.Value, 0, new[] { EventId },
+                id => participant.ReceivedMealPreviousDay == true && !history.HasCompleted(id),
                 candidates => 0, selected =>
                 {
                     if (!can.Resolve(dice)) throw new InvalidOperationException("Demo event is already resolved.");

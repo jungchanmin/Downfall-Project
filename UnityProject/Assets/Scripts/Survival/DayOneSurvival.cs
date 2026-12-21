@@ -17,12 +17,15 @@ namespace Downfall.Survival
             MealLimitReached,
             MealDistributionClosed,
             MealDistributionAlreadyCompleted,
-            FullHungerOutsideDemoScope
+            FullHungerOutsideDemoScope,
+            UnknownSurvivor
         }
 
         public sealed class Survivor
         {
-            public string Name { get; }
+            public SurvivorDefinition Definition { get; }
+            public SurvivorId Id => Definition.Id;
+            public string Name => Definition.Name;
             public int Hunger { get; internal set; }
             public int PersonalFood { get; internal set; }
             public bool IsAway { get; internal set; }
@@ -30,17 +33,18 @@ namespace Downfall.Survival
             public bool? ReceivedMealPreviousDay { get; internal set; }
             internal bool HasReceivedMealToday { get; set; }
 
-            internal Survivor(string name, int hunger, bool? previousDayMeal)
+            internal Survivor(SurvivorStart start)
             {
-                Name = name;
-                Hunger = Math.Max(MinimumHunger, Math.Min(MaximumHunger, hunger));
-                ReceivedMealPreviousDay = previousDayMeal;
+                Definition = start.Definition;
+                Hunger = Math.Max(MinimumHunger, Math.Min(MaximumHunger, start.Hunger));
+                ReceivedMealPreviousDay = start.PreviousDayMeal;
             }
         }
 
         private const int MinimumHunger = -3;
         private const int MaximumHunger = 10;
         private readonly DayCycle cycle;
+        private readonly Dictionary<SurvivorId, int> indices = new Dictionary<SurvivorId, int>();
 
         public int SharedFood { get; private set; }
         public bool MealsCompletedToday { get; private set; }
@@ -48,18 +52,55 @@ namespace Downfall.Survival
 
         public DayOneSurvival(DayCycle cycle, int sharedFood, int firstHunger, int secondHunger,
             bool? firstPreviousDayMeal = null, bool? secondPreviousDayMeal = null)
+            : this(cycle, sharedFood, new[]
+            {
+                new SurvivorStart(new SurvivorDefinition(new SurvivorId("demo-survivor-a"), "Survivor A"), firstHunger, firstPreviousDayMeal),
+                new SurvivorStart(new SurvivorDefinition(new SurvivorId("demo-survivor-b"), "Survivor B"), secondHunger, secondPreviousDayMeal)
+            }) { }
+
+        // The input order determines processing order. UI sorting must use a separate view.
+        public DayOneSurvival(DayCycle cycle, int sharedFood, IReadOnlyList<SurvivorStart> roster)
         {
             this.cycle = cycle ?? throw new ArgumentNullException(nameof(cycle));
             if (sharedFood < 0) throw new ArgumentOutOfRangeException(nameof(sharedFood));
+            if (roster == null) throw new ArgumentNullException(nameof(roster));
+            if (roster.Count == 0) throw new ArgumentException("Empty starting roster.", nameof(roster));
+
+            var members = new Survivor[roster.Count];
+            for (var i = 0; i < members.Length; i++)
+            {
+                var start = roster[i] ?? throw new ArgumentException($"Missing entry at {i}.", nameof(roster));
+                var id = start.Definition.Id;
+                if (!indices.TryAdd(id, i))
+                    throw new ArgumentException($"Duplicate survivor ID '{id}' at {i}.", nameof(roster));
+                members[i] = new Survivor(start);
+            }
 
             SharedFood = sharedFood;
-            Survivors = Array.AsReadOnly(new[]
-            {
-                new Survivor("Survivor A", firstHunger, firstPreviousDayMeal),
-                new Survivor("Survivor B", secondHunger, secondPreviousDayMeal)
-            });
+            Survivors = Array.AsReadOnly(members);
             cycle.DayStarted += OnDayStarted;
         }
+
+        public bool TryGetSurvivor(SurvivorId id, out Survivor survivor)
+        {
+            survivor = indices.TryGetValue(id, out var i) ? Survivors[i] : null;
+            return survivor != null;
+        }
+
+        public Outcome ServeMeal(SurvivorId id) =>
+            indices.TryGetValue(id, out var i) ? ServeMeal(i) : Outcome.UnknownSurvivor;
+
+        public Outcome SupplyExpedition(SurvivorId id, int amount) =>
+            indices.TryGetValue(id, out var i) ? SupplyExpedition(i, amount) : Outcome.UnknownSurvivor;
+
+        public Outcome Depart(SurvivorId id) =>
+            indices.TryGetValue(id, out var i) ? Depart(i) : Outcome.UnknownSurvivor;
+
+        public Outcome FindFood(SurvivorId id, int amount) =>
+            indices.TryGetValue(id, out var i) ? FindFood(i, amount) : Outcome.UnknownSurvivor;
+
+        public Outcome ConfirmReturn(SurvivorId id) =>
+            indices.TryGetValue(id, out var i) ? ConfirmReturn(i) : Outcome.UnknownSurvivor;
 
         public Outcome ServeMeal(int survivorIndex)
         {

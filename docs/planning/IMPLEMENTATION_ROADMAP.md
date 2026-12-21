@@ -5,7 +5,7 @@ type: planning
 authority: CURRENT_CANDIDATE
 status: REVIEW
 version: 0.4.1
-last_updated: 2026-12-13
+last_updated: 2026-12-21
 ---
 
 # Unity Implementation Roadmap — 정본화 검토 초안
@@ -22,7 +22,11 @@ last_updated: 2026-12-13
 - 식량 이동 시연은 별도 `origin/codex/food-flow-slice`의 기록 `0446480`에서 확인했다. 이 기록에는 Director 시연 확인과 해당 브랜치 EditMode 11/11 결과가 있다. 최신 main에 적용하기 전에 씬·테스트·데이터 경계를 현재 Owner 및 1d12 기준선과 대조한다. 이전 식량 소비 실험의 임시 식량 3과 반복 소비는 채택 대상에서 제외한다.
 - 기존 Combat과 Unity 설정 변경을 보존한다. 미승인 AI 패키지는 baseline에서 제외하고 LEGACY DayCycle은 유지한다.
 
-## M0 통합 검토 — 2026-12-13
+## M1 명단 기반 — 2026-12-21
+
+M0는 main에 반영됐다. [M1-01~02 실행 및 검증 기록](M1_ROSTER.md)을 기준으로 명단 처리와 거점 UI 작업을 구분한다.
+
+## 이전 M0 통합 검토 — 2026-12-13
 
 로컬 후보는 main 기준 842860c에 #61, #53·58·59를 포함하는 #60과 #62를 결합한다. 기본 UnityProject와 [거점 검토 시연](visual-review/room-demo/README.md)은 구분한다. 후자는 386b70e 소스에 별도 화면을 연결하며 정식 M1 통합은 보류한다. 원본 이력 접근성을 보존한다.
 

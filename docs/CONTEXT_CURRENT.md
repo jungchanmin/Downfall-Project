@@ -1,6 +1,6 @@
 # Downfall — Current Context Recovery
 
-Last reviewed: 2026-12-13 (AI coordination and task routing only)
+Last reviewed: 2026-12-21 (M0 integration and M1 roster)
 
 이 문서는 세션 복구용 현재 상태 요약이다. **Gameplay Rule의 Authoritative Owner가 아니다.** 최신 Director 지시와 `PROJECT_INDEX`가 가리키는 실제 Owner를 확인하고 충돌은 보고한다. 이 요약으로 Candidate를 승인하거나 구현 요구사항을 새로 만들지 않는다.
 
@@ -17,7 +17,7 @@ Last reviewed: 2026-12-13 (AI coordination and task routing only)
 
 병행 작업 시 파일별 편집 담당자를 정하고 변경 요청은 담당자에게 인계한다. 별도 승인된 안티의 Git 작업은 전용 브랜치와 작업 트리에서 진행한다. Codex의 검증 결과와 안티의 독립 QA에는 검토한 빌드 또는 소스 기준을 명시한다.
 
-원본 `claude/project-thread-k6m9zq`의 미커밋 기록과 PR #53·#58~62를 `codex/m0-integration-validation`에서 대조했다. 이 후보는 main에 병합되지 않았다.
+원본 `claude/project-thread-k6m9zq`의 미커밋 기록과 PR #53·#58~62를 `codex/m0-integration-validation`에서 대조했다. Director 승인 후 2026-12-21 main에 b06fe74를 반영했다. fadc200은 후속 자동 문서 갱신이다.
 
 ## Current Phase
 
@@ -129,13 +129,13 @@ Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제�
 
 ## Current Next Task
 
-M0 통합 후보의 검증 결과와 미반영 항목을 Director가 검토한다. main 병합 및 푸시는 별도 결정 후 진행한다.
+M1-01~02에서 3인 명단·ID 조회·배급 이력을 검증했다. 다음은 M1-03 아침 진행 요청 일원화와 M1-04 거점 전용 씬이다. [작업 기록](planning/M1_ROSTER.md)을 확인한다.
 
 아래는 병행 작업 후보이며 착수 순서는 최신 Director 지시와 [구현 로드맵](planning/IMPLEMENTATION_ROADMAP.md)을 대조해 정한다.
 
 ### Development / Codex
 
-현재 작업본과 main의 차이를 확인하고 생존 루프·아침 사건의 시연 검증 범위와 통합 상태를 구분한다. 비주얼·UI·리소스 과제와 다음 플레이 목표에 필요한 의존성 및 검수 기준을 정리한다.
+기존 DayOne 시연의 A/B를 유지하면서 M1 전용 씬에서 하나의 명단으로 대화·배급·사건을 연결한다. 영구 키와 실제 시작 수치는 미정이다.
 
 ### Creative Production / Neon
 
