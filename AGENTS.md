@@ -606,6 +606,18 @@ If tests cannot be run, clearly state that.
 
 Never claim a test passed if it was not executed.
 
+## Director playtesting and automated regression
+
+Codex owns compilation, automated regression (including relevant EditMode and PlayMode tests), build creation and package checks. The Director plays the game and gives the final playtest verdict. Unless the Director explicitly requests it for a specific task, do not launch or drive the standalone player for playtesting, simulate a playthrough or capture gameplay on the Director’s behalf. This does not restrict automated regression tests.
+
+For each playable milestone, provide:
+
+- A one-click Windows executable with its required files, a direct launch link and a short Korean quick start. It must run without Unity Editor. If distributing a ZIP, include the whole runnable folder and extraction instructions.
+- A repeatable, player-controlled test loop. List the starting conditions, actions, expected visible results and how to reset or retry. Recommend a short first pass. For chance-dependent outcomes, offer clearly labeled fixed scenarios alongside normal play. Keep test overrides out of production builds.
+- In-game access to instructions, restart, user-triggered screenshots, pass/issue recording and a copyable feedback summary. State where local records are saved. Do not automatically send feedback.
+
+Report the source revision and build, automated results, package checks, Anti’s independent QA and the Director’s verdict separately. Mark unperformed checks as unverified and Director playtesting as pending until the Director reports a result. A successful build or automated test does not establish playtest approval.
+
 ---
 
 # 17. Error Handling
