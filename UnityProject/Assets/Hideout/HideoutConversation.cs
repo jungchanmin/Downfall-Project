@@ -106,6 +106,7 @@ public sealed partial class HideoutView
         Label(speaker.Name,350,271,41,Gold);
         bool reviewing = preview >= 0;
         string heading = reviewing ? $"대사 검수   {preview+1} / {entries.Count}     {line.context}" :
+            session.Reaction(speaker.Id) != null ? "주방    /    배급 후 반응" :
             (session.InKitchen ? "주방" : "거실") + "    /    자유 대화";
         Label(heading,350,201,24,Color.white,1070);
         string body = response?.reply ?? line?.body ?? "지금은 나눌 이야기가 없습니다.";

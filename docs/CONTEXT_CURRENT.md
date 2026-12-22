@@ -129,7 +129,7 @@ Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제�
 
 ## Current Next Task
 
-M1-01~02에서 3인 명단·ID 조회·배급 이력을 검증했다. M1-03~04에서 [아침 진행과 거점 전용 씬](planning/M1_HIDEOUT.md)을 연결했다. [M1-05A/B](planning/M1_DIALOGUE.md)에서 3인 선택, 기본 대화 6종과 개발용 31종 검수를 연결했다. 레이첼 기본 인사는 원고가 필요하다. 다음은 M1-06 배급 편집·이력이다.
+M1-01~02에서 3인 명단·ID 조회·배급 이력을 검증했다. M1-03~04에서 [아침 진행과 거점 전용 씬](planning/M1_HIDEOUT.md)을 연결했다. [M1-05A/B](planning/M1_DIALOGUE.md)에서 3인 선택, 기본 대화 6종과 개발용 31종 검수를 연결했다. 레이첼 기본 인사는 원고가 필요하다. [M1-06](planning/M1_MEALS.md)에서 배급 편집·당일 반응·다음 날 이력과 통조림 사건을 연결했다. 다음은 M1-07 독립 QA와 통합 검수다. 저장 및 정식 수치는 후속이다.
 
 아래는 병행 작업 후보이며 착수 순서는 최신 Director 지시와 [구현 로드맵](planning/IMPLEMENTATION_ROADMAP.md)을 대조해 정한다.
 

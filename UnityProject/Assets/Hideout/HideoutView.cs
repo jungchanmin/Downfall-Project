@@ -23,7 +23,7 @@ public sealed partial class HideoutView : MonoBehaviour
     {
         if (!HasRooms) throw new System.InvalidOperationException("Missing hideout background.");
         font = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "맑은 고딕", "Arial" }, 32);
-        session = new HideoutSession();
+        session = HideoutSession.Playable();
         ValidateCast(session);
         var events = new GameObject("Input", typeof(EventSystem), typeof(InputSystemUIInputModule));
         events.transform.SetParent(transform, false);
@@ -119,7 +119,7 @@ public sealed partial class HideoutView : MonoBehaviour
         if (session.Ended) { Card("25일 종료","시연을 마쳤습니다."); return; }
         if (session.Phase == DayPhase.Dawn)
         {
-            Card("새벽 보고", session.Day == 1 ? "생존자 3명   /   공용 식량 5개" : "새로운 하루가 시작되었습니다. 허기가 반영되었습니다.");
+            DrawReport();
             Button(Cmd.ReadReport,"아침 시작");
         }
         else if (session.Phase != DayPhase.Morning)
@@ -128,6 +128,7 @@ public sealed partial class HideoutView : MonoBehaviour
             Card(phase,"아침 이후의 활동은 이번 시연에서 생략합니다.");
             Button(Cmd.Advance,"다음 시간으로");
         }
+        else if (session.CanPending) DrawCan();
         else if (session.Pending)
         {
             Card("아침 사건",session.Incident);
@@ -151,12 +152,11 @@ public sealed partial class HideoutView : MonoBehaviour
         }
         else if (session.Stage == Step.Meals)
         {
-            Card("아침 배급","이번 시연에서는 식량을 나누지 않고 진행합니다.");
-            Button(Cmd.CloseMeals,"무배급 마감",-260);
+            DrawMeals();
         }
         else if (session.Stage == Step.ActionDecision)
         {
-            Card("아침행동 선택","행동에 따른 수치 변화는 아직 적용되지 않습니다.");
+            DrawMealSummary();
             Button(Cmd.Rest,ActionName(Cmd.Rest),-350);
             Button(Cmd.Guard,ActionName(Cmd.Guard));
             Button(Cmd.Talk,ActionName(Cmd.Talk),350);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Downfall.Time;
+using Downfall.Check;
 using Step = Downfall.Survival.MorningThreeTimingDemo<string>.Step;
 
 namespace Downfall.Survival
@@ -8,7 +9,8 @@ namespace Downfall.Survival
     public enum HideoutCommand
     {
         ReadReport, OpenMap, CloseMap, LivingRoom, Kitchen, BeginMeals, Serve, CloseMeals,
-        Rest, Guard, Talk, FinishEvent, Settle, Advance, Speak, LeaveConversation
+        Rest, Guard, Talk, FinishEvent, Settle, Advance, Speak, LeaveConversation,
+        UndoMeal, MealReaction, ResolveCan
     }
 
     // The cycle never escapes this session. UI callbacks carry their originating revision.
@@ -23,6 +25,38 @@ namespace Downfall.Survival
         readonly string[] ids;
         MorningThreeTimingDemo<string> morning;
         bool busy, disposed;
+        static readonly SurvivorId Rachel = new SurvivorId("SURV_RACHEL_LOPEZ");
+        const string CanId = "EVT_A005_CanInPocket";
+        readonly CanInPocketPrototype can = new CanInPocketPrototype();
+        readonly IDiceProvider dice;
+        int canDay;
+        public bool? CanSuccessToday => canDay == Day ? can.Result.Success : (bool?)null;
+        public bool CanPending => Pending && Incident == CanId && Participant == Rachel.Value && dice != null;
+        public DayOneSurvival.Outcome? MealResult { get; private set; }
+
+        public string Reaction(SurvivorId id)
+        {
+            if (!survival.MealsCompletedToday || Stage != Step.ActionDecision || Pending ||
+                !survival.TryGetSurvivor(id, out var person) || person.IsAway) return null;
+            if (id == Rachel && CanSuccessToday.HasValue)
+                return (CanSuccessToday.Value ? "CanSuccess" : "CanFailure") +
+                    (person.MealsToday > 0 ? "Received" : "Skipped");
+            return person.MealsToday > 0 ? "Received" : null;
+        }
+
+        IReadOnlyList<string> Candidates(string id)
+        {
+            if (dice != null && id == Rachel.Value && morning.Current == Step.BeforeMealsEvents &&
+                can.Result == null && survival.TryGetSurvivor(Rachel, out var person) &&
+                !person.IsAway && person.ReceivedMealPreviousDay == true)
+                return new[] {CanId};
+            return Array.Empty<string>();
+        }
+
+        public static HideoutSession Playable() => Playable(null, null);
+
+        public static HideoutSession Playable(Random random, IDiceProvider dice) =>
+            new HideoutSession(random, null, null, dice ?? new SystemRandomDiceProvider());
 
         public int Revision { get; private set; }
         public DayOneSurvival.Survivor Speaker { get; private set; }
@@ -40,15 +74,19 @@ namespace Downfall.Survival
         public IReadOnlyList<DayOneSurvival.Survivor> Roster => survival.Survivors;
 
         public HideoutSession(Random random = null, Func<string, IReadOnlyList<string>> candidates = null,
-            Func<string, string, bool> eligible = null)
+            Func<string, string, bool> eligible = null) : this(random, candidates, eligible, null) { }
+
+        private HideoutSession(Random random, Func<string, IReadOnlyList<string>> candidates,
+            Func<string, string, bool> eligible, IDiceProvider dice)
         {
+            this.dice = dice;
             this.random = random ?? new Random();
-            this.candidates = candidates ?? (_ => Array.Empty<string>());
+            this.candidates = candidates ?? Candidates;
             this.eligible = eligible ?? ((_, _) => true);
             // Fixture values only. Replace with approved starting stats when available.
             survival = new DayOneSurvival(cycle, 5, new[]
             {
-                Start("SURV_RACHEL_LOPEZ", "레이첼 로페즈"),
+                new SurvivorStart(new SurvivorDefinition(Rachel, "레이첼 로페즈"), 0, dice != null ? true : (bool?)null),
                 Start("SURV_GAVIN_JACKSON", "가빈 잭슨"),
                 Start("SURV_AUSTIN_WOOD", "오스틴 우드")
             });
@@ -62,6 +100,7 @@ namespace Downfall.Survival
 
         void Prepare(int day)
         {
+            MealResult = null;
             // Quiet day fixture. Occurrences are drawn once before timings.
             var plan = MorningRoundPrototype<string>.PlanRoster(ids,
                 _ => MorningTimingPrototype.ChooseOccurrence(30, random), 3, random);
@@ -100,6 +139,12 @@ namespace Downfall.Survival
             }
             if (Pending)
             {
+                if (CanPending && !CanSuccessToday.HasValue)
+                {
+                    if (command != HideoutCommand.ResolveCan || !can.Resolve(dice)) return false;
+                    canDay = Day;
+                    return true;
+                }
                 if (command != HideoutCommand.FinishEvent) return false;
                 morning.FinishEvent();
                 return Scan();
@@ -132,13 +177,23 @@ namespace Downfall.Survival
                     morning.StartMeals();
                     return Scan();
                 case Step.Meals:
-                    if (command == HideoutCommand.Serve)
-                        return survival.ServeMeal(recipient) == DayOneSurvival.Outcome.Success;
+                    if (command == HideoutCommand.Serve || command == HideoutCommand.UndoMeal)
+                    {
+                        MealResult = command == HideoutCommand.Serve
+                            ? survival.ServeMeal(recipient) : survival.UndoMeal(recipient);
+                        return MealResult == DayOneSurvival.Outcome.Success;
+                    }
                     if (command != HideoutCommand.CloseMeals ||
                         survival.CompleteMeals() != DayOneSurvival.Outcome.Success) return false;
                     morning.CompleteMeals();
                     return Scan();
                 case Step.ActionDecision:
+                    if (command == HideoutCommand.MealReaction && Reaction(recipient) != null &&
+                        survival.TryGetSurvivor(recipient, out var recipientState))
+                    {
+                        Speaker = recipientState;
+                        return true;
+                    }
                     if (command != HideoutCommand.Rest && command != HideoutCommand.Guard &&
                         command != HideoutCommand.Talk) return false;
                     Action = command;

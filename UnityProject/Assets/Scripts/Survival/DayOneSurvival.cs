@@ -18,7 +18,8 @@ namespace Downfall.Survival
             MealDistributionClosed,
             MealDistributionAlreadyCompleted,
             FullHungerOutsideDemoScope,
-            UnknownSurvivor
+            UnknownSurvivor,
+            NoMealToUndo
         }
 
         public sealed class Survivor
@@ -31,7 +32,9 @@ namespace Downfall.Survival
             public bool IsAway { get; internal set; }
             // null means the prototype was not given pre-campaign history.
             public bool? ReceivedMealPreviousDay { get; internal set; }
-            internal bool HasReceivedMealToday { get; set; }
+            internal readonly Stack<int> HungerBeforeMeals = new Stack<int>();
+            public int MealsToday => HungerBeforeMeals.Count;
+            internal bool HasReceivedMealToday => MealsToday > 0;
 
             internal Survivor(SurvivorStart start)
             {
@@ -112,9 +115,21 @@ namespace Downfall.Survival
             if (survivor.Hunger == MaximumHunger) return Outcome.FullHungerOutsideDemoScope;
             if (SharedFood == 0) return Outcome.InsufficientFood;
 
+            survivor.HungerBeforeMeals.Push(survivor.Hunger);
             SharedFood--;
             survivor.Hunger = Math.Min(MaximumHunger, survivor.Hunger + 2);
-            survivor.HasReceivedMealToday = true;
+            return Outcome.Success;
+        }
+
+        public Outcome UndoMeal(SurvivorId id)
+        {
+            if (!TryGetSurvivor(id, out var survivor)) return Outcome.UnknownSurvivor;
+            if (!IsPhase(DayPhase.Morning)) return Outcome.WrongPhase;
+            if (MealsCompletedToday) return Outcome.MealDistributionClosed;
+            if (survivor.IsAway) return Outcome.AwayFromHideout;
+            if (!survivor.HasReceivedMealToday) return Outcome.NoMealToUndo;
+            survivor.Hunger = survivor.HungerBeforeMeals.Pop();
+            SharedFood++;
             return Outcome.Success;
         }
 
@@ -184,7 +199,7 @@ namespace Downfall.Survival
             {
                 survivor.Hunger = Math.Max(MinimumHunger, survivor.Hunger - 1);
                 survivor.ReceivedMealPreviousDay = survivor.HasReceivedMealToday;
-                survivor.HasReceivedMealToday = false;
+                survivor.HungerBeforeMeals.Clear();
             }
         }
     }
