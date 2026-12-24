@@ -4,8 +4,8 @@ title: Downfall Unity Implementation Roadmap
 type: planning
 authority: CURRENT_CANDIDATE
 status: REVIEW
-version: 0.4.1
-last_updated: 2026-12-21
+version: 0.4.2
+last_updated: 2026-12-24
 ---
 
 # Unity Implementation Roadmap — 정본화 검토 초안
@@ -22,9 +22,9 @@ last_updated: 2026-12-21
 - 식량 이동 시연은 별도 `origin/codex/food-flow-slice`의 기록 `0446480`에서 확인했다. 이 기록에는 Director 시연 확인과 해당 브랜치 EditMode 11/11 결과가 있다. 최신 main에 적용하기 전에 씬·테스트·데이터 경계를 현재 Owner 및 1d12 기준선과 대조한다. 이전 식량 소비 실험의 임시 식량 3과 반복 소비는 채택 대상에서 제외한다.
 - 기존 Combat과 Unity 설정 변경을 보존한다. 미승인 AI 패키지는 baseline에서 제외하고 LEGACY DayCycle은 유지한다.
 
-## M1 명단 기반 — 2026-12-21
+## M1 명단과 거점 플레이 — 2026-12-24
 
-M0는 main에 반영됐다. [M1-01~02 실행 및 검증 기록](M1_ROSTER.md)을 기준으로 명단을 연결하고 [M1-03~04](M1_HIDEOUT.md)에서 전용 씬과 아침 흐름을 검증했다. [M1-05A/B](M1_DIALOGUE.md)에서 인물별 대화와 검수 경로를 연결했다. [M1-06](M1_MEALS.md)에서 배급 편집과 전날 이력을 연결했다. 다음은 M1-07 통합 검수다.
+M0는 main에 반영됐다. [M1-01~02 실행 및 검증 기록](M1_ROSTER.md)을 기준으로 명단을 연결하고 [M1-03~04](M1_HIDEOUT.md)에서 전용 씬과 아침 흐름을 검증했다. [M1-05A/B](M1_DIALOGUE.md)에서 인물별 대화와 검수 경로를 연결했다. [M1-06](M1_MEALS.md)에서 배급 편집과 전날 이력을 연결했다. M1-07은 감독 검수를 통과했다. 안티 독립 QA는 별도로 관리한다. 후속 [외출·탐험·복귀 개발 계획](PLAN_Expedition_Integration.md)은 검토 초안이다.
 
 ## 이전 M0 통합 검토 — 2026-12-13
 

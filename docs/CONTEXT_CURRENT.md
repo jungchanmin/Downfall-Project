@@ -1,6 +1,6 @@
 # Downfall — Current Context Recovery
 
-Last reviewed: 2026-12-22 (M1-07 Director playtesting)
+Last reviewed: 2026-12-24 (M1-07 Director review and expedition planning)
 
 이 문서는 세션 복구용 현재 상태 요약이다. **Gameplay Rule의 Authoritative Owner가 아니다.** 최신 Director 지시와 `PROJECT_INDEX`가 가리키는 실제 Owner를 확인하고 충돌은 보고한다. 이 요약으로 Candidate를 승인하거나 구현 요구사항을 새로 만들지 않는다.
 
@@ -23,8 +23,9 @@ Last reviewed: 2026-12-22 (M1-07 Director playtesting)
 
 [AGENTS.md §16](../AGENTS.md#16-testing-policy)에 따라 Codex는 컴파일, EditMode·PlayMode 등 자동 회귀 검증과 빌드·패키지 확인을 담당한다. 실제 플레이와 최종 판정은 Director가 맡는다. 해당 작업에서 Director가 명시적으로 요청한 경우에만 Codex가 실행본을 조작하거나 플레이를 녹화·캡처한다.
 
-- 플레이 가능한 단계마다 Unity Editor 없이 실행하는 Windows 원클릭 빌드, 실행 링크와 한글 시작 안내를 제공한다.
-- 첫 추천 코스와 항목별 시작 조건 → 조작 → 기대 결과 → 초기화·재시작 방법을 제공한다. 확률 분기는 고정 재현과 일반 플레이를 구분한다. 게임 안에서 안내, 직접 캡처, 통과·문제 기록, 요약 복사와 로컬 기록 위치를 쉽게 찾도록 한다.
+- 플레이어가 변화를 체감할 수 있을 때만 Unity Editor 없이 실행하는 Windows 원클릭 빌드, 실행 링크와 한글 안내를 제공한다. 내부 수정만으로 직접 검수를 요청하지 않는다.
+- 기본은 **대표 플레이 1회 + 선택 체험 1회 + 상세 검수 숨김**이다. 첫 화면은 예상 시간과 경험 중심 질문 1~3개로 줄인다. 선택 체험과 자유 플레이를 생략해도 통과할 수 있다. 분기별 조건·기대 결과·강제 재현은 펼쳐 보는 도구에 둔다. 재시작·직접 캡처·통과 및 문제 기록·요약 복사·저장 위치 안내는 유지한다.
+- 수량·경계값·중복 입력·전환·분기 조합은 Codex 자동 회귀로 검증하고, 안티는 주요 통합과 계약을 독립 검토한다. 전체 분기 반복 플레이와 호환성 검수는 알파·베타에 별도로 진행한다.
 - 인계 시 기준 커밋·빌드, 자동 검증, 패키지 확인, 안티 독립 QA, Director 직접 판정을 구분한다. 직접 판정 전에는 ‘감독 검수 대기’로 기록한다.
 
 ## Current Phase
@@ -137,13 +138,15 @@ Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제�
 
 ## Current Next Task
 
-M1-01~02에서 3인 명단·ID 조회·배급 이력을 검증했다. M1-03~04에서 [아침 진행과 거점 전용 씬](planning/M1_HIDEOUT.md)을 연결했다. [M1-05A/B](planning/M1_DIALOGUE.md)에서 3인 선택, 기본 대화 6종과 개발용 31종 검수를 연결했다. 레이첼 기본 인사는 원고가 필요하다. [M1-06](planning/M1_MEALS.md)에서 배급 편집·당일 반응·다음 날 이력과 통조림 사건을 연결했다. M1-07은 감독 검수 대기다. 원본 개발 폴더의 `Builds/M1-07/Director/Downfall-Director.exe`는 `70b8c10` 기반의 별도 검수본이다. 빌드와 패키지 구성을 확인했고 직접 실행은 미검증이다. 첫 추천 코스는 01 기본 배급 → 02 성공·수령 → 05 실패·미수령이다. 안티 독립 QA 결과와 감독 피드백을 별도로 취합한다. 저장 및 정식 수치는 후속이다.
+M1-01~02에서 3인 명단·ID 조회·배급 이력을 검증했다. M1-03~04에서 [아침 진행과 거점 전용 씬](planning/M1_HIDEOUT.md)을 연결했다. [M1-05A/B](planning/M1_DIALOGUE.md)에서 3인 선택, 기본 대화 6종과 개발용 31종 검수를 연결했다. 레이첼 기본 인사는 원고가 필요하다. [M1-06](planning/M1_MEALS.md)에서 배급 편집·당일 반응·다음 날 이력과 통조림 사건을 연결했다. **M1-07 감독 플레이 검수 통과**. Director가 전체 항목을 직접 확인하고 특별한 문제가 없다고 보고한 뒤 통과 기록을 지시했다. 대상은 `70b8c10` 기반 `Builds/M1-07/Director/Downfall-Director.exe`다. 기준 소스 회귀는 EditMode 182/182, PlayMode 3/3 통과이며 감독용 패키지 구성도 확인했다. 안티 독립 QA 판정은 별도 관리한다. 기존 8개 항목은 이전 검수 방식의 기록이다.
+
+다음 작업은 [외출·탐험·복귀 기술 명세](planning/TECH_SPEC_Expedition_Integration.md)와 [상세 개발 계획](planning/PLAN_Expedition_Integration.md)의 P0 범위 검토다. 정식 저장과 밸런스 수치는 후속이다.
 
 아래는 병행 작업 후보이며 착수 순서는 최신 Director 지시와 [구현 로드맵](planning/IMPLEMENTATION_ROADMAP.md)을 대조해 정한다.
 
 ### Development / Codex
 
-기존 DayOne 시연의 A/B를 유지하면서 M1 전용 씬에서 하나의 명단으로 대화·배급·사건을 연결한다. DEC-2026-12-21-02로 3인 영구 키가 확정됐다. 실제 시작 수치는 미정이다.
+기존 DayOne A/B 시연을 보존한다. 거점의 3인 명단과 식량 상태를 재사용하고 Noon 출발과 Evening 자동 정산을 연결할 준비를 한다. 3인 영구 키는 DEC-2026-12-21-02로 확정됐고 실제 시작 수치는 미정이다.
 
 ### Creative Production / Neon
 
