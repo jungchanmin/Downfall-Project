@@ -65,7 +65,7 @@ public sealed partial class HideoutView
     void DrawMealSummary()
     {
         feedback = null;
-        Panel("Summary",0,75,1320,620,Ink);
+        Panel("Summary",0,22,1320,726,Ink);
         Panel("Rule",0,383,1320,4,Gold);
         Label("배급 마감    /    공용 식량 " + session.Food + "개",0,302,36,Gold);
         int i = 0;

@@ -25,6 +25,7 @@ public class HideoutPlayTests
                 Assert.IsNull(root.GetComponentInChildren<DayCycleHost>(true));
                 var first = root.GetComponentInChildren<RawImage>().texture;
                 Assert.IsNotNull(first);
+                bool sawReturn = false;
                 foreach (var command in new[] { "ReadReport","OpenMap","Kitchen","OpenMap","CloseMap",
                     "BeginMeals","CloseMeals","Rest","Settle","Advance","Advance","Advance" })
                 {
@@ -64,6 +65,34 @@ public class HideoutPlayTests
                         root.transform.Find("Page/Close").GetComponent<Button>().onClick.Invoke();
                         yield return null;
                     }
+                    if (command == "Rest" && pass == 1)
+                    {
+                        foreach (string edit in new[] { "PrepareParty", "Join_SURV_GAVIN_JACKSON",
+                            "Pack_SURV_GAVIN_JACKSON", "Remove_SURV_GAVIN_JACKSON",
+                            "Join_SURV_GAVIN_JACKSON", "Pack_SURV_GAVIN_JACKSON",
+                            "Pack_SURV_GAVIN_JACKSON", "CloseParty" })
+                        {
+                            var control = root.transform.Find("Page/" + edit);
+                            Assert.IsNotNull(control, edit);
+                            control.GetComponent<Button>().onClick.Invoke();
+                            yield return null;
+                        }
+                    }
+                    if (command == "Settle" && pass == 1)
+                    {
+                        Assert.IsNull(root.transform.Find("Page/Advance"));
+                        var discover = root.transform.Find("Page/Discover").GetComponent<Button>();
+                        discover.onClick.Invoke();
+                        yield return null;
+                        Assert.IsNull(root.transform.Find("Page/Discover"));
+                        Assert.IsNotNull(root.transform.Find("Page/Advance"));
+                    }
+                    if (command == "Advance" && root.transform.Find("Page/ReturnReport"))
+                    {
+                        Assert.IsFalse(sawReturn);
+                        sawReturn = true;
+                        Assert.IsNotNull(root.transform.Find("Page/공용 식량   2개 → 5개"));
+                    }
                     if (command == "Kitchen")
                     {
                         var second = root.GetComponentInChildren<RawImage>().texture;
@@ -71,6 +100,7 @@ public class HideoutPlayTests
                         Assert.AreNotSame(first,second);
                     }
                 }
+                Assert.AreEqual(pass == 1, sawReturn);
                 Assert.IsNotNull(root.transform.Find("Page/ReadReport"));
                 string state = pass == 1 ? "수령" : "미수령";
                 Assert.IsNotNull(root.transform.Find("Page/레이첼 로페즈   " + state));

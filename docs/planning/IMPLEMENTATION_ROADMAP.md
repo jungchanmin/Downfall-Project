@@ -4,7 +4,7 @@ title: Downfall Unity Implementation Roadmap
 type: planning
 authority: CURRENT_CANDIDATE
 status: REVIEW
-version: 0.4.3
+version: 0.4.4
 last_updated: 2026-12-29
 ---
 
@@ -24,7 +24,7 @@ last_updated: 2026-12-29
 
 ## M1 명단과 거점 플레이 — 2026-12-24
 
-M0는 main에 반영됐다. [M1-01~02 실행 및 검증 기록](M1_ROSTER.md)을 기준으로 명단을 연결하고 [M1-03~04](M1_HIDEOUT.md)에서 전용 씬과 아침 흐름을 검증했다. [M1-05A/B](M1_DIALOGUE.md)에서 인물별 대화와 검수 경로를 연결했다. [M1-06](M1_MEALS.md)에서 배급 편집과 전날 이력을 연결했다. M1-07은 감독 검수를 통과했다. 안티 독립 QA는 별도로 관리한다. 후속 [외출·탐험·복귀 개발 계획](PLAN_Expedition_Integration.md)은 검토 초안이다. P0-B 즉시 반환과 확정 시 미반환 잔액 재검사는 Director가 확정했다. EX-02는 EX-01과 P0-A, EX-03은 추가로 P0-C 결정이 필요하다.
+M0는 main에 반영됐다. [M1-01~02 실행 및 검증 기록](M1_ROSTER.md)을 기준으로 명단을 연결하고 [M1-03~04](M1_HIDEOUT.md)에서 전용 씬과 아침 흐름을 검증했다. [M1-05A/B](M1_DIALOGUE.md)에서 인물별 대화와 검수 경로를 연결했다. [M1-06](M1_MEALS.md)에서 배급 편집과 전날 이력을 연결했다. M1-07은 감독 검수를 통과했다. 안티 독립 QA는 별도로 관리한다. 후속 [외출·탐험·복귀 개발 계획](PLAN_Expedition_Integration.md)은 검토 초안이다. P0-A/B/C는 시연용으로 확정했다. 0~3명 편성, 무보급 출발, 제외 즉시 반환, 고정 발견과 자동 귀환을 연결했다. Unity 회귀와 감독 검수는 대기 중이다.
 
 ## 이전 M0 통합 검토 — 2026-12-13
 

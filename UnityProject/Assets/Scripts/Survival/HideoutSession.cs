@@ -10,7 +10,7 @@ namespace Downfall.Survival
     {
         ReadReport, OpenMap, CloseMap, LivingRoom, Kitchen, BeginMeals, Serve, CloseMeals,
         Rest, Guard, Talk, FinishEvent, Settle, Advance, Speak, LeaveConversation,
-        UndoMeal, MealReaction, ResolveCan
+        UndoMeal, MealReaction, ResolveCan, Join, Remove, Pack, Unpack, Discover
     }
 
     // The cycle never escapes this session. UI callbacks carry their originating revision.
@@ -58,6 +58,60 @@ namespace Downfall.Survival
         public static HideoutSession Playable(Random random, IDiceProvider dice) =>
             new HideoutSession(random, null, null, dice ?? new SystemRandomDiceProvider());
 
+        readonly List<DayOneSurvival.Survivor> party = new List<DayOneSurvival.Survivor>();
+        public IReadOnlyList<DayOneSurvival.Survivor> Party { get; }
+        public DayOneSurvival.Survivor Finder { get; private set; }
+        public bool Discovered { get; private set; }
+        public ExpeditionReceipt Receipt { get; private set; }
+        // One expedition and one fixed discovery per day. Stale UI commands carry the old revision.
+        public Guid? ExpeditionId { get; private set; }
+
+        bool EditParty(HideoutCommand command, SurvivorId id)
+        {
+            if (!survival.MealsCompletedToday || !survival.TryGetSurvivor(id, out var p) || p.IsAway)
+                return false;
+            if (command == HideoutCommand.Join)
+            {
+                if (party.Contains(p)) return false;
+                party.Add(p);
+                return true;
+            }
+            if (!party.Contains(p)) return false;
+            if (command == HideoutCommand.Pack) return survival.Pack(p);
+            if (command == HideoutCommand.Unpack) return survival.Unpack(p, 1);
+            if (command != HideoutCommand.Remove) return false;
+            if (p.Packed != 0 && !survival.Unpack(p, p.Packed)) return false;
+            return party.Remove(p);
+        }
+
+        bool FinishMorning()
+        {
+            if (!survival.Launch(party, transition.CompletePhase)) return false;
+            morning.SettleAction();
+            if (party.Count > 0)
+            {
+                ExpeditionId = Guid.NewGuid();
+                Finder = party.Find(p => p.Id.Value == "SURV_GAVIN_JACKSON") ?? party[0];
+            }
+            return true;
+        }
+
+        bool Noon(HideoutCommand command)
+        {
+            if (party.Count == 0)
+                return command == HideoutCommand.Advance && transition.CompletePhase();
+            if (command == HideoutCommand.Discover && !Discovered)
+            {
+                if (survival.FindFood(Finder.Id, 1) != DayOneSurvival.Outcome.Success) return false;
+                Discovered = true;
+                return true;
+            }
+            if (command != HideoutCommand.Advance || !Discovered || Receipt != null) return false;
+            if (!survival.ReturnParty(party, Finder, transition.CompletePhase, out var report)) return false;
+            Receipt = report;
+            return true;
+        }
+
         public int Revision { get; private set; }
         public DayOneSurvival.Survivor Speaker { get; private set; }
         public bool MapOpen { get; private set; }
@@ -79,6 +133,7 @@ namespace Downfall.Survival
         private HideoutSession(Random random, Func<string, IReadOnlyList<string>> candidates,
             Func<string, string, bool> eligible, IDiceProvider dice)
         {
+            Party = party.AsReadOnly();
             this.dice = dice;
             this.random = random ?? new Random();
             this.candidates = candidates ?? Candidates;
@@ -131,10 +186,20 @@ namespace Downfall.Survival
         {
             if (Phase == DayPhase.Dawn)
                 return command == HideoutCommand.ReadReport && transition.CompletePhase();
+            if (Phase == DayPhase.Noon) return Noon(command);
             if (Phase != DayPhase.Morning)
             {
                 if (command != HideoutCommand.Advance || !transition.CompletePhase()) return false;
-                if (Phase == DayPhase.Dawn) { Action = null; InKitchen = false; }
+                if (Phase == DayPhase.Dawn)
+                {
+                    Action = null;
+                    InKitchen = false;
+                    party.Clear();
+                    ExpeditionId = null;
+                    Receipt = null;
+                    Finder = null;
+                    Discovered = false;
+                }
                 return true;
             }
             if (Pending)
@@ -163,6 +228,10 @@ namespace Downfall.Survival
                 MapOpen = false;
                 return true;
             }
+            if ((Stage == Step.ActionDecision || Stage == Step.ActionSettlement) &&
+                (command == HideoutCommand.Join || command == HideoutCommand.Remove ||
+                 command == HideoutCommand.Pack || command == HideoutCommand.Unpack))
+                return EditParty(command, recipient);
             switch (Stage)
             {
                 case Step.FreeInteraction:
@@ -200,9 +269,7 @@ namespace Downfall.Survival
                     morning.ChooseAction();
                     return Scan();
                 case Step.ActionSettlement:
-                    if (command != HideoutCommand.Settle) return false;
-                    morning.SettleAction();
-                    return transition.CompletePhase();
+                    return command == HideoutCommand.Settle && FinishMorning();
                 default: return false;
             }
         }

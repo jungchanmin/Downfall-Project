@@ -4,7 +4,7 @@ using Downfall.Time;
 
 namespace Downfall.Survival
 {
-    public sealed class DayOneSurvival : IDisposable
+    public sealed partial class DayOneSurvival : IDisposable
     {
         public enum Outcome
         {
@@ -29,6 +29,7 @@ namespace Downfall.Survival
             public string Name => Definition.Name;
             public int Hunger { get; internal set; }
             public int PersonalFood { get; internal set; }
+            public int Packed { get; internal set; }
             public bool IsAway { get; internal set; }
             // null means the prototype was not given pre-campaign history.
             public bool? ReceivedMealPreviousDay { get; internal set; }

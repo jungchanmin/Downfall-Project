@@ -124,9 +124,7 @@ public sealed partial class HideoutView : MonoBehaviour
         }
         else if (session.Phase != DayPhase.Morning)
         {
-            var phase = session.Phase == DayPhase.Noon ? "점심" : session.Phase == DayPhase.Evening ? "저녁" : "밤";
-            Card(phase,"아침 이후의 활동은 이번 시연에서 생략합니다.");
-            Button(Cmd.Advance,"다음 시간으로");
+            DrawLaterPhase();
         }
         else if (session.CanPending) DrawCan();
         else if (session.Pending)
@@ -154,9 +152,11 @@ public sealed partial class HideoutView : MonoBehaviour
         {
             DrawMeals();
         }
+        else if (editingParty) DrawParty();
         else if (session.Stage == Step.ActionDecision)
         {
             DrawMealSummary();
+            OpenParty(0, -211);
             Button(Cmd.Rest,ActionName(Cmd.Rest),-350);
             Button(Cmd.Guard,ActionName(Cmd.Guard));
             Button(Cmd.Talk,ActionName(Cmd.Talk),350);
@@ -164,7 +164,8 @@ public sealed partial class HideoutView : MonoBehaviour
         else
         {
             Card("아침행동 결산",ActionName(session.Action));
-            Button(Cmd.Settle,"점심으로",260);
+            OpenParty(-260, -105);
+            Button(Cmd.Settle, session.Party.Count == 0 ? "전원 잔류 · 점심으로" : "편성 확정 · 출발",260);
         }
     }
 }

@@ -1,6 +1,6 @@
 # Downfall — Current Context Recovery
 
-Last reviewed: 2026-12-29 (P0-B decision and EX-01 baseline)
+Last reviewed: 2026-12-29 (P0-A/B/C expedition prototype)
 
 이 문서는 세션 복구용 현재 상태 요약이다. **Gameplay Rule의 Authoritative Owner가 아니다.** 최신 Director 지시와 `PROJECT_INDEX`가 가리키는 실제 Owner를 확인하고 충돌은 보고한다. 이 요약으로 Candidate를 승인하거나 구현 요구사항을 새로 만들지 않는다.
 
@@ -140,7 +140,7 @@ Owner와 최신 Director 지시를 확인하며 다음 승인 결정을 새 제�
 
 M1-01~02에서 3인 명단·ID 조회·배급 이력을 검증했다. M1-03~04에서 [아침 진행과 거점 전용 씬](planning/M1_HIDEOUT.md)을 연결했다. [M1-05A/B](planning/M1_DIALOGUE.md)에서 3인 선택, 기본 대화 6종과 개발용 31종 검수를 연결했다. 레이첼 기본 인사는 원고가 필요하다. [M1-06](planning/M1_MEALS.md)에서 배급 편집·당일 반응·다음 날 이력과 통조림 사건을 연결했다. **M1-07 감독 플레이 검수 통과**. Director가 전체 항목을 직접 확인하고 특별한 문제가 없다고 보고한 뒤 통과 기록을 지시했다. 대상은 `70b8c10` 기반 `Builds/M1-07/Director/Downfall-Director.exe`다. 기준 소스 회귀는 EditMode 182/182, PlayMode 3/3 통과이며 감독용 패키지 구성도 확인했다. 안티 독립 QA 판정은 별도 관리한다. 기존 8개 항목은 이전 검수 방식의 기록이다.
 
-다음 작업은 [외출·탐험·복귀 기술 명세](planning/TECH_SPEC_Expedition_Integration.md)와 [상세 개발 계획](planning/PLAN_Expedition_Integration.md)의 EX-01 기준 검증과 P0-A·C 검토다. P0-B는 Director가 확정했다. 편성 제외 즉시 이번 보급의 미사용 잔액을 반환하고 최종 확정 시 미출발자의 미반환 잔액만 재검사한다. 기존 개인 식량과 식사 마감을 유지한다. 게임 코드 반영은 아직이다. 정식 저장과 밸런스 수치는 후속이다.
+다음 작업은 [외출·탐험·복귀 기술 명세](planning/TECH_SPEC_Expedition_Integration.md)와 [상세 개발 계획](planning/PLAN_Expedition_Integration.md)의 Unity 회귀 및 씬 검증이다. Director가 시연용 P0-A/B/C를 확정했다. 전원 잔류와 무보급 출발을 허용한다. 편성에 가빈이 있으면 가빈, 없으면 편성 첫 인물이 식량 1개를 발견한다. 편성 제외 즉시 이번 보급의 미사용 잔액을 반환하고 최종 확정 시 미출발자의 미반환 잔액만 재검사한다. 기존 개인 식량과 식사 마감을 유지한다. M1 거점 소스에 연결했다. 외부 NUnit 178건 통과, Unity 실행·신규 빌드·실제 조작 검수는 미실행이다. 정식 저장과 밸런스 수치는 후속이다.
 
 아래는 병행 작업 후보이며 착수 순서는 최신 Director 지시와 [구현 로드맵](planning/IMPLEMENTATION_ROADMAP.md)을 대조해 정한다.
 
