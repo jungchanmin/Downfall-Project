@@ -4,8 +4,8 @@ title: Downfall Unity Implementation Roadmap
 type: planning
 authority: CURRENT_CANDIDATE
 status: REVIEW
-version: 0.4.1
-last_updated: 2026-12-13
+version: 0.4.4
+last_updated: 2026-12-29
 ---
 
 # Unity Implementation Roadmap — 정본화 검토 초안
@@ -22,7 +22,11 @@ last_updated: 2026-12-13
 - 식량 이동 시연은 별도 `origin/codex/food-flow-slice`의 기록 `0446480`에서 확인했다. 이 기록에는 Director 시연 확인과 해당 브랜치 EditMode 11/11 결과가 있다. 최신 main에 적용하기 전에 씬·테스트·데이터 경계를 현재 Owner 및 1d12 기준선과 대조한다. 이전 식량 소비 실험의 임시 식량 3과 반복 소비는 채택 대상에서 제외한다.
 - 기존 Combat과 Unity 설정 변경을 보존한다. 미승인 AI 패키지는 baseline에서 제외하고 LEGACY DayCycle은 유지한다.
 
-## M0 통합 검토 — 2026-12-13
+## M1 명단과 거점 플레이 — 2026-12-24
+
+M0는 main에 반영됐다. [M1-01~02 실행 및 검증 기록](M1_ROSTER.md)을 기준으로 명단을 연결하고 [M1-03~04](M1_HIDEOUT.md)에서 전용 씬과 아침 흐름을 검증했다. [M1-05A/B](M1_DIALOGUE.md)에서 인물별 대화와 검수 경로를 연결했다. [M1-06](M1_MEALS.md)에서 배급 편집과 전날 이력을 연결했다. M1-07은 감독 검수를 통과했다. 안티 독립 QA는 별도로 관리한다. 후속 [외출·탐험·복귀 개발 계획](PLAN_Expedition_Integration.md)은 검토 초안이다. P0-A/B/C는 시연용으로 확정했다. 0~3명 편성, 무보급 출발, 제외 즉시 반환, 고정 발견과 자동 귀환을 연결했다. Unity 회귀와 감독 검수는 대기 중이다.
+
+## 이전 M0 통합 검토 — 2026-12-13
 
 로컬 후보는 main 기준 842860c에 #61, #53·58·59를 포함하는 #60과 #62를 결합한다. 기본 UnityProject와 [거점 검토 시연](visual-review/room-demo/README.md)은 구분한다. 후자는 386b70e 소스에 별도 화면을 연결하며 정식 M1 통합은 보류한다. 원본 이력 접근성을 보존한다.
 

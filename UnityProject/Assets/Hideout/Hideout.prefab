@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4751505252351024404
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3665077131180518382}
+  - component: {fileID: 4196895898014172539}
+  - component: {fileID: 2136379050900949612}
+  - component: {fileID: 5371569905053987945}
+  - component: {fileID: 6806995123975710024}
+  m_Layer: 0
+  m_Name: Hideout
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3665077131180518382
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4751505252351024404}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!223 &4196895898014172539
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4751505252351024404}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!114 &2136379050900949612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4751505252351024404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 1
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!114 &5371569905053987945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4751505252351024404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &6806995123975710024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4751505252351024404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7331ebdc9fcbf1c49aed7f73421e42d8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Downfall.Hideout::HideoutView
+  livingRoom: {fileID: 2800000, guid: 47fd7b8fc5522da48b50d973bfdbe851, type: 3}
+  kitchen: {fileID: 2800000, guid: 4496f64384ffa824aa0347ee015c1fe9, type: 3}
+  dialogue: {fileID: 4900000, guid: 5fe84326de133c213e238928be1ca826, type: 3}
+  cast:
+  - id: SURV_AUSTIN_WOOD
+    figure: {fileID: 2800000, guid: 685ea994e2d34f28bcaa738227bba0ba, type: 3}
+    portrait: {fileID: 2800000, guid: 685ea994e2d34f28bcaa738227bba0ba, type: 3}
+    figureUv: {serializedVersion: 2, x: 0.175, y: 0, width: 0.58, height: 1}
+    portraitUv: {serializedVersion: 2, x: 0, y: 0, width: 1, height: 1}
+    seat: {x: -555, y: 20}
+    height: 327
+  - id: SURV_RACHEL_LOPEZ
+    figure: {fileID: 2800000, guid: 88805247d6d2ec9c724ae311183b3bae, type: 3}
+    portrait: {fileID: 2800000, guid: 899d4ecb92606d8e0dd365da6aa0a5be, type: 3}
+    figureUv: {serializedVersion: 2, x: 0.39226519337016574, y: 0.0027624309392265192, width: 0.22099447513812154, height: 0.9903314917127072}
+    portraitUv: {serializedVersion: 2, x: 0.3333333333333333, y: 0, width: 0.3333333333333333, height: 1}
+    seat: {x: 0, y: -93}
+    height: 400
+  - id: SURV_GAVIN_JACKSON
+    figure: {fileID: 2800000, guid: 88805247d6d2ec9c724ae311183b3bae, type: 3}
+    portrait: {fileID: 2800000, guid: 899d4ecb92606d8e0dd365da6aa0a5be, type: 3}
+    figureUv: {serializedVersion: 2, x: 0.7320441988950276, y: 0.012430939226519336, width: 0.1919889502762431, height: 0.8439226519337016}
+    portraitUv: {serializedVersion: 2, x: 0.6666666666666666, y: 0, width: 0.3333333333333333, height: 1}
+    seat: {x: 548, y: -61}
+    height: 359

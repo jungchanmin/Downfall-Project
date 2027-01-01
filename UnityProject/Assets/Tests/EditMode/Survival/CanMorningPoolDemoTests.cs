@@ -15,6 +15,26 @@ public sealed class CanMorningPoolDemoTests
         public int RollD100() => 50;
     }
 
+    [TestCase(true, Outcome.Success)]
+    [TestCase(false, Outcome.NoCandidate)]
+    public void EligibilityFollowsParticipantInsteadOfFirstSeat(bool received, Outcome expected)
+    {
+        var cycle = new DayCycle();
+        var target = new SurvivorId("test-r");
+        using var game = new DayOneSurvival(cycle, 0, new[]
+        {
+            new SurvivorStart(new SurvivorDefinition(new SurvivorId("test-g"), "가빈"), 1, !received),
+            new SurvivorStart(new SurvivorDefinition(target, "레이첼"), 1, received),
+            new SurvivorStart(new SurvivorDefinition(new SurvivorId("test-o"), "오스틴"), 1)
+        });
+        Assert.Throws<ArgumentException>(() => new CanMorningPoolDemo(game, new SurvivorId("absent")));
+        var demo = new CanMorningPoolDemo(game, target);
+        demo.Prepare(1);
+        cycle.CompletePhase();
+        Assert.That(demo.Trigger(1, cycle.CurrentPhase, new FixedDice(6)), Is.EqualTo(expected));
+        Assert.That(game.SharedFood, Is.Zero);
+    }
+
     [TestCase(6, Outcome.Success)]
     [TestCase(5, Outcome.Failure)]
     public void PreparedDayOneTriggersOnceAndCompletedEventIsNotACandidateOnDayTwo(int roll, Outcome expected)

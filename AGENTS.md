@@ -606,6 +606,21 @@ If tests cannot be run, clearly state that.
 
 Never claim a test passed if it was not executed.
 
+## Director playtesting and automated regression
+
+Codex owns compilation, automated regression (including relevant EditMode and PlayMode tests), build creation and package checks. The Director plays the game and gives the final playtest verdict. Unless the Director explicitly requests it for a specific task, do not launch or drive the standalone player for playtesting, simulate a playthrough or capture gameplay on the Director’s behalf. This does not restrict automated regression tests.
+
+Request Director review when changes add up to a meaningful difference in player experience. Skip routine playtest requests for internal work and refactors with unchanged behavior. For each review, provide:
+
+- A one-click Windows executable with its required files, a direct launch link and a short Korean quick start. It must run without Unity Editor. If distributing a ZIP, include the whole runnable folder and extraction instructions.
+- One representative playthrough as the default review, one optional contrasting experience and detailed test tools collapsed by default. Free play remains optional. Skipping optional paths never blocks acceptance.
+- A short time estimate and up to three questions about clarity, engagement, character reactions, meaningful choices or design intent. Keep setup, instructions, expected outcomes and retry steps available on demand. Put fixed scenarios and branch selectors in the detailed tools. Keep test overrides out of production builds.
+- In-game access to instructions, restart, user-triggered screenshots, pass/issue recording and a copyable feedback summary. State where local records are saved. Do not automatically send feedback.
+
+Codex covers calculations, invalid inputs, duplicate commands, state transitions and branch combinations through automation. Anti independently reviews integration and contracts. Schedule exhaustive playthroughs and compatibility sweeps separately for alpha or beta. Escalate player-facing blockers as soon as discovered.
+
+Report the source revision and build, automated results, package checks, Anti’s independent QA and the Director’s verdict separately. Mark unperformed checks as unverified and Director playtesting as pending until the Director reports a result. A successful build or automated test does not establish playtest approval.
+
 ---
 
 # 17. Error Handling
